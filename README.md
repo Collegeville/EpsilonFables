@@ -67,7 +67,7 @@ Each explanation quotes what was computed, for example: "Computed: 13 correct di
 
 ## The bank
 
-`node tools/build-bank.js` (about 10 seconds) writes `puzzles/bank.js`. It holds four weeks of daily puzzles from Monday 2026-12-07 (28 days, 76 questions) and 60 Unlimited questions from every theme, including 7 tap-in-order questions. Unlimited serves them in random order with a mix of levels, avoiding repeats.
+`node tools/build-bank.js` (about 10 seconds) writes `puzzles/bank.js`. The game launched on Thursday 2026-12-03: launch week runs Thursday to Sunday, with objects the later weeks don't repeat, and four full weeks follow from Monday 2026-12-07 (32 days, 88 questions). There are also 60 Unlimited questions from every theme, including 7 tap-in-order questions. Unlimited serves them in random order with a mix of levels, avoiding repeats.
 
 Puzzle versions follow ScaleFables: a deliberate correction to a published puzzle bumps its `puzzleVersion`. `test/fixtures/bank-v1.json` pins the first edition, so adding weeks later never changes a puzzle that exists.
 
@@ -85,6 +85,7 @@ Puzzle versions follow ScaleFables: a deliberate correction to a published puzzl
 
 In GitHub Desktop, choose **Repository > Show in Finder** and double-click `index.html`. Add a date to the address to see a given day:
 
+- `?date=2026-12-03`: launch day, a Thursday (the 3 × 3 Hilbert matrix)
 - `?date=2026-12-07`: a Monday (shapes)
 - `?date=2026-12-11`: a Friday (stability)
 - `?date=2026-12-13`: a Sunday capstone (a float32 solve and iterative refinement)

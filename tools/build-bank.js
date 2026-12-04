@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Builds the EpsilonFables puzzle bank: node tools/build-bank.js
 //
+// The game launched on Thursday 2026-12-03: that week runs Thursday to Sunday, with objects the
+// weeks after do not repeat, and four full weeks follow from Monday 2026-12-07.
+//
 // Every daily puzzle is one object (a small matrix, a line or two of NumPy, or a few steps of an
 // iteration) with two or three questions about it, answered in turn. The week climbs:
 //   Monday     shapes and rank            Thursday  conditioning
@@ -21,7 +24,14 @@ const { join } = require('node:path');
 const Fables = require('../fables-core/fables.js');
 
 const SEED = 'epsilonfables-v1';
+const FIRST_DAY = '2026-12-03'; // launch day, a Thursday
 const FIRST_MONDAY = '2026-12-07';
+const LAUNCH = [
+  { theme: 'conditioning', pick: 'hilbert3' },
+  { theme: 'stability', pick: 'sqrt_diff' },
+  { theme: 'convergence', pick: 'jacobi' },
+  { theme: 'capstone', pick: 'long_sum' },
+];
 const WEEKS = 4;
 const ROOT = join(__dirname, '..');
 const THEMES = ['shapes', 'precision', 'cancellation', 'conditioning', 'stability', 'convergence', 'capstone'];
@@ -87,7 +97,7 @@ function difficultyOf(p) {
 }
 
 function build() {
-  const days = [];
+  const days = LAUNCH.map((d) => ({ ...d, seed: `${SEED}:launch:${d.theme}` }));
   for (let w = 0; w < WEEKS; w++) for (const theme of THEMES) days.push({ theme, seed: `${SEED}:w${w}:${theme}`, variant: w });
   // Unlimited: three more objects per theme, then each question that reads on its own.
   const unlimited = [];
@@ -101,8 +111,13 @@ function build() {
   }
 
   const daily = [];
+  // The launch week: Thursday to Sunday.
+  got.days.slice(0, LAUNCH.length).forEach((p, i) => {
+    daily.push({ ...p, ...difficultyOf(p), capstone: p.level === 7, date: Fables.addDays(FIRST_DAY, i) });
+  });
+  const full = got.days.slice(LAUNCH.length);
   for (let w = 0; w < WEEKS; w++) {
-    const week = got.days.slice(w * 7, w * 7 + 7).map((p) => ({ ...p, ...difficultyOf(p), capstone: p.level === 7 }));
+    const week = full.slice(w * 7, w * 7 + 7).map((p) => ({ ...p, ...difficultyOf(p), capstone: p.level === 7 }));
     const monday = Fables.addDays(FIRST_MONDAY, 7 * w);
     for (const [i, day] of Fables.planWeek(week, monday).entries()) daily.push(day);
   }
@@ -133,7 +148,7 @@ function build() {
     ...numberedUnlimited.map((q) => ({ q, ctx: q.context, capstone: q.concept === 'capstone' })),
   ]);
 
-  const bank = { game: 'EpsilonFables', seed: SEED, generator: 'build-bank.js v1', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
+  const bank = { game: 'EpsilonFables', seed: SEED, generator: 'build-bank.js v1', firstDay: FIRST_DAY, daily: numberedDaily, unlimited: numberedUnlimited };
   // Puzzle versions: compared with the bank being replaced, a puzzle whose content changed goes up one.
   const versioned = Fables.versionPuzzles(bank, committedBank());
   Fables.assertBank(versioned);
@@ -151,7 +166,7 @@ function committedBank() {
   }
 }
 
-module.exports = { build, compute, clarityProblems, committedBank, FIRST_MONDAY, DIGITS_RULE };
+module.exports = { build, compute, clarityProblems, committedBank, FIRST_DAY, FIRST_MONDAY, DIGITS_RULE };
 
 if (require.main === module) {
   const bank = build();

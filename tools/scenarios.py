@@ -947,9 +947,9 @@ def _short_frac(v):
     return s
 
 
-def cap_sum(r):
+def cap_sum(r, avoid=None):
     fmt = 'float32'
-    count = r.choice([4096, 8192, 16384])
+    count = r.choice([c for c in (4096, 8192, 16384) if c != avoid])
     val = N.round_to(Fr(1, 10), fmt)
     exact = count * Fr(val)
     naive = _sum([val] * count, fmt)
@@ -1145,8 +1145,19 @@ THEMES = {
 }
 
 
-def make(theme, seed, variant):
+# Particular objects, by name, for days that must not repeat their neighbors (the launch week).
+PICKS = {
+    'hilbert3': lambda r, v: cond_hilbert(r, 3),
+    'sqrt_diff': lambda r, v: stability(r, 0, key='sqrt_diff'),
+    'jacobi': lambda r, v: conv_jacobi(r),
+    'long_sum': lambda r, v: cap_sum(r, avoid=4096),  # week 2's capstone adds 4,096 times
+}
+
+
+def make(theme, seed, variant, pick=None):
     level, f = THEMES[theme]
+    if pick:
+        f = PICKS[pick]
     reasons = {}
     for attempt in range(60):
         r = random.Random(f'{seed}#{attempt}')
@@ -1174,7 +1185,7 @@ def make_order(kind, seed):
 
 def main():
     req = json.load(sys.stdin)
-    out = {'days': [make(d['theme'], d['seed'], d.get('variant', 0)) for d in req.get('days', [])],
+    out = {'days': [make(d['theme'], d['seed'], d.get('variant', 0), d.get('pick')) for d in req.get('days', [])],
            'unlimited': [make(u['theme'], u['seed'], u.get('variant', 0)) for u in req.get('unlimited', [])],
            'orders': [make_order(o['kind'], o['seed']) for o in req.get('orders', [])]}
     json.dump(out, sys.stdout, ensure_ascii=False)

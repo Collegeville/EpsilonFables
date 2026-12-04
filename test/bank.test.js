@@ -32,10 +32,15 @@ test('the first edition never changes', () => {
   assert.deepEqual(unversioned(committed.unlimited.slice(0, v1.unlimited.length)), v1.unlimited);
 });
 
-test('four weeks that climb, each day on its theme, with a Sunday capstone', () => {
+test('a Thursday-to-Sunday launch week, then four weeks that climb, each day on its theme, with a Sunday capstone', () => {
   assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
-  assert.equal(committed.daily.length, 28);
-  assert.equal(Fables.weekday(committed.firstDay), 1);
+  assert.equal(committed.daily.length, 4 + 28);
+  assert.equal(committed.firstDay, '2026-12-03');
+  assert.equal(committed.daily[0].date, '2026-12-03');
+  assert.equal(Fables.weekday(committed.daily[4].date), 1, 'full weeks start on a Monday');
+  // No object appears twice: every day's first question and its context differ from every other day's.
+  const objects = committed.daily.map((d) => JSON.stringify([d.parts[0].context, d.parts[0].prompt]));
+  assert.equal(new Set(objects).size, objects.length, 'an object repeats');
   for (const day of committed.daily) {
     assert.deepEqual(day.concepts, [THEME_BY_WEEKDAY[Fables.weekday(day.date)]], day.id);
     assert.equal(day.capstone, Fables.weekday(day.date) === 0, day.id);

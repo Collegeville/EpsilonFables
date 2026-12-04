@@ -3,11 +3,770 @@ window.EPSILONFABLES_BANK = {
  "game": "EpsilonFables",
  "seed": "epsilonfables-v1",
  "generator": "build-bank.js v1",
- "firstDay": "2026-12-07",
+ "firstDay": "2026-12-03",
  "daily": [
   {
    "id": "eps-d-0001",
    "serial": 1,
+   "date": "2026-12-03",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.48,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:launch:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0001a",
+     "context": {
+      "kind": "matrix",
+      "title": "The 3 × 3 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1/2",
+          "1/3"
+         ],
+         [
+          "1/2",
+          "1/3",
+          "1/4"
+         ],
+         [
+          "1/3",
+          "1/4",
+          "1/5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "About how large is κ₂(A), the condition number of A in the 2-norm? (A property of the exact matrix, computed exactly, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10³"
+      },
+      {
+       "label": "about 10⁷"
+      },
+      {
+       "label": "about 10¹¹"
+      },
+      {
+       "label": "about 10¹⁵"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(A) ≈ 524, computed as the ratio of A's largest and smallest singular values (from the exact AᵀA). The Hilbert matrix's columns are nearly parallel, and it gets worse fast as it grows."
+    },
+    {
+     "id": "eps-d-0001b",
+     "context": {
+      "kind": "matrix",
+      "title": "The 3 × 3 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1/2",
+          "1/3"
+         ],
+         [
+          "1/2",
+          "1/3",
+          "1/4"
+         ],
+         [
+          "1/3",
+          "1/4",
+          "1/5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Solving Ax = b in float64 (Gaussian elimination with partial pivoting), with b chosen so the exact solution is all ones: about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: 14 correct digits (relative error 8.36 × 10⁻¹⁵). The rule of thumb: float64 carries about 16 digits and solving loses about log₁₀ κ ≈ 2.7 of them. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0001c",
+     "context": {
+      "kind": "matrix",
+      "title": "The 3 × 3 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1/2",
+          "1/3"
+         ],
+         [
+          "1/2",
+          "1/3",
+          "1/4"
+         ],
+         [
+          "1/3",
+          "1/4",
+          "1/5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "The relative residual ‖b − Ax̂‖ / ‖b‖ of that float64 solution x̂ is about 10⁻¹⁷. Is the relative error of x̂ about as small?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed, the relative residual is 1.22 × 10⁻¹⁷ but the relative error is 8.36 × 10⁻¹⁵. A small residual says x̂ solves a nearby problem; with κ ≈ 524, a nearby problem can have a quite different solution.",
+     "moral": "A small residual does not mean a small error."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0002",
+   "serial": 2,
+   "date": "2026-12-04",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.34,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:launch:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0002a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute √(x + 1) − √x for large x, in float64.",
+      "lines": [
+       "# Version 1",
+       "np.sqrt(x + 1) - np.sqrt(x)",
+       "# Version 2",
+       "1 / (np.sqrt(x + 1) + np.sqrt(x))"
+      ],
+      "note": "Every operation is rounded to float64; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute √(x + 1) − √x for large x in float64. With x = 10⁸, which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "np.sqrt(x + 1) - np.sqrt(x)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "1 / (np.sqrt(x + 1) + np.sqrt(x))"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2. Computed in float64 at x = 10⁸: 1 / (np.sqrt(x + 1) + np.sqrt(x)) gives 16 correct digits (relative error 9 × 10⁻¹⁷); np.sqrt(x + 1) - np.sqrt(x) gives 7 correct digits (relative error 1.36 × 10⁻⁸). The two square roots agree in most of their digits; multiplying by the conjugate removes the subtraction."
+    },
+    {
+     "id": "eps-d-0002b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute √(x + 1) − √x for large x, in float64.",
+      "lines": [
+       "# Version 1",
+       "np.sqrt(x + 1) - np.sqrt(x)",
+       "# Version 2",
+       "1 / (np.sqrt(x + 1) + np.sqrt(x))"
+      ],
+      "note": "Every operation is rounded to float64; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "At x = 10⁸, about how many correct digits does np.sqrt(x + 1) - np.sqrt(x) give in float64? (Relative error, against the exact value.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 7 correct digits (relative error 1.36 × 10⁻⁸), against the exact value ≈ 4.99999999 × 10⁻⁵ (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0002c",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute √(x + 1) − √x for large x, in float64.",
+      "lines": [
+       "# Version 1",
+       "np.sqrt(x + 1) - np.sqrt(x)",
+       "# Version 2",
+       "1 / (np.sqrt(x + 1) + np.sqrt(x))"
+      ],
+      "note": "Every operation is rounded to float64; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "As x goes up through these values, at which does np.sqrt(x + 1) - np.sqrt(x) first keep fewer than 8 correct digits in float64, half of them? (Relative error, against the exact value.)",
+     "choices": [
+      {
+       "label": "x = 10⁴"
+      },
+      {
+       "label": "x = 10⁶"
+      },
+      {
+       "label": "x = 10⁸"
+      },
+      {
+       "label": "x = 10¹⁰"
+      }
+     ],
+     "answer": 2,
+     "explanation": "At x = 10⁸. Computed in float64: 10⁴: 12 digits; 10⁶: 10 digits; 10⁸: 7 digits; 10¹⁰: 5 digits.",
+     "moral": "Rearrange to add, not subtract, nearly equal numbers."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0003",
+   "serial": 3,
+   "date": "2026-12-05",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:launch:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0003a",
+     "context": {
+      "kind": "iteration",
+      "title": "Jacobi's method for Ax = b in float64, from x₀ = (0, 0): each step solves row i for xᵢ using the other entry from the step before.",
+      "lines": [
+       "A = [[5, 2], [2, 5]];  b = [7, 7]",
+       "x = [0, 0]",
+       "for k in range(60):",
+       "    x = [(b[0] - A[0][1]*x[1]) / A[0][0],",
+       "         (b[1] - A[1][0]*x[0]) / A[1][1]]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.4, 1.4)"
+        ],
+        [
+         "2",
+         "(0.8400000000000001, 0.8400000000000001)"
+        ],
+        [
+         "3",
+         "(1.064, 1.064)"
+        ],
+        [
+         "4",
+         "(0.9743999999999999, 0.9743999999999999)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the relative error ‖xₖ − x*‖ / ‖x*‖ do (x* the exact solution)?",
+     "choices": [
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        0,
+        -0.4,
+        -0.8,
+        -1.19,
+        -1.59,
+        -1.99,
+        -2.39,
+        -2.79,
+        -3.18,
+        -3.58,
+        -3.98,
+        -4.38,
+        -4.78,
+        -5.17,
+        -5.57,
+        -5.97,
+        -6.37,
+        -6.76,
+        -7.16,
+        -7.56,
+        -7.96,
+        -8.36,
+        -8.75,
+        -9.15,
+        -9.55,
+        -9.95,
+        -10.35,
+        -10.74,
+        -11.14,
+        -11.54,
+        -11.94
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "It settles. Computed: the error goes 1, 0.4, 0.16, 0.064, 0.026, 0.01, 0.0041, 0.0016 … over the first 8 iterates."
+    },
+    {
+     "id": "eps-d-0003b",
+     "context": {
+      "kind": "iteration",
+      "title": "Jacobi's method for Ax = b in float64, from x₀ = (0, 0): each step solves row i for xᵢ using the other entry from the step before.",
+      "lines": [
+       "A = [[5, 2], [2, 5]];  b = [7, 7]",
+       "x = [0, 0]",
+       "for k in range(60):",
+       "    x = [(b[0] - A[0][1]*x[1]) / A[0][0],",
+       "         (b[1] - A[1][0]*x[0]) / A[1][1]]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.4, 1.4)"
+        ],
+        [
+         "2",
+         "(0.8400000000000001, 0.8400000000000001)"
+        ],
+        [
+         "3",
+         "(1.064, 1.064)"
+        ],
+        [
+         "4",
+         "(0.9743999999999999, 0.9743999999999999)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Each step, Jacobi's relative error shrinks or grows by about the spectral radius ρ of its iteration matrix. For this A, how big is ρ?",
+     "choices": [
+      {
+       "label": "Less than 1: it settles"
+      },
+      {
+       "label": "Exactly 1"
+      },
+      {
+       "label": "More than 1: it diverges"
+      }
+     ],
+     "answer": 0,
+     "explanation": "ρ = √(|a₁₂a₂₁| / |a₁₁a₂₂|) = √(4/25) ≈ 0.400, computed exactly. A diagonal that outweighs the rest of each row keeps ρ below 1."
+    },
+    {
+     "id": "eps-d-0003c",
+     "context": {
+      "kind": "iteration",
+      "title": "Jacobi's method for Ax = b in float64, from x₀ = (0, 0): each step solves row i for xᵢ using the other entry from the step before.",
+      "lines": [
+       "A = [[5, 2], [2, 5]];  b = [7, 7]",
+       "x = [0, 0]",
+       "for k in range(60):",
+       "    x = [(b[0] - A[0][1]*x[1]) / A[0][0],",
+       "         (b[1] - A[1][0]*x[0]) / A[1][1]]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.4, 1.4)"
+        ],
+        [
+         "2",
+         "(0.8400000000000001, 0.8400000000000001)"
+        ],
+        [
+         "3",
+         "(1.064, 1.064)"
+        ],
+        [
+         "4",
+         "(0.9743999999999999, 0.9743999999999999)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "With ρ ≈ 0.40, about how many steps does each tenfold drop in the relative error (one more correct digit) take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "12"
+      },
+      {
+       "label": "50"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 2.5: ρⁿ = 1/10 when n = −1/log₁₀ ρ ≈ 2.5. Measured over the run: 2.5 steps per digit.",
+     "moral": "Jacobi settles when the diagonal dominates; the spectral radius sets the pace."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0004",
+   "serial": 4,
+   "date": "2026-12-06",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.36,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:launch:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0004a",
+     "context": {
+      "kind": "code",
+      "title": "Adding 0.1, 8,192 times, in float32, three ways.",
+      "lines": [
+       "x = np.float32(0.1)",
+       "s = np.float32(0)",
+       "for _ in range(8192):",
+       "    s += x            # plain loop",
+       "# pairwise: split in halves, sum each half the same way, add",
+       "# Kahan: carry the low bits each addition loses into the next"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "Adding 0.1 (as stored in float32) 8,192 times in a plain float32 loop: about how many correct digits? (Relative error, against the exact sum of the stored values.)",
+     "choices": [
+      {
+       "label": "about 1 digit"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 7 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 4 correct digits (relative error 6.47 × 10⁻⁵). Each addition rounds to the running sum's spacing, and the errors pile up as the sum grows. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0004b",
+     "context": {
+      "kind": "code",
+      "title": "Adding 0.1, 8,192 times, in float32, three ways.",
+      "lines": [
+       "x = np.float32(0.1)",
+       "s = np.float32(0)",
+       "for _ in range(8192):",
+       "    s += x            # plain loop",
+       "# pairwise: split in halves, sum each half the same way, add",
+       "# Kahan: carry the low bits each addition loses into the next"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "All three add the same numbers in float32. Which is the least accurate?",
+     "choices": [
+      {
+       "label": "Plain loop"
+      },
+      {
+       "label": "Pairwise (halves, then halves of halves)"
+      },
+      {
+       "label": "Kahan (compensated)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The plain loop. Computed in float32: Plain loop: 4 correct digits (relative error 6.47 × 10⁻⁵); Pairwise (halves, then halves of halves): exact (relative error 0); Kahan (compensated): exact (relative error 0). Pairwise summation keeps partial sums of similar size; Kahan carries each step's lost low bits into the next."
+    },
+    {
+     "id": "eps-d-0004c",
+     "context": {
+      "kind": "code",
+      "title": "Adding 0.1, 8,192 times, in float32, three ways.",
+      "lines": [
+       "x = np.float32(0.1)",
+       "s = np.float32(0)",
+       "for _ in range(8192):",
+       "    s += x            # plain loop",
+       "# pairwise: split in halves, sum each half the same way, add",
+       "# Kahan: carry the low bits each addition loses into the next"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "Would a plain loop with a float64 running sum (the same float32 values) also fix it?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. Computed: a float64 accumulator gives exact (relative error 0). A wider accumulator is often the simplest fix.",
+     "moral": "Long sums need a better algorithm or a wider accumulator."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0005",
+   "serial": 5,
    "date": "2026-12-07",
    "level": 1,
    "capstone": false,
@@ -23,7 +782,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w0:shapes#0",
    "parts": [
     {
-     "id": "eps-d-0001a",
+     "id": "eps-d-0005a",
      "context": {
       "kind": "matrix",
       "title": "Two matrices of whole numbers.",
@@ -113,7 +872,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "AB has a row for each row of A and a column for each column of B: 3 × 4. The inner sizes (5 and 5) must match, and they disappear. Computed by multiplying them."
     },
     {
-     "id": "eps-d-0001b",
+     "id": "eps-d-0005b",
      "context": {
       "kind": "matrix",
       "title": "Two matrices of whole numbers.",
@@ -204,8 +963,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0002",
-   "serial": 2,
+   "id": "eps-d-0006",
+   "serial": 6,
    "date": "2026-12-08",
    "level": 2,
    "capstone": false,
@@ -221,7 +980,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w0:precision#2",
    "parts": [
     {
-     "id": "eps-d-0002a",
+     "id": "eps-d-0006a",
      "context": {
       "kind": "code",
       "title": "Python, where every float is float64.",
@@ -246,7 +1005,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "False. Computed in float64: 0.1 + 0.2 gives 0.30000000000000004 and 0.3 is stored as 0.3. Tenths have no exact binary form, so each is rounded when stored, and the sum is rounded again."
     },
     {
-     "id": "eps-d-0002b",
+     "id": "eps-d-0006b",
      "context": {
       "kind": "code",
       "title": "Python, where every float is float64.",
@@ -274,7 +1033,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "It shows 0.30000000000000004 (computed in float64). Python prints the shortest decimal that reads back as the same float64 number, and the sum is not the float64 number nearest to 0.3."
     },
     {
-     "id": "eps-d-0002c",
+     "id": "eps-d-0006c",
      "context": {
       "kind": "code",
       "title": "Python, where every float is float64.",
@@ -309,8 +1068,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0003",
-   "serial": 3,
+   "id": "eps-d-0007",
+   "serial": 7,
    "date": "2026-12-09",
    "level": 3,
    "capstone": false,
@@ -326,7 +1085,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w0:cancellation#0",
    "parts": [
     {
-     "id": "eps-d-0003a",
+     "id": "eps-d-0007a",
      "context": {
       "kind": "code",
       "title": "Python (float64), with x = 10⁻⁹.",
@@ -353,7 +1112,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "No: computed in float64, (1 + x) − 1 = 1.000000082740371 × 10⁻⁹, not 1 × 10⁻⁹. Adding to 1 rounds x to the spacing of numbers near 1, about 2.22 × 10⁻¹⁶; subtracting 1 then exposes that rounding."
     },
     {
-     "id": "eps-d-0003b",
+     "id": "eps-d-0007b",
      "context": {
       "kind": "code",
       "title": "Python (float64), with x = 10⁻⁹.",
@@ -390,8 +1149,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0004",
-   "serial": 4,
+   "id": "eps-d-0008",
+   "serial": 8,
    "date": "2026-12-10",
    "level": 4,
    "capstone": false,
@@ -407,7 +1166,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w0:conditioning#0",
    "parts": [
     {
-     "id": "eps-d-0004a",
+     "id": "eps-d-0008a",
      "context": {
       "kind": "matrix",
       "title": "The 4 × 4 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
@@ -466,7 +1225,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "κ₂(A) ≈ 15,514, computed as the ratio of A's largest and smallest singular values (from the exact AᵀA). The Hilbert matrix's columns are nearly parallel, and it gets worse fast as it grows."
     },
     {
-     "id": "eps-d-0004b",
+     "id": "eps-d-0008b",
      "context": {
       "kind": "matrix",
       "title": "The 4 × 4 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
@@ -526,7 +1285,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 13 correct digits (relative error 9.11 × 10⁻¹⁴). The rule of thumb: float64 carries about 16 digits and solving loses about log₁₀ κ ≈ 4.2 of them. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0004c",
+     "id": "eps-d-0008c",
      "context": {
       "kind": "matrix",
       "title": "The 4 × 4 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
@@ -584,8 +1343,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0005",
-   "serial": 5,
+   "id": "eps-d-0009",
+   "serial": 9,
    "date": "2026-12-11",
    "level": 5,
    "capstone": false,
@@ -601,7 +1360,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w0:stability#0",
    "parts": [
     {
-     "id": "eps-d-0005a",
+     "id": "eps-d-0009a",
      "context": {
       "kind": "code",
       "title": "Two ways to compute log(1 + x) for small x, in float64.",
@@ -636,7 +1395,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Version 2. Computed in float64 at x = 10⁻¹⁰: np.log1p(x) gives 16 correct digits (relative error 3.39 × 10⁻¹⁷); np.log(1 + x) gives 7 correct digits (relative error 8.27 × 10⁻⁸). Adding 1 first rounds x to the spacing near 1; log1p works with x directly."
     },
     {
-     "id": "eps-d-0005b",
+     "id": "eps-d-0009b",
      "context": {
       "kind": "code",
       "title": "Two ways to compute log(1 + x) for small x, in float64.",
@@ -671,7 +1430,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 7 correct digits (relative error 8.27 × 10⁻⁸), against the exact value ≈ 1 × 10⁻¹⁰ (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0005c",
+     "id": "eps-d-0009c",
      "context": {
       "kind": "code",
       "title": "Two ways to compute log(1 + x) for small x, in float64.",
@@ -710,8 +1469,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0006",
-   "serial": 6,
+   "id": "eps-d-0010",
+   "serial": 10,
    "date": "2026-12-12",
    "level": 6,
    "capstone": false,
@@ -727,7 +1486,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w0:convergence#0",
    "parts": [
     {
-     "id": "eps-d-0006a",
+     "id": "eps-d-0010a",
      "context": {
       "kind": "iteration",
       "title": "The fixed-point iteration xₖ₊₁ = cos(xₖ) in float64, from x₀ = 1.0. x* ≈ 0.739085 is where cos x = x.",
@@ -929,7 +1688,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "It settles. Computed: the error goes 0.26, 0.2, 0.12, 0.085, 0.054, 0.038, 0.025, 0.017 … over the first 8 iterates."
     },
     {
-     "id": "eps-d-0006b",
+     "id": "eps-d-0010b",
      "context": {
       "kind": "iteration",
       "title": "The fixed-point iteration xₖ₊₁ = cos(xₖ) in float64, from x₀ = 1.0. x* ≈ 0.739085 is where cos x = x.",
@@ -989,7 +1748,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Linearly: the measured ratio of successive errors settles near 0.674, the size of the slope |−sin x*| ≈ 0.674 at the fixed point."
     },
     {
-     "id": "eps-d-0006c",
+     "id": "eps-d-0010c",
      "context": {
       "kind": "iteration",
       "title": "The fixed-point iteration xₖ₊₁ = cos(xₖ) in float64, from x₀ = 1.0. x* ≈ 0.739085 is where cos x = x.",
@@ -1059,8 +1818,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0007",
-   "serial": 7,
+   "id": "eps-d-0011",
+   "serial": 11,
    "date": "2026-12-13",
    "level": "capstone",
    "capstone": true,
@@ -1076,7 +1835,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w0:capstone#0",
    "parts": [
     {
-     "id": "eps-d-0007a",
+     "id": "eps-d-0011a",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 system Ax = b whose third row is nearly the sum of the first two, with b chosen so the exact solution x is all ones.",
@@ -1124,7 +1883,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 3 correct digits (relative error 7.78 × 10⁻⁴). Rule of thumb: float32's 7 digits, less log₁₀ κ ≈ 5.2. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0007b",
+     "id": "eps-d-0011b",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 system Ax = b whose third row is nearly the sum of the first two, with b chosen so the exact solution x is all ones.",
@@ -1169,7 +1928,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Yes. Computed: before, 3 correct digits (relative error 7.78 × 10⁻⁴); after one step, 5 correct digits (relative error 1.67 × 10⁻⁶). An accurate residual lets the cheap float32 factors correct their own error."
     },
     {
-     "id": "eps-d-0007c",
+     "id": "eps-d-0011c",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 system Ax = b whose third row is nearly the sum of the first two, with b chosen so the exact solution x is all ones.",
@@ -1218,8 +1977,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0008",
-   "serial": 8,
+   "id": "eps-d-0012",
+   "serial": 12,
    "date": "2026-12-14",
    "level": 1,
    "capstone": false,
@@ -1235,7 +1994,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w1:shapes#0",
    "parts": [
     {
-     "id": "eps-d-0008a",
+     "id": "eps-d-0012a",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 matrix of whole numbers.",
@@ -1278,7 +2037,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "The determinant of A is 24, computed exactly. It is not zero, so A is invertible."
     },
     {
-     "id": "eps-d-0008b",
+     "id": "eps-d-0012b",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 matrix of whole numbers.",
@@ -1324,7 +2083,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Rank 3: all three rows are independent. Computed exactly with fractions."
     },
     {
-     "id": "eps-d-0008c",
+     "id": "eps-d-0012c",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 matrix of whole numbers.",
@@ -1374,8 +2133,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0009",
-   "serial": 9,
+   "id": "eps-d-0013",
+   "serial": 13,
    "date": "2026-12-15",
    "level": 2,
    "capstone": false,
@@ -1391,7 +2150,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w1:precision#0",
    "parts": [
     {
-     "id": "eps-d-0009a",
+     "id": "eps-d-0013a",
      "context": {
       "kind": "code",
       "title": "NumPy, single precision (float32).",
@@ -1416,7 +2175,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Yes: computed in float32, the sum is 1.0. The gap between 1 and the next float32 number is 2⁻²³ ≈ 1.19 × 10⁻⁷, and 10⁻⁸ is less than half of it, so the sum rounds back to 1."
     },
     {
-     "id": "eps-d-0009b",
+     "id": "eps-d-0013b",
      "context": {
       "kind": "code",
       "title": "NumPy, single precision (float32).",
@@ -1447,7 +2206,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "10⁻⁷: computed in float32, 1 + 10⁻⁷ rounds up to the next number, while 1 + 10⁻⁸ rounds back to 1. Half the gap above 1 is u = 2⁻²⁴ ≈ 5.96 × 10⁻⁸."
     },
     {
-     "id": "eps-d-0009c",
+     "id": "eps-d-0013c",
      "context": {
       "kind": "code",
       "title": "NumPy, single precision (float32).",
@@ -1482,8 +2241,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0010",
-   "serial": 10,
+   "id": "eps-d-0014",
+   "serial": 14,
    "date": "2026-12-16",
    "level": 3,
    "capstone": false,
@@ -1499,7 +2258,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w1:cancellation#5",
    "parts": [
     {
-     "id": "eps-d-0010a",
+     "id": "eps-d-0014a",
      "context": {
       "kind": "code",
       "title": "Summing in float32: one 1, then 10,000 copies of 10⁻⁸.",
@@ -1528,7 +2287,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Smallest first. Computed in float32: as given, 4 correct digits (relative error 1 × 10⁻⁴); smallest first, 7 correct digits (relative error 1.66 × 10⁻⁸). Each 10⁻⁸ is too small to change a running sum near 1, so every one is lost; added together first, they grow large enough to count."
     },
     {
-     "id": "eps-d-0010b",
+     "id": "eps-d-0014b",
      "context": {
       "kind": "code",
       "title": "Summing in float32: one 1, then 10,000 copies of 10⁻⁸.",
@@ -1564,8 +2323,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0011",
-   "serial": 11,
+   "id": "eps-d-0015",
+   "serial": 15,
    "date": "2026-12-17",
    "level": 4,
    "capstone": false,
@@ -1581,7 +2340,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w1:conditioning#0",
    "parts": [
     {
-     "id": "eps-d-0011a",
+     "id": "eps-d-0015a",
      "context": {
       "kind": "matrix",
       "title": "A 2 × 2 matrix whose columns are nearly parallel.",
@@ -1624,7 +2383,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "κ₂(A) ≈ 400,002, computed from A's singular values. Its two columns differ by only 10⁻⁵ in one entry: nearly parallel."
     },
     {
-     "id": "eps-d-0011b",
+     "id": "eps-d-0015b",
      "context": {
       "kind": "matrix",
       "title": "A 2 × 2 matrix whose columns are nearly parallel.",
@@ -1668,7 +2427,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 10 correct digits (relative error 2.61 × 10⁻¹¹). Rule of thumb: about 16 − log₁₀ κ ≈ 10 digits. Even storing 1 + 10⁻⁵ in float64 rounds it, and κ magnifies that. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0011c",
+     "id": "eps-d-0015c",
      "context": {
       "kind": "matrix",
       "title": "A 2 × 2 matrix whose columns are nearly parallel.",
@@ -1712,8 +2471,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0012",
-   "serial": 12,
+   "id": "eps-d-0016",
+   "serial": 16,
    "date": "2026-12-18",
    "level": 5,
    "capstone": false,
@@ -1729,7 +2488,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w1:stability#0",
    "parts": [
     {
-     "id": "eps-d-0012a",
+     "id": "eps-d-0016a",
      "context": {
       "kind": "code",
       "title": "Two ways to compute the smaller root of t² + bt + 1 = 0, for large b, in float64.",
@@ -1764,7 +2523,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Version 2. Computed in float64 at b = 10⁴: 2 / (-b - np.sqrt(b*b - 4)) gives 16 correct digits (relative error 5.65 × 10⁻¹⁷); (-b + np.sqrt(b*b - 4)) / 2 gives 8 correct digits (relative error 1.12 × 10⁻⁹). For large b, −b + √(b² − 4) subtracts two nearly equal numbers; multiplying top and bottom by the other root's numerator turns the subtraction into an addition."
     },
     {
-     "id": "eps-d-0012b",
+     "id": "eps-d-0016b",
      "context": {
       "kind": "code",
       "title": "Two ways to compute the smaller root of t² + bt + 1 = 0, for large b, in float64.",
@@ -1799,7 +2558,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 8 correct digits (relative error 1.12 × 10⁻⁹), against the exact value ≈ −1.00000001 × 10⁻⁴ (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0012c",
+     "id": "eps-d-0016c",
      "context": {
       "kind": "code",
       "title": "Two ways to compute the smaller root of t² + bt + 1 = 0, for large b, in float64.",
@@ -1835,8 +2594,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0013",
-   "serial": 13,
+   "id": "eps-d-0017",
+   "serial": 17,
    "date": "2026-12-19",
    "level": 6,
    "capstone": false,
@@ -1852,7 +2611,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w1:convergence#0",
    "parts": [
     {
-     "id": "eps-d-0013a",
+     "id": "eps-d-0017a",
      "context": {
       "kind": "iteration",
       "title": "Newton's method for √7 in float64: xₖ₊₁ = (xₖ + 7/xₖ) / 2, from x₀ = 1. x* = √7.",
@@ -2032,7 +2791,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "It settles. Computed: the error goes 1.6, 1.4, 0.23, 0.0091, 1.6 × 10⁻⁵, 4.7 × 10⁻¹¹, 1.3 × 10⁻¹⁶, 1.3 × 10⁻¹⁶ … over the first 8 iterates."
     },
     {
-     "id": "eps-d-0013b",
+     "id": "eps-d-0017b",
      "context": {
       "kind": "iteration",
       "title": "Newton's method for √7 in float64: xₖ₊₁ = (xₖ + 7/xₖ) / 2, from x₀ = 1. x* = √7.",
@@ -2092,7 +2851,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Quadratically: measured, each error is about a constant times the square of the one before, so the number of correct digits roughly doubles each step. Newton's method does this near a simple root."
     },
     {
-     "id": "eps-d-0013c",
+     "id": "eps-d-0017c",
      "context": {
       "kind": "iteration",
       "title": "Newton's method for √7 in float64: xₖ₊₁ = (xₖ + 7/xₖ) / 2, from x₀ = 1. x* = √7.",
@@ -2162,8 +2921,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0014",
-   "serial": 14,
+   "id": "eps-d-0018",
+   "serial": 18,
    "date": "2026-12-20",
    "level": "capstone",
    "capstone": true,
@@ -2179,7 +2938,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w1:capstone#0",
    "parts": [
     {
-     "id": "eps-d-0014a",
+     "id": "eps-d-0018a",
      "context": {
       "kind": "code",
       "title": "Adding 0.1, 4,096 times, in float32, three ways.",
@@ -2213,7 +2972,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 4 correct digits (relative error 3.85 × 10⁻⁵). Each addition rounds to the running sum's spacing, and the errors pile up as the sum grows. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0014b",
+     "id": "eps-d-0018b",
      "context": {
       "kind": "code",
       "title": "Adding 0.1, 4,096 times, in float32, three ways.",
@@ -2247,7 +3006,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "The plain loop. Computed in float32: Plain loop: 4 correct digits (relative error 3.85 × 10⁻⁵); Pairwise (halves, then halves of halves): exact (relative error 0); Kahan (compensated): exact (relative error 0). Pairwise summation keeps partial sums of similar size; Kahan carries each step's lost low bits into the next."
     },
     {
-     "id": "eps-d-0014c",
+     "id": "eps-d-0018c",
      "context": {
       "kind": "code",
       "title": "Adding 0.1, 4,096 times, in float32, three ways.",
@@ -2282,8 +3041,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0015",
-   "serial": 15,
+   "id": "eps-d-0019",
+   "serial": 19,
    "date": "2026-12-21",
    "level": 1,
    "capstone": false,
@@ -2299,7 +3058,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w2:shapes#0",
    "parts": [
     {
-     "id": "eps-d-0015a",
+     "id": "eps-d-0019a",
      "context": {
       "kind": "matrix",
       "title": "Two matrices of whole numbers.",
@@ -2369,7 +3128,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "AB has a row for each row of A and a column for each column of B: 2 × 5. The inner sizes (3 and 3) must match, and they disappear. Computed by multiplying them."
     },
     {
-     "id": "eps-d-0015b",
+     "id": "eps-d-0019b",
      "context": {
       "kind": "matrix",
       "title": "Two matrices of whole numbers.",
@@ -2437,8 +3196,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0016",
-   "serial": 16,
+   "id": "eps-d-0020",
+   "serial": 20,
    "date": "2026-12-22",
    "level": 2,
    "capstone": false,
@@ -2454,7 +3213,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w2:precision#0",
    "parts": [
     {
-     "id": "eps-d-0016a",
+     "id": "eps-d-0020a",
      "context": {
       "kind": "code",
       "title": "NumPy, half precision (float16).",
@@ -2486,7 +3245,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "4096: computed in float16. With 11 significant bits, the numbers near 4096 are 4 apart, so 4097 is exactly halfway and rounds to the neighbor with an even last bit, 4096."
     },
     {
-     "id": "eps-d-0016b",
+     "id": "eps-d-0020b",
      "context": {
       "kind": "code",
       "title": "NumPy, half precision (float16).",
@@ -2518,7 +3277,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "4: 4096 = 2^12, and float16 keeps 10 bits after the leading one, so the gap is 2^2 = 4. Computed as the next float16 number minus 4096."
     },
     {
-     "id": "eps-d-0016c",
+     "id": "eps-d-0020c",
      "context": {
       "kind": "code",
       "title": "NumPy, half precision (float16).",
@@ -2554,8 +3313,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0017",
-   "serial": 17,
+   "id": "eps-d-0021",
+   "serial": 21,
    "date": "2026-12-23",
    "level": 3,
    "capstone": false,
@@ -2571,7 +3330,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w2:cancellation#0",
    "parts": [
     {
-     "id": "eps-d-0017a",
+     "id": "eps-d-0021a",
      "context": {
       "kind": "code",
       "title": "Three numbers in float64: a = 10¹⁶, b = −10¹⁶, c = 1.",
@@ -2598,7 +3357,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed in float64: (a + b) + c = 1.0 and a + (b + c) = 0.0. In a + (b + c), c is too small to change b, so it is lost before the cancellation."
     },
     {
-     "id": "eps-d-0017b",
+     "id": "eps-d-0021b",
      "context": {
       "kind": "code",
       "title": "Three numbers in float64: a = 10¹⁶, b = −10¹⁶, c = 1.",
@@ -2632,8 +3391,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0018",
-   "serial": 18,
+   "id": "eps-d-0022",
+   "serial": 22,
    "date": "2026-12-24",
    "level": 4,
    "capstone": false,
@@ -2649,7 +3408,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w2:conditioning#0",
    "parts": [
     {
-     "id": "eps-d-0018a",
+     "id": "eps-d-0022a",
      "context": {
       "kind": "matrix",
       "title": "The 5 × 5 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
@@ -2719,7 +3478,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "κ₂(A) ≈ 476,607, computed as the ratio of A's largest and smallest singular values (from the exact AᵀA). The Hilbert matrix's columns are nearly parallel, and it gets worse fast as it grows."
     },
     {
-     "id": "eps-d-0018b",
+     "id": "eps-d-0022b",
      "context": {
       "kind": "matrix",
       "title": "The 5 × 5 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
@@ -2790,7 +3549,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 12 correct digits (relative error 3.49 × 10⁻¹³). The rule of thumb: float64 carries about 16 digits and solving loses about log₁₀ κ ≈ 5.7 of them. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0018c",
+     "id": "eps-d-0022c",
      "context": {
       "kind": "matrix",
       "title": "The 5 × 5 Hilbert matrix A: entry (i, j) is 1/(i + j − 1). The system Ax = b has b chosen so the exact solution x is all ones.",
@@ -2859,8 +3618,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0019",
-   "serial": 19,
+   "id": "eps-d-0023",
+   "serial": 23,
    "date": "2026-12-25",
    "level": 5,
    "capstone": false,
@@ -2876,7 +3635,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w2:stability#0",
    "parts": [
     {
-     "id": "eps-d-0019a",
+     "id": "eps-d-0023a",
      "context": {
       "kind": "code",
       "title": "Two ways to compute eˣ − 1 for small x, in float64.",
@@ -2911,7 +3670,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Version 2. Computed in float64 at x = 10⁻¹¹: np.expm1(x) gives 16 correct digits (relative error 8.06 × 10⁻¹⁷); np.exp(x) - 1 gives 7 correct digits (relative error 8.27 × 10⁻⁸). exp(x) is close to 1, and subtracting 1 cancels nearly all its digits; expm1 never forms the 1."
     },
     {
-     "id": "eps-d-0019b",
+     "id": "eps-d-0023b",
      "context": {
       "kind": "code",
       "title": "Two ways to compute eˣ − 1 for small x, in float64.",
@@ -2946,7 +3705,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 7 correct digits (relative error 8.27 × 10⁻⁸), against the exact value ≈ 1 × 10⁻¹¹ (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0019c",
+     "id": "eps-d-0023c",
      "context": {
       "kind": "code",
       "title": "Two ways to compute eˣ − 1 for small x, in float64.",
@@ -2985,8 +3744,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0020",
-   "serial": 20,
+   "id": "eps-d-0024",
+   "serial": 24,
    "date": "2026-12-26",
    "level": 6,
    "capstone": false,
@@ -3002,7 +3761,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w2:convergence#0",
    "parts": [
     {
-     "id": "eps-d-0020a",
+     "id": "eps-d-0024a",
      "context": {
       "kind": "iteration",
       "title": "Jacobi's method for Ax = b in float64, from x₀ = (0, 0): each step solves row i for xᵢ using the other entry from the step before.",
@@ -3201,7 +3960,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "It diverges. Computed: the error goes 1, 2.5, 6.2, 16, 39, 98, 2.4 × 10², 6.1 × 10² … over the first 8 iterates."
     },
     {
-     "id": "eps-d-0020b",
+     "id": "eps-d-0024b",
      "context": {
       "kind": "iteration",
       "title": "Jacobi's method for Ax = b in float64, from x₀ = (0, 0): each step solves row i for xᵢ using the other entry from the step before.",
@@ -3265,8 +4024,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0021",
-   "serial": 21,
+   "id": "eps-d-0025",
+   "serial": 25,
    "date": "2026-12-27",
    "level": "capstone",
    "capstone": true,
@@ -3282,7 +4041,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w2:capstone#0",
    "parts": [
     {
-     "id": "eps-d-0021a",
+     "id": "eps-d-0025a",
      "context": {
       "kind": "code",
       "title": "Two ways to compute log(1 + x) for small x, in float32.",
@@ -3317,7 +4076,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Version 1. Computed in float32 at x = 10⁻¹¹: np.log1p(x) gives 11 correct digits (relative error 5 × 10⁻¹²); np.log(1 + x) gives 0 correct digits (relative error 1). Adding 1 first rounds x to the spacing near 1; log1p works with x directly."
     },
     {
-     "id": "eps-d-0021b",
+     "id": "eps-d-0025b",
      "context": {
       "kind": "code",
       "title": "Two ways to compute log(1 + x) for small x, in float32.",
@@ -3349,7 +4108,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 0 correct digits (relative error 1), against the exact value ≈ 9.99999996 × 10⁻¹² (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0021c",
+     "id": "eps-d-0025c",
      "context": {
       "kind": "code",
       "title": "Two ways to compute log(1 + x) for small x, in float32.",
@@ -3382,8 +4141,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0022",
-   "serial": 22,
+   "id": "eps-d-0026",
+   "serial": 26,
    "date": "2026-12-28",
    "level": 1,
    "capstone": false,
@@ -3399,7 +4158,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w3:shapes#0",
    "parts": [
     {
-     "id": "eps-d-0022a",
+     "id": "eps-d-0026a",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 matrix of whole numbers.",
@@ -3442,7 +4201,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "The determinant of A is 0, computed exactly. It is zero, so A is not invertible: the third row is the sum of the first two."
     },
     {
-     "id": "eps-d-0022b",
+     "id": "eps-d-0026b",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 matrix of whole numbers.",
@@ -3488,7 +4247,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Rank 2: only two of the rows are independent. Computed exactly with fractions."
     },
     {
-     "id": "eps-d-0022c",
+     "id": "eps-d-0026c",
      "context": {
       "kind": "matrix",
       "title": "A 3 × 3 matrix of whole numbers.",
@@ -3538,8 +4297,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0023",
-   "serial": 23,
+   "id": "eps-d-0027",
+   "serial": 27,
    "date": "2026-12-29",
    "level": 2,
    "capstone": false,
@@ -3555,7 +4314,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w3:precision#0",
    "parts": [
     {
-     "id": "eps-d-0023a",
+     "id": "eps-d-0027a",
      "context": {
       "kind": "code",
       "title": "Machine-learning formats: bfloat16 (the ml_dtypes type) and float16.",
@@ -3586,7 +4345,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "512: computed in bfloat16, which keeps only 8 significant bits. Near 512 the numbers are 4 apart, so adding 1 changes nothing."
     },
     {
-     "id": "eps-d-0023b",
+     "id": "eps-d-0027b",
      "context": {
       "kind": "code",
       "title": "Machine-learning formats: bfloat16 (the ml_dtypes type) and float16.",
@@ -3614,7 +4373,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "float16. Computed from the formats: its unit roundoff is 2⁻¹¹ ≈ 4.88 × 10⁻⁴, against 2⁻⁸ ≈ 0.00391 for bfloat16. bfloat16 spends its bits on range instead: it reaches 3.39 × 10³⁸, float16 only 65,504."
     },
     {
-     "id": "eps-d-0023c",
+     "id": "eps-d-0027c",
      "context": {
       "kind": "code",
       "title": "Machine-learning formats: bfloat16 (the ml_dtypes type) and float16.",
@@ -3649,8 +4408,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0024",
-   "serial": 24,
+   "id": "eps-d-0028",
+   "serial": 28,
    "date": "2026-12-30",
    "level": 3,
    "capstone": false,
@@ -3666,7 +4425,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w3:cancellation#0",
    "parts": [
     {
-     "id": "eps-d-0024a",
+     "id": "eps-d-0028a",
      "context": {
       "kind": "code",
       "title": "Summing in float64: one 1, then 100,000 copies of 10⁻¹⁸.",
@@ -3695,7 +4454,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Smallest first. Computed in float64: as given, 13 correct digits (relative error 1 × 10⁻¹³); smallest first, 16 correct digits (relative error 7.99 × 10⁻¹⁷). Each 10⁻¹⁸ is too small to change a running sum near 1, so every one is lost; added together first, they grow large enough to count."
     },
     {
-     "id": "eps-d-0024b",
+     "id": "eps-d-0028b",
      "context": {
       "kind": "code",
       "title": "Summing in float64: one 1, then 100,000 copies of 10⁻¹⁸.",
@@ -3734,8 +4493,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0025",
-   "serial": 25,
+   "id": "eps-d-0029",
+   "serial": 29,
    "date": "2026-12-31",
    "level": 4,
    "capstone": false,
@@ -3751,7 +4510,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w3:conditioning#0",
    "parts": [
     {
-     "id": "eps-d-0025a",
+     "id": "eps-d-0029a",
      "context": {
       "kind": "matrix",
       "title": "A 2 × 2 matrix whose columns are nearly parallel.",
@@ -3794,7 +4553,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "κ₂(A) ≈ 4 × 10⁷, computed from A's singular values. Its two columns differ by only 10⁻⁷ in one entry: nearly parallel."
     },
     {
-     "id": "eps-d-0025b",
+     "id": "eps-d-0029b",
      "context": {
       "kind": "matrix",
       "title": "A 2 × 2 matrix whose columns are nearly parallel.",
@@ -3838,7 +4597,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 8 correct digits (relative error 2.04 × 10⁻⁹). Rule of thumb: about 16 − log₁₀ κ ≈ 8 digits. Even storing 1 + 10⁻⁷ in float64 rounds it, and κ magnifies that. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0025c",
+     "id": "eps-d-0029c",
      "context": {
       "kind": "matrix",
       "title": "A 2 × 2 matrix whose columns are nearly parallel.",
@@ -3882,8 +4641,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0026",
-   "serial": 26,
+   "id": "eps-d-0030",
+   "serial": 30,
    "date": "2027-01-01",
    "level": 5,
    "capstone": false,
@@ -3899,7 +4658,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w3:stability#0",
    "parts": [
     {
-     "id": "eps-d-0026a",
+     "id": "eps-d-0030a",
      "context": {
       "kind": "code",
       "title": "Two ways to compute 1 − cos x for small x, in float64.",
@@ -3934,7 +4693,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Version 2. Computed in float64 at x = 10⁻⁴: 2 * np.sin(x / 2)**2 gives 16 correct digits (relative error 7.62 × 10⁻¹⁷); 1 - np.cos(x) gives 8 correct digits (relative error 5.24 × 10⁻⁹). cos x is nearly 1 for small x, so 1 − cos x cancels; the half-angle form has no subtraction."
     },
     {
-     "id": "eps-d-0026b",
+     "id": "eps-d-0030b",
      "context": {
       "kind": "code",
       "title": "Two ways to compute 1 − cos x for small x, in float64.",
@@ -3969,7 +4728,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 8 correct digits (relative error 5.24 × 10⁻⁹), against the exact value ≈ 5 × 10⁻⁹ (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0026c",
+     "id": "eps-d-0030c",
      "context": {
       "kind": "code",
       "title": "Two ways to compute 1 − cos x for small x, in float64.",
@@ -4008,8 +4767,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0027",
-   "serial": 27,
+   "id": "eps-d-0031",
+   "serial": 31,
    "date": "2027-01-02",
    "level": 6,
    "capstone": false,
@@ -4025,7 +4784,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w3:convergence#0",
    "parts": [
     {
-     "id": "eps-d-0027a",
+     "id": "eps-d-0031a",
      "context": {
       "kind": "iteration",
       "title": "The logistic map xₖ₊₁ = 3.2·xₖ(1 − xₖ) in float64, from x₀ = 0.2. Its fixed point is x* = 1 − 1/3.2 ≈ 0.6875.",
@@ -4226,7 +4985,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "It oscillates. Computed: the error goes 0.49, 0.18, 0.11, 0.17, 0.11, 0.17, 0.11, 0.17 … over the first 8 iterates."
     },
     {
-     "id": "eps-d-0027b",
+     "id": "eps-d-0031b",
      "context": {
       "kind": "iteration",
       "title": "The logistic map xₖ₊₁ = 3.2·xₖ(1 − xₖ) in float64, from x₀ = 0.2. Its fixed point is x* = 1 − 1/3.2 ≈ 0.6875.",
@@ -4289,8 +5048,8 @@ window.EPSILONFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "eps-d-0028",
-   "serial": 28,
+   "id": "eps-d-0032",
+   "serial": 32,
    "date": "2027-01-03",
    "level": "capstone",
    "capstone": true,
@@ -4306,7 +5065,7 @@ window.EPSILONFABLES_BANK = {
    "seed": "epsilonfables-v1:w3:capstone#0",
    "parts": [
     {
-     "id": "eps-d-0028a",
+     "id": "eps-d-0032a",
      "context": {
       "kind": "iteration",
       "title": "Newton's method for √3, xₖ₊₁ = (xₖ + 3/xₖ) / 2, from x₀ = 1, run in float16, float32 and float64.",
@@ -4490,7 +5249,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "It stalls. Computed: 0.73, 0.27, 0.018, 3.7 × 10⁻⁴, 3.7 × 10⁻⁴, 3.7 × 10⁻⁴, 3.7 × 10⁻⁴, 3.7 × 10⁻⁴ … Newton converges quickly, but float16 cannot get closer to √3 than its spacing allows."
     },
     {
-     "id": "eps-d-0028b",
+     "id": "eps-d-0032b",
      "context": {
       "kind": "iteration",
       "title": "Newton's method for √3, xₖ₊₁ = (xₖ + 3/xₖ) / 2, from x₀ = 1, run in float16, float32 and float64.",
@@ -4553,7 +5312,7 @@ window.EPSILONFABLES_BANK = {
      "explanation": "Computed: 7 correct digits (relative error 5.09 × 10⁻⁸). Where the iteration stops improving is set by the format, not by the method. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
-     "id": "eps-d-0028c",
+     "id": "eps-d-0032c",
      "context": {
       "kind": "iteration",
       "title": "Newton's method for √3, xₖ₊₁ = (xₖ + 3/xₖ) / 2, from x₀ = 1, run in float16, float32 and float64.",
