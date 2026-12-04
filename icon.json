@@ -1,0 +1,17 @@
+{
+ "color": "#4d7c0f",
+ "accent": "#fbbf24",
+ "out": "icons",
+ "alt": "EpsilonFables icon: a small three-by-three matrix grid with one cell in amber",
+ "symbol": [
+  { "rect": [0.22, 0.22, 0.16, 0.16], "fill": "paper" },
+  { "rect": [0.42, 0.22, 0.16, 0.16], "fill": "paper" },
+  { "rect": [0.62, 0.22, 0.16, 0.16], "fill": "paper" },
+  { "rect": [0.22, 0.42, 0.16, 0.16], "fill": "paper" },
+  { "rect": [0.42, 0.42, 0.16, 0.16], "fill": "paper" },
+  { "rect": [0.62, 0.42, 0.16, 0.16], "fill": "accent" },
+  { "rect": [0.22, 0.62, 0.16, 0.16], "fill": "paper" },
+  { "rect": [0.42, 0.62, 0.16, 0.16], "fill": "paper" },
+  { "rect": [0.62, 0.62, 0.16, 0.16], "fill": "paper" }
+ ]
+}
