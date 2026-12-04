@@ -30,7 +30,7 @@ const LAUNCH = [
   { theme: 'conditioning', pick: 'hilbert3' },
   { theme: 'stability', pick: 'sqrt_diff' },
   { theme: 'convergence', pick: 'jacobi' },
-  { theme: 'capstone', pick: 'long_sum' },
+  { theme: 'capstone', pick: 'cos_float32' },
 ];
 const WEEKS = 4;
 const ROOT = join(__dirname, '..');

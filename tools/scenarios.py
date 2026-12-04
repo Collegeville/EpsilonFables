@@ -878,6 +878,8 @@ def conv_logistic(r):
 
 # ---------------------------------------------------------------- Sunday: the capstones
 def capstone(r, variant):
+    if variant == 2:  # week 3's daily capstone: log1p, since the launch capstone is 1 − cos x
+        return cap_float32_stability(r, key='log1p', strict=True)
     return [cap_refine, cap_sum, cap_float32_stability, cap_newton_half][variant % 4](r)
 
 
@@ -998,8 +1000,8 @@ def cap_sum(r, avoid=None):
             'parts': [q1, q2, q3], 'moral': 'Long sums need a better algorithm or a wider accumulator.', 'inputs': {'size': 3}}
 
 
-def cap_float32_stability(r):
-    key = r.choice(['log1p', 'sqrt_diff', 'one_minus_cos'])
+def cap_float32_stability(r, key=None, strict=False):
+    key = key or r.choice(['log1p', 'sqrt_diff', 'one_minus_cos'])
     p = stability(r, 0, key=key, fmt='float32')
     s = STABLE[key]
     # Also: does float64 rescue the unsafe version at the same x?
@@ -1011,6 +1013,9 @@ def cap_float32_stability(r):
     labels = ['The safe formula in float32', 'The unsafe formula in float64']
     better = 0 if d32s >= d64 else 1
     need(abs(d32s - d64) >= 1, 'too close to call')
+    # A float32 result can land closer than float32's 7 digits by luck; that is not a fair comparison.
+    # (Daily capstones only: published Unlimited questions stay exactly as they are.)
+    need(not strict or math.floor(d32s) <= N.FULL_DIGITS['float32'] and math.floor(d64) <= N.FULL_DIGITS['float64'], 'more digits than the format carries')
     q = {
         'label': 'Stability', 'kind': 'pick', 'format': 'float32 and float64',
         'solo': False,
@@ -1020,7 +1025,9 @@ def cap_float32_stability(r):
     }
     p['parts'] = [p['parts'][0], p['parts'][1], q]
     p['concept'] = 'capstone'
-    p['moral'] = 'Fix the formula before you reach for more precision.'
+    # The moral follows what was computed: which side won.
+    p['moral'] = ('Fix the formula before you reach for more precision.' if better == 0
+                  else 'More precision only delays cancellation; the right formula removes it.')
     return p
 
 
@@ -1150,7 +1157,7 @@ PICKS = {
     'hilbert3': lambda r, v: cond_hilbert(r, 3),
     'sqrt_diff': lambda r, v: stability(r, 0, key='sqrt_diff'),
     'jacobi': lambda r, v: conv_jacobi(r),
-    'long_sum': lambda r, v: cap_sum(r, avoid=4096),  # week 2's capstone adds 4,096 times
+    'cos_float32': lambda r, v: cap_float32_stability(r, key='one_minus_cos', strict=True),  # the other float32 capstone (Dec 27) is log1p
 }
 
 

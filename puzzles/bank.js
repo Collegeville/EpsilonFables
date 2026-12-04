@@ -653,11 +653,11 @@ window.EPSILONFABLES_BANK = {
    "concepts": [
     "capstone"
    ],
-   "difficulty": 8.36,
+   "difficulty": 8.34,
    "difficultyInputs": {
     "level": 8,
     "questions": 3,
-    "size": 3
+    "size": 2
    },
    "seed": "epsilonfables-v1:launch:capstone#0",
    "parts": [
@@ -665,22 +665,55 @@ window.EPSILONFABLES_BANK = {
      "id": "eps-d-0004a",
      "context": {
       "kind": "code",
-      "title": "Adding 0.1, 8,192 times, in float32, three ways.",
+      "title": "Two ways to compute 1 − cos x for small x, in float32.",
       "lines": [
-       "x = np.float32(0.1)",
-       "s = np.float32(0)",
-       "for _ in range(8192):",
-       "    s += x            # plain loop",
-       "# pairwise: split in halves, sum each half the same way, add",
-       "# Kahan: carry the low bits each addition loses into the next"
+       "# Version 1",
+       "2 * np.sin(x / 2)**2",
+       "# Version 2",
+       "1 - np.cos(x)"
       ],
-      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+      "note": "Every operation is rounded to float32; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
      "maxAttempts": 2,
-     "label": "Precision",
+     "label": "Stability",
+     "kind": "version",
+     "format": "float32",
+     "prompt": "Both compute 1 − cos x for small x in float32. With x = 10⁻³, which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "2 * np.sin(x / 2)**2"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "1 - np.cos(x)"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1. Computed in float32 at x = 10⁻³: 2 * np.sin(x / 2)**2 gives 7 correct digits (relative error 9.95 × 10⁻⁸); 1 - np.cos(x) gives 1 correct digit (relative error 0.0463). cos x is nearly 1 for small x, so 1 − cos x cancels; the half-angle form has no subtraction."
+    },
+    {
+     "id": "eps-d-0004b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute 1 − cos x for small x, in float32.",
+      "lines": [
+       "# Version 1",
+       "2 * np.sin(x / 2)**2",
+       "# Version 2",
+       "1 - np.cos(x)"
+      ],
+      "note": "Every operation is rounded to float32; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
      "kind": "pick",
      "format": "float32",
-     "prompt": "Adding 0.1 (as stored in float32) 8,192 times in a plain float32 loop: about how many correct digits? (Relative error, against the exact sum of the stored values.)",
+     "prompt": "At x = 10⁻³, about how many correct digits does 1 - np.cos(x) give in float32? (Relative error, against the exact value.)",
      "choices": [
       {
        "label": "about 1 digit"
@@ -692,74 +725,38 @@ window.EPSILONFABLES_BANK = {
        "label": "about 7 digits"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: 4 correct digits (relative error 6.47 × 10⁻⁵). Each addition rounds to the running sum's spacing, and the errors pile up as the sum grows. Correct digits are counted as −log₁₀ of the relative error, rounded down."
-    },
-    {
-     "id": "eps-d-0004b",
-     "context": {
-      "kind": "code",
-      "title": "Adding 0.1, 8,192 times, in float32, three ways.",
-      "lines": [
-       "x = np.float32(0.1)",
-       "s = np.float32(0)",
-       "for _ in range(8192):",
-       "    s += x            # plain loop",
-       "# pairwise: split in halves, sum each half the same way, add",
-       "# Kahan: carry the low bits each addition loses into the next"
-      ],
-      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
-     },
-     "maxAttempts": 2,
-     "label": "Stability",
-     "kind": "pick",
-     "format": "float32",
-     "prompt": "All three add the same numbers in float32. Which is the least accurate?",
-     "choices": [
-      {
-       "label": "Plain loop"
-      },
-      {
-       "label": "Pairwise (halves, then halves of halves)"
-      },
-      {
-       "label": "Kahan (compensated)"
-      }
-     ],
      "answer": 0,
-     "explanation": "The plain loop. Computed in float32: Plain loop: 4 correct digits (relative error 6.47 × 10⁻⁵); Pairwise (halves, then halves of halves): exact (relative error 0); Kahan (compensated): exact (relative error 0). Pairwise summation keeps partial sums of similar size; Kahan carries each step's lost low bits into the next."
+     "explanation": "Computed: 1 correct digit (relative error 0.0463), against the exact value ≈ 5.00000006 × 10⁻⁷ (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
      "id": "eps-d-0004c",
      "context": {
       "kind": "code",
-      "title": "Adding 0.1, 8,192 times, in float32, three ways.",
+      "title": "Two ways to compute 1 − cos x for small x, in float32.",
       "lines": [
-       "x = np.float32(0.1)",
-       "s = np.float32(0)",
-       "for _ in range(8192):",
-       "    s += x            # plain loop",
-       "# pairwise: split in halves, sum each half the same way, add",
-       "# Kahan: carry the low bits each addition loses into the next"
+       "# Version 1",
+       "2 * np.sin(x / 2)**2",
+       "# Version 2",
+       "1 - np.cos(x)"
       ],
-      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+      "note": "Every operation is rounded to float32; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
      "maxAttempts": 2,
-     "label": "Precision",
-     "kind": "yesno",
-     "format": "float64",
-     "prompt": "Would a plain loop with a float64 running sum (the same float32 values) also fix it?",
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32 and float64",
+     "prompt": "At the same x, which gives more correct digits: the safe formula in float32, or the unsafe one in float64? (Relative error, against the exact value.)",
      "choices": [
       {
-       "label": "Yes"
+       "label": "The safe formula in float32"
       },
       {
-       "label": "No"
+       "label": "The unsafe formula in float64"
       }
      ],
-     "answer": 0,
-     "explanation": "Yes. Computed: a float64 accumulator gives exact (relative error 0). A wider accumulator is often the simplest fix.",
-     "moral": "Long sums need a better algorithm or a wider accumulator."
+     "answer": 1,
+     "explanation": "Computed: the safe formula in float32 gives 7 digits; the unsafe one in float64 gives 10. Here float64's extra digits outlast the cancellation.",
+     "moral": "More precision only delays cancellation; the right formula removes it."
     }
    ],
    "puzzleVersion": 1
@@ -4038,7 +4035,7 @@ window.EPSILONFABLES_BANK = {
     "questions": 3,
     "size": 2
    },
-   "seed": "epsilonfables-v1:w2:capstone#0",
+   "seed": "epsilonfables-v1:w2:capstone#5",
    "parts": [
     {
      "id": "eps-d-0025a",
@@ -4047,9 +4044,9 @@ window.EPSILONFABLES_BANK = {
       "title": "Two ways to compute log(1 + x) for small x, in float32.",
       "lines": [
        "# Version 1",
-       "np.log1p(x)",
+       "np.log(1 + x)",
        "# Version 2",
-       "np.log(1 + x)"
+       "np.log1p(x)"
       ],
       "note": "Every operation is rounded to float32; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
@@ -4057,23 +4054,23 @@ window.EPSILONFABLES_BANK = {
      "label": "Stability",
      "kind": "version",
      "format": "float32",
-     "prompt": "Both compute log(1 + x) for small x in float32. With x = 10⁻¹¹, which is safe?",
+     "prompt": "Both compute log(1 + x) for small x in float32. With x = 10⁻⁶, which is safe?",
      "choices": [
       {
        "label": "Version 1",
        "lines": [
-        "np.log1p(x)"
+        "np.log(1 + x)"
        ]
       },
       {
        "label": "Version 2",
        "lines": [
-        "np.log(1 + x)"
+        "np.log1p(x)"
        ]
       }
      ],
-     "answer": 0,
-     "explanation": "Version 1. Computed in float32 at x = 10⁻¹¹: np.log1p(x) gives 11 correct digits (relative error 5 × 10⁻¹²); np.log(1 + x) gives 0 correct digits (relative error 1). Adding 1 first rounds x to the spacing near 1; log1p works with x directly."
+     "answer": 1,
+     "explanation": "Version 2. Computed in float32 at x = 10⁻⁶: np.log1p(x) gives 7 correct digits (relative error 4.53 × 10⁻⁸); np.log(1 + x) gives 1 correct digit (relative error 0.0463). Adding 1 first rounds x to the spacing near 1; log1p works with x directly."
     },
     {
      "id": "eps-d-0025b",
@@ -4082,9 +4079,9 @@ window.EPSILONFABLES_BANK = {
       "title": "Two ways to compute log(1 + x) for small x, in float32.",
       "lines": [
        "# Version 1",
-       "np.log1p(x)",
+       "np.log(1 + x)",
        "# Version 2",
-       "np.log(1 + x)"
+       "np.log1p(x)"
       ],
       "note": "Every operation is rounded to float32; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
@@ -4092,20 +4089,20 @@ window.EPSILONFABLES_BANK = {
      "label": "Stability",
      "kind": "pick",
      "format": "float32",
-     "prompt": "At x = 10⁻¹¹, about how many correct digits does np.log(1 + x) give in float32? (Relative error, against the exact value.)",
+     "prompt": "At x = 10⁻⁶, about how many correct digits does np.log(1 + x) give in float32? (Relative error, against the exact value.)",
      "choices": [
       {
-       "label": "none"
+       "label": "about 1 digit"
       },
       {
-       "label": "about 3 digits"
+       "label": "about 4 digits"
       },
       {
-       "label": "about 6 digits"
+       "label": "about 7 digits"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: 0 correct digits (relative error 1), against the exact value ≈ 9.99999996 × 10⁻¹² (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     "explanation": "Computed: 1 correct digit (relative error 0.0463), against the exact value ≈ 9.99999497 × 10⁻⁷ (computed to 60 digits). Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
      "id": "eps-d-0025c",
@@ -4114,9 +4111,9 @@ window.EPSILONFABLES_BANK = {
       "title": "Two ways to compute log(1 + x) for small x, in float32.",
       "lines": [
        "# Version 1",
-       "np.log1p(x)",
+       "np.log(1 + x)",
        "# Version 2",
-       "np.log(1 + x)"
+       "np.log1p(x)"
       ],
       "note": "Every operation is rounded to float32; np.log1p, np.expm1 and the like are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
@@ -4133,9 +4130,9 @@ window.EPSILONFABLES_BANK = {
        "label": "The unsafe formula in float64"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: the safe formula in float32 gives 11 digits; the unsafe one in float64 gives 7. The right formula in a small format beats the wrong one in a large format.",
-     "moral": "Fix the formula before you reach for more precision."
+     "answer": 1,
+     "explanation": "Computed: the safe formula in float32 gives 7 digits; the unsafe one in float64 gives 16. Here float64's extra digits outlast the cancellation.",
+     "moral": "More precision only delays cancellation; the right formula removes it."
     }
    ],
    "puzzleVersion": 1
