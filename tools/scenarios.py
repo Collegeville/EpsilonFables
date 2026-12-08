@@ -215,7 +215,7 @@ def fp_tenths(r):
     q1 = {
         'label': 'Precision', 'kind': 'yesno', 'format': 'float64',
         'prompt': f'In float64 (Python floats), is 0.{a} + 0.{b} == 0.{a + b} True?', 'choices': c, 'answer': ans,
-        'explanation': f'{"True" if eq else "False"}. Computed in float64: 0.{a} + 0.{b} gives {N.show(s)} and 0.{a + b} is stored as {N.show(target)}. Tenths have no exact binary form, so each is rounded when stored, and the sum is rounded again.',
+        'explanation': f'{"True" if eq else "False"}. Computed in float64, the sum is a different number from the one stored for 0.{a + b}. Tenths have no exact binary form, so each is rounded when stored, and the sum is rounded again.',
     }
     need(not eq, 'equal; pick another pair')
     alts = {N.short(s), f'0.{a + b}', N.short(N.round_to(Fr(a + b, 10) - Fr(1, 10 ** 17) * 3, 'float64')).replace('0.3', '0.29999999999999999')}
