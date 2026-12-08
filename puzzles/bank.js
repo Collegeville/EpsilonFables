@@ -999,7 +999,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "False. Computed in float64: 0.1 + 0.2 gives 0.30000000000000004 and 0.3 is stored as 0.3. Tenths have no exact binary form, so each is rounded when stored, and the sum is rounded again."
+     "explanation": "False. Computed in float64, the sum is a different number from the one stored for 0.3. Tenths have no exact binary form, so each is rounded when stored, and the sum is rounded again."
     },
     {
      "id": "eps-d-0006b",
@@ -1062,7 +1062,7 @@ window.EPSILONFABLES_BANK = {
      "moral": "Decimal fractions are rounded the moment they are stored."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "eps-d-0007",
@@ -5839,11 +5839,11 @@ window.EPSILONFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "False. Computed in float64: 0.1 + 0.2 gives 0.30000000000000004 and 0.3 is stored as 0.3. Tenths have no exact binary form, so each is rounded when stored, and the sum is rounded again.",
+   "explanation": "False. Computed in float64, the sum is a different number from the one stored for 0.3. Tenths have no exact binary form, so each is rounded when stored, and the sum is rounded again.",
    "moral": "Decimal fractions are rounded the moment they are stored.",
    "seed": "epsilonfables-v1:u0:precision#0",
    "serial": 8,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "eps-u-0009",

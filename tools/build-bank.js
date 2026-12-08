@@ -33,6 +33,10 @@ const LAUNCH = [
   { theme: 'capstone', pick: 'cos_float32' },
 ];
 const WEEKS = 4;
+// Unlimited objects use variants from 4 on, fixed when the bank had four weeks, so adding weeks never
+// changes an Unlimited puzzle.
+const UNLIMITED_VARIANT = 4;
+const UNLIMITED_ROUNDS = 3;
 const ROOT = join(__dirname, '..');
 const THEMES = ['shapes', 'precision', 'cancellation', 'conditioning', 'stability', 'convergence', 'capstone'];
 const LABELS = ['Shape', 'Precision', 'Conditioning', 'Stability', 'Convergence'];
@@ -101,7 +105,7 @@ function build() {
   for (let w = 0; w < WEEKS; w++) for (const theme of THEMES) days.push({ theme, seed: `${SEED}:w${w}:${theme}`, variant: w });
   // Unlimited: three more objects per theme, then each question that reads on its own.
   const unlimited = [];
-  for (let k = 0; k < 3; k++) for (const theme of THEMES) unlimited.push({ theme, seed: `${SEED}:u${k}:${theme}`, variant: WEEKS + k });
+  for (let k = 0; k < UNLIMITED_ROUNDS; k++) for (const theme of THEMES) unlimited.push({ theme, seed: `${SEED}:u${k}:${theme}`, variant: UNLIMITED_VARIANT + k });
   const orders = [];
   for (let k = 0; k < 7; k++) orders.push({ kind: k % 2 ? 'sums' : 'formulas', seed: `${SEED}:order${k}` });
   const got = compute({ days, unlimited, orders });
