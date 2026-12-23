@@ -5371,6 +5371,14215 @@ window.EPSILONFABLES_BANK = {
     }
    ],
    "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0033",
+   "serial": 33,
+   "date": "2027-01-04",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.34,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 2,
+    "size": 7
+   },
+   "seed": "epsilonfables-v1:p2w0:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0033a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two columns of whole numbers, v and w.",
+      "matrices": [
+       {
+        "name": "v",
+        "rows": [
+         [
+          "-1"
+         ],
+         [
+          "-1"
+         ],
+         [
+          "-1"
+         ]
+        ]
+       },
+       {
+        "name": "w",
+        "rows": [
+         [
+          "1"
+         ],
+         [
+          "1"
+         ],
+         [
+          "-3"
+         ],
+         [
+          "2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "v is a column of 3 numbers and w a column of 4. What shape is the outer product v wᵀ?",
+     "choices": [
+      {
+       "label": "3 × 4"
+      },
+      {
+       "label": "3 × 1"
+      },
+      {
+       "label": "1 × 1"
+      },
+      {
+       "label": "4 × 3"
+      }
+     ],
+     "answer": 0,
+     "explanation": "3 × 4: v is 3 × 1 and wᵀ is 1 × 4. The inner sizes (1 and 1) match and disappear. Computed by multiplying them."
+    },
+    {
+     "id": "eps-d-0033b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two columns of whole numbers, v and w.",
+      "matrices": [
+       {
+        "name": "v",
+        "rows": [
+         [
+          "-1"
+         ],
+         [
+          "-1"
+         ],
+         [
+          "-1"
+         ]
+        ]
+       },
+       {
+        "name": "w",
+        "rows": [
+         [
+          "1"
+         ],
+         [
+          "1"
+         ],
+         [
+          "-3"
+         ],
+         [
+          "2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of v wᵀ (the number of linearly independent columns)?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Rank 1, computed exactly with fractions. Column j of v wᵀ is v times the j-th entry of w, so every column is a multiple of v.",
+     "moral": "An outer product of two vectors has rank one, however big it is."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0034",
+   "serial": 34,
+   "date": "2027-01-05",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w0:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0034a",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, single precision (float32).",
+      "lines": [
+       "n = np.float32(2**24)   # 16,777,216",
+       "n + np.float32(1)",
+       "n + np.float32(3)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "In float32, with n = 2²⁴ = 16,777,216, does n + 1 come out exactly equal to n?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float32, n + 1 rounds back to n. float32 keeps 24 significant bits, so from 2²⁴ up the numbers are 2 apart, and n + 1 falls exactly between n and n + 2."
+    },
+    {
+     "id": "eps-d-0034b",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, single precision (float32).",
+      "lines": [
+       "n = np.float32(2**24)   # 16,777,216",
+       "n + np.float32(1)",
+       "n + np.float32(3)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, what does n + 3 give?",
+     "choices": [
+      {
+       "label": "16,777,219"
+      },
+      {
+       "label": "16,777,218"
+      },
+      {
+       "label": "16,777,216"
+      },
+      {
+       "label": "16,777,220"
+      }
+     ],
+     "answer": 3,
+     "explanation": "16,777,220: computed in float32. n + 3 is exactly halfway between n + 2 and n + 4, and a tie goes to the neighbor whose last bit is even, n + 4."
+    },
+    {
+     "id": "eps-d-0034c",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, single precision (float32).",
+      "lines": [
+       "n = np.float32(2**24)   # 16,777,216",
+       "n + np.float32(1)",
+       "n + np.float32(3)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, what is the gap between 2n = 33,554,432 and the next larger float32 number?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "4"
+      },
+      {
+       "label": "8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "4: computed as the next float32 number after 2n, minus 2n. Each power of two doubles the gap.",
+     "moral": "Past a power of two, whole numbers are skipped, and ties go to even."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0035",
+   "serial": 35,
+   "date": "2027-01-06",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w0:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0035a",
+     "context": {
+      "kind": "code",
+      "title": "The sample variance of 4 numbers near 10⁸, in float64, two ways.",
+      "lines": [
+       "x = np.array([100000004, 100000007, 100000013, 100000016], dtype=np.float64)",
+       "n = len(x)",
+       "# Version 1",
+       "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)",
+       "# Version 2",
+       "m = np.sum(x) / n",
+       "v = np.sum((x - m)**2) / (n - 1)"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute the sample variance of x in float64. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "m = np.sum(x) / n",
+        "v = np.sum((x - m)**2) / (n - 1)"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2, the two-pass formula. Computed in float64: it gives the exact answer. Subtracting the mean first leaves small numbers, so nothing large cancels."
+    },
+    {
+     "id": "eps-d-0035b",
+     "context": {
+      "kind": "code",
+      "title": "The sample variance of 4 numbers near 10⁸, in float64, two ways.",
+      "lines": [
+       "x = np.array([100000004, 100000007, 100000013, 100000016], dtype=np.float64)",
+       "n = len(x)",
+       "# Version 1",
+       "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)",
+       "# Version 2",
+       "m = np.sum(x) / n",
+       "v = np.sum((x - m)**2) / (n - 1)"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, about how many correct digits does the one-pass formula give? (Relative error, against the exact variance, 30.)",
+     "choices": [
+      {
+       "label": "about 1 digit"
+      },
+      {
+       "label": "about 5 digits"
+      },
+      {
+       "label": "about 9 digits"
+      },
+      {
+       "label": "about 13 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: the one-pass formula gives 29.333333333333332, so 1 correct digit (relative error 0.0222). Σx² and (Σx)²/n are both about 4 × 10¹⁶ and agree in nearly every digit; their difference is mostly the rounding error in each. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Subtract the mean before you square, not after."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0036",
+   "serial": 36,
+   "date": "2027-01-07",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.48,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w0:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0036a",
+     "context": {
+      "kind": "matrix",
+      "title": "The 4 × 4 Vandermonde matrix A for the nodes t = 1, 2, 3, 4: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 4 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "1",
+          "2",
+          "4",
+          "8"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "About how large is κ₂(A), the condition number of A in the 2-norm? (A property of the exact matrix, computed exactly, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10³"
+      },
+      {
+       "label": "about 10⁷"
+      },
+      {
+       "label": "about 10¹¹"
+      },
+      {
+       "label": "about 10¹⁵"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(A) ≈ 1,171, computed from A's singular values (from the exact AᵀA). The columns 1, t, t², … grow alike across the nodes, so they point in nearly the same direction."
+    },
+    {
+     "id": "eps-d-0036b",
+     "context": {
+      "kind": "matrix",
+      "title": "The 4 × 4 Vandermonde matrix A for the nodes t = 1, 2, 3, 4: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 4 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "1",
+          "2",
+          "4",
+          "8"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Solving Ax = b in float64 (Gaussian elimination with partial pivoting), with b chosen so the exact solution is x = (1, 1/2, 1/3, …): about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: 14 correct digits (relative error 1.29 × 10⁻¹⁵). Rule of thumb: float64's 16 digits, less log₁₀ κ ≈ 3.1. b is rounded when stored, and κ magnifies that. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0036c",
+     "context": {
+      "kind": "matrix",
+      "title": "The 4 × 4 Vandermonde matrix A for the nodes t = 1, 2, 3, 4: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 4 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "1",
+          "2",
+          "4",
+          "8"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "With one more node, t = 5 (a 5 × 5 matrix), how would κ₂, the 2-norm condition number, change? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "Less than 10 times larger"
+      },
+      {
+       "label": "Between 10 and 100 times larger"
+      },
+      {
+       "label": "More than 100 times larger"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: κ₂ goes from 1,171 to 26,170, 22 times larger. Each extra power of t makes the columns more alike.",
+     "moral": "Monomials 1, t, t², … make an ill-conditioned basis."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0037",
+   "serial": 37,
+   "date": "2027-01-08",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.34,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w0:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0037a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float64.",
+      "lines": [
+       "x, y = 3e200, 4e200",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float64; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute √(x² + y²) in float64. Which is safe for x = 3 × 10²⁰⁰ and y = 4 × 10²⁰⁰?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "np.sqrt(x*x + y*y)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+        "m * np.sqrt(1 + (s/m)**2)"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2. Computed in float64: it gives 4.9999999999999995 × 10²⁰⁰, relative error 6.8 × 10⁻¹⁷, as accurate as float64 allows. Dividing by the larger of the two first keeps every intermediate value near 1. (np.hypot does this for you.)"
+    },
+    {
+     "id": "eps-d-0037b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float64.",
+      "lines": [
+       "x, y = 3e200, 4e200",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float64; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "With x = 3 × 10²⁰⁰ and y = 4 × 10²⁰⁰, what does np.sqrt(x*x + y*y) return in float64?",
+     "choices": [
+      {
+       "label": "5 × 10²⁰⁰"
+      },
+      {
+       "label": "inf"
+      },
+      {
+       "label": "0.0"
+      },
+      {
+       "label": "nan"
+      }
+     ],
+     "answer": 1,
+     "explanation": "inf: computed in float64. x*x is already too big for the format, so it overflows to inf, though the answer, 5 × 10²⁰⁰, is an ordinary float64 number."
+    },
+    {
+     "id": "eps-d-0037c",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float64.",
+      "lines": [
+       "x, y = 3e200, 4e200",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float64; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, what is the smallest power of ten t for which t*t overflows?",
+     "choices": [
+      {
+       "label": "10¹⁴³"
+      },
+      {
+       "label": "10¹⁴⁷"
+      },
+      {
+       "label": "10¹⁵¹"
+      },
+      {
+       "label": "10¹⁵⁵"
+      }
+     ],
+     "answer": 3,
+     "explanation": "10¹⁵⁵: computed in float64, 10¹⁵⁴ squared still fits and 10¹⁵⁵ squared does not. The largest float64 number is 1.8 × 10³⁰⁸, and its square root is 1.34 × 10¹⁵⁴.",
+     "moral": "Scale before you square: intermediate results can overflow or underflow when the answer would not."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0038",
+   "serial": 38,
+   "date": "2027-01-09",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w0:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0038a",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x³ = 2 on [1, 2] in float64: each step keeps the half of the interval where x³ − 2 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 1.259921.",
+      "lines": [
+       "lo, hi = 1.0, 2.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**3 - 2 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "1.5"
+        ],
+        [
+         "1",
+         "1.25"
+        ],
+        [
+         "2",
+         "1.375"
+        ],
+        [
+         "3",
+         "1.3125"
+        ],
+        [
+         "4",
+         "1.28125"
+        ],
+        [
+         "5",
+         "1.265625"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the error |xₖ − x*| do?",
+     "choices": [
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -0.62,
+        -2,
+        -0.94,
+        -1.28,
+        -1.67,
+        -2.24,
+        -2.68,
+        -2.75,
+        -3.81,
+        -3.09,
+        -3.48,
+        -4.05,
+        -4.48,
+        -4.56,
+        -5.55,
+        -4.91,
+        -5.32,
+        -6.01,
+        -6.03,
+        -7.62,
+        -6.34,
+        -6.67,
+        -7.02,
+        -7.45,
+        -8.24,
+        -8.04,
+        -8.78,
+        -8.69,
+        -9.71,
+        -9.13,
+        -9.57
+       ]
+      }
+     ],
+     "answer": 3,
+     "explanation": "It settles. Computed: the error goes 0.24, 0.0099, 0.12, 0.053, 0.021, 0.0057, 0.0021, 0.0018 … over the first 8 iterates."
+    },
+    {
+     "id": "eps-d-0038b",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x³ = 2 on [1, 2] in float64: each step keeps the half of the interval where x³ − 2 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 1.259921.",
+      "lines": [
+       "lo, hi = 1.0, 2.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**3 - 2 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "1.5"
+        ],
+        [
+         "1",
+         "1.25"
+        ],
+        [
+         "2",
+         "1.375"
+        ],
+        [
+         "3",
+         "1.3125"
+        ],
+        [
+         "4",
+         "1.28125"
+        ],
+        [
+         "5",
+         "1.265625"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how many bisection steps does each tenfold drop in the relative error (one more correct digit) take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 3.3: each step halves the interval, and 2ⁿ = 10 for n = log₂ 10 ≈ 3.3. Measured over the run: 3.3 steps per digit."
+    },
+    {
+     "id": "eps-d-0038c",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x³ = 2 on [1, 2] in float64: each step keeps the half of the interval where x³ − 2 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 1.259921.",
+      "lines": [
+       "lo, hi = 1.0, 2.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**3 - 2 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "1.5"
+        ],
+        [
+         "1",
+         "1.25"
+        ],
+        [
+         "2",
+         "1.375"
+        ],
+        [
+         "3",
+         "1.3125"
+        ],
+        [
+         "4",
+         "1.28125"
+        ],
+        [
+         "5",
+         "1.265625"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Newton's method on the same equation, from x₀ = 2: about how many steps does it take to get as close to x* as bisection ever gets?",
+     "choices": [
+      {
+       "label": "Fewer than 10"
+      },
+      {
+       "label": "Between 10 and 30"
+      },
+      {
+       "label": "More than 30"
+      }
+     ],
+     "answer": 0,
+     "explanation": "6 steps, computed in float64, against about 60 for bisection. Bisection gains a fixed amount per step; Newton doubles its digits.",
+     "moral": "Bisection is slow but sure: a fixed digit every 3.3 steps."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0039",
+   "serial": 39,
+   "date": "2027-01-10",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.48,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w0:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0039a",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 5 in the 2-norm, b = (−7, −3, −4). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-2",
+          "1",
+          "-4"
+         ],
+         [
+          "5",
+          "-1",
+          "-2"
+         ],
+         [
+          "5",
+          "-4",
+          "-4"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "Solving Ax = b entirely in float16 (Gaussian elimination with partial pivoting): about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 2 correct digits (relative error 0.00122). float16 keeps only about 3 decimal digits, and a solve can keep no more. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0039b",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 5 in the 2-norm, b = (−7, −3, −4). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-2",
+          "1",
+          "-4"
+         ],
+         [
+          "5",
+          "-1",
+          "-2"
+         ],
+         [
+          "5",
+          "-4",
+          "-4"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float16 and float64",
+     "prompt": "Now 4 steps of iterative refinement, keeping the float16 factors: each step computes the residual b − Ax in float64, solves for the correction d with the same float16 factors (in float64 arithmetic), and sets x = x + d. About how many correct digits? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      },
+      {
+       "label": "about 16 digits"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: 16 correct digits (relative error 8.16 × 10⁻¹⁷). Step by step: 2 digits, 6 digits, 10 digits, 14 digits, 16 digits. Each step multiplies the error by at most about κ times float16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0039c",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 5 in the 2-norm, b = (−7, −3, −4). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-2",
+          "1",
+          "-4"
+         ],
+         [
+          "5",
+          "-1",
+          "-2"
+         ],
+         [
+          "5",
+          "-4",
+          "-4"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "Would a plain float64 solve (Gaussian elimination with partial pivoting, no low precision at all) keep at least one more correct digit than the refined answer? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No. Computed: the float64 solve gives 15 correct digits (relative error 2.92 × 10⁻¹⁶), the refined one 16 correct digits (relative error 8.16 × 10⁻¹⁷). Refinement converges to about the float64 rounding of the exact x, so it can match or even edge out a plain float64 solve. The slow, expensive part (the factorization) ran in float16, yet the answer has float64 accuracy.",
+     "moral": "Factor in low precision, refine in high precision: fast hardware, accurate answers."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0040",
+   "serial": 40,
+   "date": "2027-01-11",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.46,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 8
+   },
+   "seed": "epsilonfables-v1:p2w1:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0040a",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 4 × 2 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "0"
+         ],
+         [
+          "0",
+          "1"
+         ],
+         [
+          "1",
+          "-1"
+         ],
+         [
+          "-1",
+          "-3"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "A is 4 × 2. What shape is AᵀA?",
+     "choices": [
+      {
+       "label": "2 × 2"
+      },
+      {
+       "label": "4 × 4"
+      },
+      {
+       "label": "2 × 4"
+      },
+      {
+       "label": "4 × 2"
+      }
+     ],
+     "answer": 0,
+     "explanation": "2 × 2: Aᵀ is 2 × 4 and A is 4 × 2, so the inner size 4 disappears. Computed by multiplying them."
+    },
+    {
+     "id": "eps-d-0040b",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 4 × 2 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "0"
+         ],
+         [
+          "0",
+          "1"
+         ],
+         [
+          "1",
+          "-1"
+         ],
+         [
+          "-1",
+          "-3"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Is AᵀA invertible?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: det(AᵀA) = 62, computed exactly. In general, AᵀA is invertible exactly when the columns of A are independent."
+    },
+    {
+     "id": "eps-d-0040c",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 4 × 2 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "0"
+         ],
+         [
+          "0",
+          "1"
+         ],
+         [
+          "1",
+          "-1"
+         ],
+         [
+          "-1",
+          "-3"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Is AAᵀ (4 × 4) invertible?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: det(AAᵀ) = 0, computed exactly. AAᵀ has the same rank as A, 2, which is at most 2, the number of columns, and less than 4.",
+     "moral": "AᵀA and AAᵀ both have the rank of A, whatever their size."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0041",
+   "serial": 41,
+   "date": "2027-01-12",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w1:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0041a",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, float32.",
+      "lines": [
+       "a = np.float32(1e-30)",
+       "a * a",
+       "a * np.float32(1e-5)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, what is 10⁻³⁰ × 10⁻³⁰?",
+     "choices": [
+      {
+       "label": "inf"
+      },
+      {
+       "label": "about 10⁻³⁰"
+      },
+      {
+       "label": "about 10⁻⁶⁰"
+      },
+      {
+       "label": "0"
+      }
+     ],
+     "answer": 3,
+     "explanation": "0: computed in float32. The exact product, about 10⁻⁶⁰, is less than half the smallest positive float32 number, so it rounds to zero (underflow)."
+    },
+    {
+     "id": "eps-d-0041b",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, float32.",
+      "lines": [
+       "a = np.float32(1e-30)",
+       "a * a",
+       "a * np.float32(1e-5)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "About how big is the smallest positive normal float32 number (the smallest with all its significant bits)?",
+     "choices": [
+      {
+       "label": "about 10⁻⁴⁶"
+      },
+      {
+       "label": "about 10⁻⁴²"
+      },
+      {
+       "label": "about 10⁻³⁸"
+      },
+      {
+       "label": "about 10⁻³⁴"
+      }
+     ],
+     "answer": 2,
+     "explanation": "2⁻¹²⁶ ≈ 1.18 × 10⁻³⁸, computed from the format. Below it, subnormal numbers fill the gap to zero with fewer and fewer significant bits."
+    },
+    {
+     "id": "eps-d-0041c",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, float32.",
+      "lines": [
+       "a = np.float32(1e-30)",
+       "a * a",
+       "a * np.float32(1e-5)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "In float32, is 10⁻³⁰ × 10⁻⁵ zero?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed in float32, it is 9.999999462560281 × 10⁻³⁶, a normal number.",
+     "moral": "Numbers too small for the format quietly become zero."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0042",
+   "serial": 42,
+   "date": "2027-01-13",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w1:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0042a",
+     "context": {
+      "kind": "code",
+      "title": "A forward difference for the derivative of eˣ at x = 1, in float64 (the exact derivative is e ≈ 2.718).",
+      "lines": [
+       "x = 1.0",
+       "h = 10.0**-k   # k varies",
+       "d = (np.exp(x + h) - np.exp(x)) / h"
+      ],
+      "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "With h = 10⁻¹³, about how many correct digits of the derivative does d have, in float64? (Relative error, against the exact derivative.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 3 correct digits (relative error 1.68 × 10⁻⁴). The two function values agree in nearly all their digits, so the subtraction keeps mostly their rounding errors, and dividing by a tiny h magnifies them. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0042b",
+     "context": {
+      "kind": "code",
+      "title": "A forward difference for the derivative of eˣ at x = 1, in float64 (the exact derivative is e ≈ 2.718).",
+      "lines": [
+       "x = 1.0",
+       "h = 10.0**-k   # k varies",
+       "d = (np.exp(x + h) - np.exp(x)) / h"
+      ],
+      "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Which step h gives the most correct digits in float64? (Relative error, against the exact derivative.)",
+     "choices": [
+      {
+       "label": "h = 10⁻⁴"
+      },
+      {
+       "label": "h = 10⁻⁸"
+      },
+      {
+       "label": "h = 10⁻¹²"
+      }
+     ],
+     "answer": 1,
+     "explanation": "h = 10⁻⁸. Computed in float64: 10⁻⁴: 4 digits; 10⁻⁸: 8 digits; 10⁻¹²: 3 digits. A large h has truncation error about h/2, relative; a small h has rounding error that grows like u/h. The best h balances the two.",
+     "moral": "A smaller step is not always better: below the sweet spot, cancellation wins."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0043",
+   "serial": 43,
+   "date": "2027-01-14",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.36,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 2,
+    "size": 8
+   },
+   "seed": "epsilonfables-v1:p2w1:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0043a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two 2 × 2 matrices with 2 on the diagonal: A is a Jordan block (1s just above the diagonal, every eigenvalue 2); B is symmetric (1s on both sides of the diagonal).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "1"
+         ],
+         [
+          "0",
+          "2"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "2",
+          "1"
+         ],
+         [
+          "1",
+          "2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "If the bottom-left entry of A changes by ε = 10⁻¹⁰, about how far do its eigenvalues move? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁷"
+      },
+      {
+       "label": "about 10⁻¹³"
+      },
+      {
+       "label": "about 10⁻⁹"
+      },
+      {
+       "label": "about 10⁻⁵"
+      }
+     ],
+     "answer": 3,
+     "explanation": "About 1 × 10⁻⁵, computed exactly: the changed matrix has (λ − 2)² = ε, so every eigenvalue moves by √ε. A change of 10⁻¹⁰ becomes a move of 1 × 10⁻⁵."
+    },
+    {
+     "id": "eps-d-0043b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two 2 × 2 matrices with 2 on the diagonal: A is a Jordan block (1s just above the diagonal, every eigenvalue 2); B is symmetric (1s on both sides of the diagonal).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "1"
+         ],
+         [
+          "0",
+          "2"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "2",
+          "1"
+         ],
+         [
+          "1",
+          "2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "The same change, ε = 10⁻¹⁰ in the bottom-left entry, made to the symmetric matrix B: about how far do its eigenvalues move? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁸"
+      },
+      {
+       "label": "about 10⁻¹⁴"
+      },
+      {
+       "label": "about 10⁻¹⁰"
+      },
+      {
+       "label": "about 10⁻⁶"
+      }
+     ],
+     "answer": 2,
+     "explanation": "About 5 × 10⁻¹¹, computed from the exact characteristic polynomial, its roots found to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
+     "moral": "Symmetric matrices have well-conditioned eigenvalues; defective ones can be very sensitive."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0044",
+   "serial": 44,
+   "date": "2027-01-15",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.48,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w1:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0044a",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float64, with ε = 10⁻⁸: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁸",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁸",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁸"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float64; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "After classical Gram-Schmidt in float64, about how big is the largest |qᵢᵀqⱼ| for i ≠ j? (Exactly orthogonal vectors give 0.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹²"
+      },
+      {
+       "label": "about 10⁻⁸"
+      },
+      {
+       "label": "about 10⁻⁴"
+      },
+      {
+       "label": "about 1"
+      }
+     ],
+     "answer": 3,
+     "explanation": "About 0.5, computed from the float64 vectors: q₂ and q₃ are far from orthogonal. ε² = 10⁻¹⁶ is lost entirely when 1 + ε² is rounded, so to float64 the three columns look almost identical."
+    },
+    {
+     "id": "eps-d-0044b",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float64, with ε = 10⁻⁸: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁸",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁸",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁸"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float64; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Which keeps q₁, q₂, q₃ closer to orthogonal in float64?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "for j in range(3):",
+        "    v = A[:, j]",
+        "    for i in range(j):            # one at a time",
+        "        v = v - (Q[:, i] @ v) * Q[:, i]",
+        "    Q[:, j] = v / np.linalg.norm(v)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "for j in range(3):",
+        "    c = Q[:, :j].T @ A[:, j]      # all at once",
+        "    v = A[:, j] - Q[:, :j] @ c",
+        "    Q[:, j] = v / np.linalg.norm(v)"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, modified Gram-Schmidt. Computed in float64: its largest |qᵢᵀqⱼ| is 7.07 × 10⁻⁹, against 0.5 for classical. Projecting the updated vector, one direction at a time, removes the error each step leaves."
+    },
+    {
+     "id": "eps-d-0044c",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float64, with ε = 10⁻⁸: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁸",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁸",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁸"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float64; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Classical Gram-Schmidt with reorthogonalization (every projection done twice) in float64: about how big is the largest |qᵢᵀqⱼ| now?",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁷"
+      },
+      {
+       "label": "about 10⁻¹³"
+      },
+      {
+       "label": "about 10⁻⁹"
+      },
+      {
+       "label": "about 10⁻⁵"
+      }
+     ],
+     "answer": 0,
+     "explanation": "About 1.65 × 10⁻¹⁷, computed: at or below the unit roundoff of float64, 1.11 × 10⁻¹⁶. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
+     "moral": "Classical Gram-Schmidt loses orthogonality; modified or repeated Gram-Schmidt keeps it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0045",
+   "serial": 45,
+   "date": "2027-01-16",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w1:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0045a",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[10, 9], [9, 10]]",
+       "b = [19, 19]",
+       "x = [0.0] * 2",
+       "for k in range(250):",
+       "    for i in range(2):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.9, 0.19000000000000022)"
+        ],
+        [
+         "2",
+         "(1.7289999999999999, 0.3439000000000002)"
+        ],
+        [
+         "3",
+         "(1.5904899999999997, 0.4685590000000003)"
+        ],
+        [
+         "4",
+         "(1.4782968999999997, 0.5695327900000002)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the relative error ‖xₖ − x*‖ / ‖x*‖ do?",
+     "choices": [
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        0,
+        -0.07,
+        -0.16,
+        -0.25,
+        -0.34,
+        -0.43,
+        -0.53,
+        -0.62,
+        -0.71,
+        -0.8,
+        -0.89,
+        -0.98,
+        -1.07,
+        -1.17,
+        -1.26,
+        -1.35,
+        -1.44,
+        -1.53,
+        -1.62,
+        -1.71,
+        -1.81,
+        -1.9,
+        -1.99,
+        -2.08,
+        -2.17,
+        -2.26,
+        -2.36,
+        -2.45,
+        -2.54,
+        -2.63,
+        -2.72
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "It settles. Computed: the error goes 1, 0.86, 0.69, 0.56, 0.46, 0.37, 0.3, 0.24 … over the first 8 iterates."
+    },
+    {
+     "id": "eps-d-0045b",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[10, 9], [9, 10]]",
+       "b = [19, 19]",
+       "x = [0.0] * 2",
+       "for k in range(250):",
+       "    for i in range(2):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.9, 0.19000000000000022)"
+        ],
+        [
+         "2",
+         "(1.7289999999999999, 0.3439000000000002)"
+        ],
+        [
+         "3",
+         "(1.5904899999999997, 0.4685590000000003)"
+        ],
+        [
+         "4",
+         "(1.4782968999999997, 0.5695327900000002)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how many Gauss-Seidel steps does each tenfold drop in the relative error (one more correct digit) take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Measured over the run: 10.9 steps per digit (the error shrinks by about 0.810 per step)."
+    },
+    {
+     "id": "eps-d-0045c",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[10, 9], [9, 10]]",
+       "b = [19, 19]",
+       "x = [0.0] * 2",
+       "for k in range(250):",
+       "    for i in range(2):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.9, 0.19000000000000022)"
+        ],
+        [
+         "2",
+         "(1.7289999999999999, 0.3439000000000002)"
+        ],
+        [
+         "3",
+         "(1.5904899999999997, 0.4685590000000003)"
+        ],
+        [
+         "4",
+         "(1.4782968999999997, 0.5695327900000002)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Jacobi's method on the same system (each step uses only the old entries): how many steps per digit does it need, compared with Gauss-Seidel?",
+     "choices": [
+      {
+       "label": "About the same"
+      },
+      {
+       "label": "About twice as many"
+      },
+      {
+       "label": "About ten times as many"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured: Jacobi takes 21.9 steps per digit, 2.0 times as many. For matrices like this one, Gauss-Seidel's spectral radius is the square of Jacobi's, so it gains twice the digits per step.",
+     "moral": "Using each new entry at once, Gauss-Seidel doubles Jacobi's pace here."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0046",
+   "serial": 46,
+   "date": "2027-01-17",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.36,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w1:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0046a",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 1/3 and y = 1/7 each split into 3 bfloat16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 1/3 and y = 1/7, exactly",
+       "s1 = bfloat16(x); s2 = bfloat16(x - s1); s3 = bfloat16(x - s1 - s2)",
+       "t1 = bfloat16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to bfloat16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16",
+     "prompt": "About how many correct digits of x does the first piece, s₁ = bfloat16(x), have? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 2 correct digits (relative error 0.00195). bfloat16 keeps 8 significant bits. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0046b",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 1/3 and y = 1/7 each split into 3 bfloat16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 1/3 and y = 1/7, exactly",
+       "s1 = bfloat16(x); s2 = bfloat16(x - s1); s3 = bfloat16(x - s1 - s2)",
+       "t1 = bfloat16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to bfloat16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16",
+     "prompt": "And the sum of all 3 pieces, s₁ + s₂ + s₃, added exactly: about how many correct digits of x? (Relative error.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: 8 correct digits (relative error 7.45 × 10⁻⁹). Each piece holds the leading 8 bits of what is left, so 3 pieces carry at least 3 × 8 = 24 significant bits (the sign of each remainder adds a little more). Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0046c",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 1/3 and y = 1/7 each split into 3 bfloat16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 1/3 and y = 1/7, exactly",
+       "s1 = bfloat16(x); s2 = bfloat16(x - s1); s3 = bfloat16(x - s1 - s2)",
+       "t1 = bfloat16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to bfloat16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "bfloat16 and float32",
+     "prompt": "Is the product s₁ × t₁ of the leading pieces of x and y exact in float32?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed, the float32 product equals the exact one. Two 8-bit numbers multiply to at most 16 bits, and float32 keeps 24: so products of pieces, summed in higher precision, give accurate results on low-precision hardware.",
+     "moral": "Split numbers into low-precision pieces, and exact products of pieces rebuild high precision."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0047",
+   "serial": 47,
+   "date": "2027-01-18",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.48,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w2:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0047a",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 3 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "0",
+          "-3",
+          "-3"
+         ],
+         [
+          "1",
+          "2",
+          "-2",
+          "-3"
+         ],
+         [
+          "-3",
+          "2",
+          "-1",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of A?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Rank 3, computed exactly with fractions: every row is independent of the others."
+    },
+    {
+     "id": "eps-d-0047b",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 3 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "0",
+          "-3",
+          "-3"
+         ],
+         [
+          "1",
+          "2",
+          "-2",
+          "-3"
+         ],
+         [
+          "-3",
+          "2",
+          "-1",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "How many independent solutions does Ax = 0 have (the dimension of the null space of A)?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      }
+     ],
+     "answer": 0,
+     "explanation": "1: A has 4 columns and rank 3, and the columns left over, 4 − 3, each give an independent solution. Computed exactly."
+    },
+    {
+     "id": "eps-d-0047c",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 3 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "0",
+          "-3",
+          "-3"
+         ],
+         [
+          "1",
+          "2",
+          "-2",
+          "-3"
+         ],
+         [
+          "-3",
+          "2",
+          "-1",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Does Ax = b have a solution for every right-hand side b = (b₁, b₂, b₃)?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed, A has rank 3, as many as its rows, so its columns reach every b.",
+     "moral": "Rank plus the dimension of the null space equals the number of columns."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0048",
+   "serial": 48,
+   "date": "2027-01-19",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w2:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0048a",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(10):",
+       "    s += 0.1",
+       "s == 1.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64 (Python floats), after adding 0.1 to s = 0 10 times, is s == 1.0 True?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "False: computed in float64, s is a different number from 1.0. 0.1 has no exact binary form, so it is rounded when stored, and every addition rounds again."
+    },
+    {
+     "id": "eps-d-0048b",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(10):",
+       "    s += 0.1",
+       "s == 1.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "What does print(s) show in float64?",
+     "choices": [
+      {
+       "label": "1.0"
+      },
+      {
+       "label": "0.9999999999999999"
+      },
+      {
+       "label": "1.0000000000000002"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It shows 0.9999999999999999 (computed in float64). Python prints the shortest decimal that reads back as the same number; the rounding errors of the 10 additions add up instead of cancelling."
+    },
+    {
+     "id": "eps-d-0048c",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(10):",
+       "    s += 0.1",
+       "s == 1.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "With np.float32(0.1) added 10 times in float32 instead, does the sum equal 1 exactly?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed in float32, the sum is 1.0000001192092896. Fewer bits, bigger roundings: float32 misses too.",
+     "moral": "Repeated additions of a rounded step add up their rounding errors."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0049",
+   "serial": 49,
+   "date": "2027-01-20",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w2:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0049a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to sum the Taylor series for e⁻ˣ at x = 20, in float64.",
+      "lines": [
+       "x = 20.0",
+       "# Version 1",
+       "t = s = 1.0",
+       "for k in range(1, 100):",
+       "    t = t * x / k",
+       "    s = s + t",
+       "s = 1 / s",
+       "# Version 2",
+       "t = s = 1.0",
+       "for k in range(1, 100):",
+       "    t = t * (-x) / k",
+       "    s = s + t"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute e⁻ˣ at x = 20 in float64. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "t = s = 1.0",
+        "for k in range(1, 100):",
+        "    t = t * x / k",
+        "    s = s + t",
+        "s = 1 / s"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "t = s = 1.0",
+        "for k in range(1, 100):",
+        "    t = t * (-x) / k",
+        "    s = s + t"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1. Computed in float64: it gives 15 correct digits (relative error 2.21 × 10⁻¹⁶). The terms of the series for eˣ are all positive, so nothing cancels; dividing 1 by the sum loses nothing."
+    },
+    {
+     "id": "eps-d-0049b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to sum the Taylor series for e⁻ˣ at x = 20, in float64.",
+      "lines": [
+       "x = 20.0",
+       "# Version 1",
+       "t = s = 1.0",
+       "for k in range(1, 100):",
+       "    t = t * x / k",
+       "    s = s + t",
+       "s = 1 / s",
+       "# Version 2",
+       "t = s = 1.0",
+       "for k in range(1, 100):",
+       "    t = t * (-x) / k",
+       "    s = s + t"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Summing the alternating series for e⁻ˣ term by term (t = t * (−x) / k), in float64: about how many correct digits of e⁻²⁰ does s have? (Relative error, against the exact value.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 0 correct digits (relative error 1.73), against the exact value ≈ 2.061 × 10⁻⁹. The terms grow to 4.31 × 10⁷ before they shrink, and each carries a rounding error near u times its size, about 4.79 × 10⁻⁹, against an answer of 2.06 × 10⁻⁹: the digits below that rounding error are lost. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "A sum of huge terms with opposite signs cannot deliver a tiny answer."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0050",
+   "serial": 50,
+   "date": "2027-01-21",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.28,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 2,
+    "size": 4
+   },
+   "seed": "epsilonfables-v1:p2w2:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0050a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two matrices: A is the 5 × 5 identity times 0.1, and B is 2 × 2.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0.1",
+          "0",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0.1",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0.1",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "0.1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.1"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "1",
+          "1000"
+         ],
+         [
+          "0",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "det(A) = 10⁻⁵. About how large is κ₂(A), the condition number of A in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 1"
+      },
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(A) = 1, computed exactly: A is 0.1 times the identity, so every direction is scaled alike and a solve loses nothing. The determinant, 10⁻⁵, only measures how A scales volume."
+    },
+    {
+     "id": "eps-d-0050b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two matrices: A is the 5 × 5 identity times 0.1, and B is 2 × 2.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0.1",
+          "0",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0.1",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0.1",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "0.1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.1"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "1",
+          "1000"
+         ],
+         [
+          "0",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "det(B) = 1. About how large is κ₂(B), the condition number of B in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁶"
+      },
+      {
+       "label": "about 10¹⁰"
+      },
+      {
+       "label": "about 10¹⁴"
+      },
+      {
+       "label": "about 10¹⁸"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(B) ≈ 1 × 10⁶, computed from B's singular values: one direction is stretched far more than another. A determinant of 1 says nothing about that.",
+     "moral": "The determinant measures volume, not closeness to singular; κ₂ does."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0051",
+   "serial": 51,
+   "date": "2027-01-22",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.36,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w2:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0051a",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 100, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 100, 0.03",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "With h = 0.03, which version stays bounded, like the true solution, in float64?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y / (1 + h * lam)     # implicit Euler"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y - h * lam * y       # explicit Euler"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, implicit Euler. Computed in float64: after 50 steps it gives 7.89 × 10⁻³¹, decaying like the true solution. Implicit Euler divides by 1 + hλ, which is above 1 for every positive h."
+    },
+    {
+     "id": "eps-d-0051b",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 100, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 100, 0.03",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Explicit Euler with h = 0.03, 50 steps from y₀ = 1, in float64: about how big is |y₅₀|? (The exact solution has decayed to e⁻¹⁵⁰.)",
+     "choices": [
+      {
+       "label": "about 10³"
+      },
+      {
+       "label": "about 10⁷"
+      },
+      {
+       "label": "about 10¹¹"
+      },
+      {
+       "label": "about 10¹⁵"
+      }
+     ],
+     "answer": 3,
+     "explanation": "About 1.13 × 10¹⁵, computed in float64. Each step multiplies y by 1 − hλ = −2, whose size is above 1, so the numerical solution grows while the true one decays."
+    },
+    {
+     "id": "eps-d-0051c",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 100, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 100, 0.03",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "For explicit Euler on this problem, what is the largest of these steps h for which |yₖ| never grows, in float64?",
+     "choices": [
+      {
+       "label": "h = 0.002"
+      },
+      {
+       "label": "h = 0.02"
+      },
+      {
+       "label": "h = 0.2"
+      },
+      {
+       "label": "h = 2"
+      }
+     ],
+     "answer": 1,
+     "explanation": "h = 0.02, which is 2/λ. Computed: 50 steps in float64 at each h; |1 − hλ| ≤ 1 exactly when h ≤ 2/λ. Stiff problems (large λ) force tiny explicit steps.",
+     "moral": "An explicit method is stable only for small enough steps; an implicit one can take any step."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0052",
+   "serial": 52,
+   "date": "2027-01-23",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w2:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0052a",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[2, 1], [1, 2]] (λ₁ = 3), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[2, 1], [1, 2]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.8"
+        ],
+        [
+         "1",
+         "2.9756097560975605"
+        ],
+        [
+         "2",
+         "2.997260273972603"
+        ],
+        [
+         "3",
+         "2.9996952148735136"
+        ],
+        [
+         "4",
+         "2.9999661303979677"
+        ],
+        [
+         "5",
+         "2.999996236654235"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the relative error |μₖ − 3| / 3 do?",
+     "choices": [
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -1.18,
+        -2.09,
+        -3.04,
+        -3.99,
+        -4.95,
+        -5.9,
+        -6.86,
+        -7.81,
+        -8.76,
+        -9.72,
+        -10.67,
+        -11.63,
+        -12.58,
+        -13.53,
+        -14.47,
+        -15.35,
+        -17,
+        -15.83,
+        -17,
+        -15.83,
+        -17,
+        -17,
+        -15.83,
+        -17,
+        -17,
+        -15.83,
+        -17,
+        -17,
+        -15.83,
+        -17,
+        -17
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      }
+     ],
+     "answer": 2,
+     "explanation": "It settles. Measured over 40 steps in float64: the relative error of μₖ falls steadily until μₖ equals 3 exactly in float64."
+    },
+    {
+     "id": "eps-d-0052b",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[2, 1], [1, 2]] (λ₁ = 3), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[2, 1], [1, 2]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.8"
+        ],
+        [
+         "1",
+         "2.9756097560975605"
+        ],
+        [
+         "2",
+         "2.997260273972603"
+        ],
+        [
+         "3",
+         "2.9996952148735136"
+        ],
+        [
+         "4",
+         "2.9999661303979677"
+        ],
+        [
+         "5",
+         "2.999996236654235"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Each step cuts the relative error of μₖ by about what factor? (A's eigenvalues are 3 and 1.)",
+     "choices": [
+      {
+       "label": "About 1/3"
+      },
+      {
+       "label": "About 1/9"
+      },
+      {
+       "label": "About 1/2"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 1/9: measured, the error shrinks by 0.112 per step. The vector loses its second component like (1/3)ᵏ, and for a symmetric matrix the Rayleigh quotient's error is the square of that."
+    },
+    {
+     "id": "eps-d-0052c",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[2, 1], [1, 2]] (λ₁ = 3), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[2, 1], [1, 2]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.8"
+        ],
+        [
+         "1",
+         "2.9756097560975605"
+        ],
+        [
+         "2",
+         "2.997260273972603"
+        ],
+        [
+         "3",
+         "2.9996952148735136"
+        ],
+        [
+         "4",
+         "2.9999661303979677"
+        ],
+        [
+         "5",
+         "2.999996236654235"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "For B = [[2.95, 0.05], [0.05, 2.95]], whose eigenvalues 3 and 2.9 are close, about how many steps does each tenfold drop in the relative error of μₖ take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Measured: 34.8 steps per digit, run in float64. The factor per step is about (2.9/3)² ≈ 0.934, close to 1: nearly equal eigenvalues make the power method crawl.",
+     "moral": "The power method's pace is set by the ratio of the top two eigenvalues."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0053",
+   "serial": 53,
+   "date": "2027-01-24",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.36,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w2:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0053a",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in float16.",
+      "lines": [
+       "h, y = 1e-4, dtype(1)",
+       "for k in range(10000):",
+       "    y = y - h * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻ ≈ 0.367879. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, with h = 10⁻⁴ (10,000 steps), about how many correct digits of y(1) = e⁻¹ does Euler give? (Relative error.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed in float64: 4 correct digits (relative error 5 × 10⁻⁵). Euler's error shrinks in proportion to h; here it is about 5 × 10⁻⁵, relative. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0053b",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in float16.",
+      "lines": [
+       "h, y = 1e-4, dtype(1)",
+       "for k in range(10000):",
+       "    y = y - h * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻ ≈ 0.367879. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "The same 10,000 steps in float16: what is y at the end?",
+     "choices": [
+      {
+       "label": "0.0"
+      },
+      {
+       "label": "1.0"
+      },
+      {
+       "label": "0.3679"
+      }
+     ],
+     "answer": 1,
+     "explanation": "1.0: computed in float16. Each step subtracts h·y ≈ 1 × 10⁻⁴, less than half the gap between 1 and the float16 number below it (the gap is 4.88 × 10⁻⁴, half of it 2.44 × 10⁻⁴), so y − h·y rounds back to 1 every time."
+    },
+    {
+     "id": "eps-d-0053c",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in float16.",
+      "lines": [
+       "h, y = 1e-4, dtype(1)",
+       "for k in range(10000):",
+       "    y = y - h * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻ ≈ 0.367879. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "yesno",
+     "format": "float16",
+     "prompt": "In float16, would the much larger step h = 10⁻² (100 steps) give at least one more correct digit? (Relative error.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. Computed in float16: y = 0.3662109375, 2 correct digits (relative error 0.00454), against 0 digits with the small step. In low precision a smaller step can lose everything: the updates fall below the rounding.",
+     "moral": "In low precision, a smaller step can make the answer worse."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0054",
+   "serial": 54,
+   "date": "2027-01-25",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.38,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 2,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w3:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0054a",
+     "context": {
+      "kind": "matrix",
+      "title": "An upper triangular 4 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-1",
+          "-3",
+          "-1",
+          "0"
+         ],
+         [
+          "0",
+          "1",
+          "0",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "-4",
+          "-2"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "4"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is det(A), the determinant of A?",
+     "choices": [
+      {
+       "label": "0"
+      },
+      {
+       "label": "16"
+      },
+      {
+       "label": "−16"
+      },
+      {
+       "label": "−5"
+      }
+     ],
+     "answer": 1,
+     "explanation": "16, computed exactly. A is upper triangular (zeros below the diagonal), so its determinant is the product of the diagonal entries."
+    },
+    {
+     "id": "eps-d-0054b",
+     "context": {
+      "kind": "matrix",
+      "title": "An upper triangular 4 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-1",
+          "-3",
+          "-1",
+          "0"
+         ],
+         [
+          "0",
+          "1",
+          "0",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "-4",
+          "-2"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "4"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of A?",
+     "choices": [
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Rank 4, computed exactly with fractions. No diagonal entry is zero, so every column brings a new direction.",
+     "moral": "A triangular matrix shows its determinant on its diagonal."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0055",
+   "serial": 55,
+   "date": "2027-01-26",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w3:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0055a",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 1/3, cast down and back up.",
+      "lines": [
+       "x = 1 / 3",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(np.float16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64, does np.float64(np.float32(x)) == x come out True?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "False: computed, the float32 copy of x is rounded to fewer bits, and converting it back to float64 fills the rest with zeros, not with the lost bits of 1/3."
+    },
+    {
+     "id": "eps-d-0055b",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 1/3, cast down and back up.",
+      "lines": [
+       "x = 1 / 3",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(np.float16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32 and float64",
+     "prompt": "About how many correct digits of x does np.float64(np.float32(x)) keep? (Relative error, against x as stored in float64.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 7 correct digits (relative error 2.98 × 10⁻⁸). That is float32's precision: the float64 container does not restore anything. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0055c",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 1/3, cast down and back up.",
+      "lines": [
+       "x = 1 / 3",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(np.float16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16 and float64",
+     "prompt": "And through float16 instead, np.float64(np.float16(x)): about how many correct digits? (Relative error, against x as stored in float64.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 3 correct digits (relative error 2.44 × 10⁻⁴). float16 keeps 11 significant bits, about 3 decimal digits. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Casting down loses digits, and casting back up never brings them back."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0056",
+   "serial": 56,
+   "date": "2027-01-27",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.36,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w3:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0056a",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in float16: adding 1, 5,000 times.",
+      "lines": [
+       "s = np.float16(0)",
+       "for _ in range(5000):",
+       "    s += np.float16(1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "Adding 1 to a float16 running sum, starting at 0, 5,000 times: what is the sum at the end?",
+     "choices": [
+      {
+       "label": "4,096"
+      },
+      {
+       "label": "2,048"
+      },
+      {
+       "label": "1,024"
+      },
+      {
+       "label": "5,000"
+      }
+     ],
+     "answer": 1,
+     "explanation": "2,048: computed in float16. Once the sum reaches 2,048, the float16 numbers there are 2 apart, so adding 1 is a tie that rounds back to even: the sum stops growing."
+    },
+    {
+     "id": "eps-d-0056b",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in float16: adding 1, 5,000 times.",
+      "lines": [
+       "s = np.float16(0)",
+       "for _ in range(5000):",
+       "    s += np.float16(1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float16",
+     "prompt": "Adding the same 5,000 copies of 1 pairwise in float16 (halves, then halves of halves), does the sum come out exactly 5,000?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float16, pairwise summation gives 5,000. Every partial sum adds two numbers of similar size, and each of them is exact in float16."
+    },
+    {
+     "id": "eps-d-0056c",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in float16: adding 1, 5,000 times.",
+      "lines": [
+       "s = np.float16(0)",
+       "for _ in range(5000):",
+       "    s += np.float16(1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "With a float32 running sum instead (the same loop), is the final sum exact?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float32, the sum is 5,000. float32 counts by 1 exactly up to 1.68 × 10⁷.",
+     "moral": "A low-precision running sum stops growing long before the count is done."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0057",
+   "serial": 57,
+   "date": "2027-01-28",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.48,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w3:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0057a",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly the sum of the first two, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "3",
+          "1",
+          "6"
+         ],
+         [
+          "4",
+          "1",
+          "4"
+         ],
+         [
+          "7",
+          "2",
+          "10.00000002"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "About how large is κ₂(A), the condition number of A in the 2-norm? (A property of the exact matrix, computed exactly, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10²"
+      },
+      {
+       "label": "about 10⁶"
+      },
+      {
+       "label": "about 10¹⁰"
+      },
+      {
+       "label": "about 10¹⁴"
+      }
+     ],
+     "answer": 2,
+     "explanation": "κ₂(A) ≈ 1.6 × 10¹⁰, computed from A's singular values. The third row is nearly the sum of the first two, off by a single small entry, so A is close to a singular matrix."
+    },
+    {
+     "id": "eps-d-0057b",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly the sum of the first two, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "3",
+          "1",
+          "6"
+         ],
+         [
+          "4",
+          "1",
+          "4"
+         ],
+         [
+          "7",
+          "2",
+          "10.00000002"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Solving Ax = b in float64 (Gaussian elimination with partial pivoting), with b chosen so the exact solution is all ones: about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 6 correct digits (relative error 9.39 × 10⁻⁷). Rule of thumb: about 16 − log₁₀ κ ≈ 6 digits. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0057c",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly the sum of the first two, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "3",
+          "1",
+          "6"
+         ],
+         [
+          "4",
+          "1",
+          "4"
+         ],
+         [
+          "7",
+          "2",
+          "10.00000002"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "The same solve in float32 (Gaussian elimination with partial pivoting): does x keep at least one correct digit? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No. Computed: 0 correct digits (relative error 8.22). float32 carries about 7 digits, and κ ≈ 1.6 × 10¹⁰ takes about 10 of them. Worse, the float32 copy of A is exactly singular: 10.00000002 rounds to 10, so the small entry that kept A invertible is gone.",
+     "moral": "The digits a solve keeps are the format's digits less log₁₀ κ."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0058",
+   "serial": 58,
+   "date": "2027-01-29",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.34,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "size": 7
+   },
+   "seed": "epsilonfables-v1:p2w3:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0058a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to evaluate (x − 1)⁷ = x⁷ − 7x⁶ + 21x⁵ − 35x⁴ + 35x³ − 21x² + 7x − 1, in float64, at x = 1 + 10⁻².",
+      "lines": [
+       "x = 1 + 1e-2",
+       "# Version 1",
+       "p = 0.0",
+       "for a in [1, -7, 21, -35, 35, -21, 7, -1]:",
+       "    p = p * x + a",
+       "# Version 2",
+       "(x - 1)**7"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute (x − 1)⁷ in float64 near x = 1. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "p = 0.0",
+        "for a in [1, -7, 21, -35, 35, -21, 7, -1]:",
+        "    p = p * x + a"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "(x - 1)**7"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2, the factored form. Computed in float64: 16 correct digits (relative error 9.25 × 10⁻¹⁷). x − 1 is exact here, and multiplying small numbers loses nothing."
+    },
+    {
+     "id": "eps-d-0058b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to evaluate (x − 1)⁷ = x⁷ − 7x⁶ + 21x⁵ − 35x⁴ + 35x³ − 21x² + 7x − 1, in float64, at x = 1 + 10⁻².",
+      "lines": [
+       "x = 1 + 1e-2",
+       "# Version 1",
+       "p = 0.0",
+       "for a in [1, -7, 21, -35, 35, -21, 7, -1]:",
+       "    p = p * x + a",
+       "# Version 2",
+       "(x - 1)**7"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "At x = 1 + 10⁻², about how many correct digits does the expanded form (by Horner's rule) give in float64? (Relative error, against the exact value at the stored x.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 0 correct digits (relative error 0.201), against the exact value ≈ 1 × 10⁻¹⁴. The terms are as large as 36.4 and nearly cancel; their rounding errors, near u times that, swamp the tiny answer. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Expanded polynomials cancel near their roots; keep the factored form when you have it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0059",
+   "serial": 59,
+   "date": "2027-01-30",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w3:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0059a",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x² − 2x + 1 = (x − 1)², in float64, from x₀ = 2, with f and f′ evaluated in the expanded form. x* = 1, a root of multiplicity 2.",
+      "lines": [
+       "x = 2.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.0"
+        ],
+        [
+         "1",
+         "1.5"
+        ],
+        [
+         "2",
+         "1.25"
+        ],
+        [
+         "3",
+         "1.125"
+        ],
+        [
+         "4",
+         "1.0625"
+        ],
+        [
+         "5",
+         "1.03125"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the error |xₖ − x*| do?",
+     "choices": [
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        0,
+        -0.3,
+        -0.6,
+        -0.9,
+        -1.2,
+        -1.51,
+        -1.81,
+        -2.11,
+        -2.41,
+        -2.71,
+        -3.01,
+        -3.31,
+        -3.61,
+        -3.91,
+        -4.21,
+        -4.52,
+        -4.82,
+        -5.12,
+        -5.42,
+        -5.72,
+        -6.02,
+        -6.32,
+        -6.62,
+        -6.92,
+        -7.22,
+        -7.53,
+        -7.83,
+        -8.13,
+        -8.13,
+        -8.13,
+        -8.13
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -0.58,
+        -0.7,
+        -0.93,
+        -1.07,
+        -1.26,
+        -1.42,
+        -1.6,
+        -1.77,
+        -1.95,
+        -2.11,
+        -2.29,
+        -2.46,
+        -2.63,
+        -2.8,
+        -2.97,
+        -3.15,
+        -3.32,
+        -3.49,
+        -3.66,
+        -3.83,
+        -4,
+        -4.17,
+        -4.35,
+        -4.52,
+        -4.69,
+        -4.86,
+        -5.03,
+        -5.2,
+        -5.38,
+        -5.55,
+        -5.72
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "It stalls. Measured over 80 steps in float64: the error falls steadily at first, then stops well short of zero and stays there."
+    },
+    {
+     "id": "eps-d-0059b",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x² − 2x + 1 = (x − 1)², in float64, from x₀ = 2, with f and f′ evaluated in the expanded form. x* = 1, a root of multiplicity 2.",
+      "lines": [
+       "x = 2.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.0"
+        ],
+        [
+         "1",
+         "1.5"
+        ],
+        [
+         "2",
+         "1.25"
+        ],
+        [
+         "3",
+         "1.125"
+        ],
+        [
+         "4",
+         "1.0625"
+        ],
+        [
+         "5",
+         "1.03125"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Before roundoff takes over, does it converge linearly (a fixed factor per step) or quadratically (digits double each step)?",
+     "choices": [
+      {
+       "label": "Linearly"
+      },
+      {
+       "label": "Quadratically"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Linearly: measured, each error is 0.500 times the one before, which is (m − 1)/m for a root of multiplicity m = 2. Newton doubles digits only at a simple root, where f′ is not zero."
+    },
+    {
+     "id": "eps-d-0059c",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x² − 2x + 1 = (x − 1)², in float64, from x₀ = 2, with f and f′ evaluated in the expanded form. x* = 1, a root of multiplicity 2.",
+      "lines": [
+       "x = 2.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.0"
+        ],
+        [
+         "1",
+         "1.5"
+        ],
+        [
+         "2",
+         "1.25"
+        ],
+        [
+         "3",
+         "1.125"
+        ],
+        [
+         "4",
+         "1.0625"
+        ],
+        [
+         "5",
+         "1.03125"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "After 80 steps in float64, about how many correct digits of the root 1 does x₈₀ have? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      },
+      {
+       "label": "about 16 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 8 correct digits (relative error 7.45 × 10⁻⁹). At x₈₀ the expanded form gives f = 0.0, but the true value (x − 1)² there is 5.6 × 10⁻¹⁷: once the true f is as small as the rounding error of the expanded form, the computed f no longer points toward the root. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "At a multiple root Newton slows to linear, and roundoff limits how close it can get."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0060",
+   "serial": 60,
+   "date": "2027-01-31",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.42,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 6
+   },
+   "seed": "epsilonfables-v1:p2w3:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0060a",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻³, and b = Ax for the exact solution x = (3, −1).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻³",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻³"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float32. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "κ₂(A) ≈ 1,414 in the 2-norm. About how large is κ₂(AᵀA), the condition number of the normal-equations matrix in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁶"
+      },
+      {
+       "label": "about 10¹⁰"
+      },
+      {
+       "label": "about 10¹⁴"
+      },
+      {
+       "label": "about 10¹⁸"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(AᵀA) ≈ 2 × 10⁶, computed exactly: the square of κ₂(A). Forming AᵀA squares the condition number."
+    },
+    {
+     "id": "eps-d-0060b",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻³, and b = Ax for the exact solution x = (3, −1).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻³",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻³"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float32. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "Forming AᵀA and Aᵀb in float32 and solving the normal equations AᵀA x = Aᵀb by Gaussian elimination with partial pivoting: about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 1 digit"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 7 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float32: 1 correct digit (relative error 0.0559). Rule of thumb: float32's 7 digits less log₁₀ κ₂(AᵀA). Here forming 1 + δ² already keeps only 1 digit of δ². Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0060c",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻³, and b = Ax for the exact solution x = (3, −1).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻³",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻³"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float32. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "The same least-squares problem by QR instead, in float32 (modified Gram-Schmidt on A with b as an extra column, then back substitution): which is more accurate? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "The normal equations"
+      },
+      {
+       "label": "QR (modified Gram-Schmidt)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "QR. Computed in float32: QR gives 7 correct digits (relative error 7.77 × 10⁻⁸), the normal equations 1 digit. QR works with A itself, so its error grows with κ₂(A), not with κ₂(A)².",
+     "moral": "The normal equations square the condition number; QR does not."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0061",
+   "serial": 61,
+   "date": "2027-02-01",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.34,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 2,
+    "size": 7
+   },
+   "seed": "epsilonfables-v1:p2w4:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0061a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two columns of whole numbers, v and w.",
+      "matrices": [
+       {
+        "name": "v",
+        "rows": [
+         [
+          "-1"
+         ],
+         [
+          "-2"
+         ],
+         [
+          "3"
+         ],
+         [
+          "1"
+         ],
+         [
+          "-1"
+         ]
+        ]
+       },
+       {
+        "name": "w",
+        "rows": [
+         [
+          "1"
+         ],
+         [
+          "-2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "v is a column of 5 numbers and w a column of 2. What shape is the outer product v wᵀ?",
+     "choices": [
+      {
+       "label": "1 × 1"
+      },
+      {
+       "label": "5 × 1"
+      },
+      {
+       "label": "5 × 2"
+      },
+      {
+       "label": "2 × 5"
+      }
+     ],
+     "answer": 2,
+     "explanation": "5 × 2: v is 5 × 1 and wᵀ is 1 × 2. The inner sizes (1 and 1) match and disappear. Computed by multiplying them."
+    },
+    {
+     "id": "eps-d-0061b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two columns of whole numbers, v and w.",
+      "matrices": [
+       {
+        "name": "v",
+        "rows": [
+         [
+          "-1"
+         ],
+         [
+          "-2"
+         ],
+         [
+          "3"
+         ],
+         [
+          "1"
+         ],
+         [
+          "-1"
+         ]
+        ]
+       },
+       {
+        "name": "w",
+        "rows": [
+         [
+          "1"
+         ],
+         [
+          "-2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of v wᵀ (the number of linearly independent columns)?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Rank 1, computed exactly with fractions. Column j of v wᵀ is v times the j-th entry of w, so every column is a multiple of v.",
+     "moral": "An outer product of two vectors has rank one, however big it is."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0062",
+   "serial": 62,
+   "date": "2027-02-02",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w4:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0062a",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "n = 2.0**53   # 9,007,199,254,740,992",
+       "n + 1",
+       "n + 3"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64, with n = 2⁵³ = 9,007,199,254,740,992, does n + 1 come out exactly equal to n?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float64, n + 1 rounds back to n. float64 keeps 53 significant bits, so from 2⁵³ up the numbers are 2 apart, and n + 1 falls exactly between n and n + 2."
+    },
+    {
+     "id": "eps-d-0062b",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "n = 2.0**53   # 9,007,199,254,740,992",
+       "n + 1",
+       "n + 3"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, what does n + 3 give?",
+     "choices": [
+      {
+       "label": "9,007,199,254,740,995"
+      },
+      {
+       "label": "9,007,199,254,740,992"
+      },
+      {
+       "label": "9,007,199,254,740,996"
+      },
+      {
+       "label": "9,007,199,254,740,994"
+      }
+     ],
+     "answer": 2,
+     "explanation": "9,007,199,254,740,996: computed in float64. n + 3 is exactly halfway between n + 2 and n + 4, and a tie goes to the neighbor whose last bit is even, n + 4."
+    },
+    {
+     "id": "eps-d-0062c",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "n = 2.0**53   # 9,007,199,254,740,992",
+       "n + 1",
+       "n + 3"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, what is the gap between 2n = 18,014,398,509,481,984 and the next larger float64 number?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "4"
+      },
+      {
+       "label": "8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "4: computed as the next float64 number after 2n, minus 2n. Each power of two doubles the gap.",
+     "moral": "Past a power of two, whole numbers are skipped, and ties go to even."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0063",
+   "serial": 63,
+   "date": "2027-02-03",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w4:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0063a",
+     "context": {
+      "kind": "code",
+      "title": "The sample variance of 4 numbers near 10⁴, in float32, two ways.",
+      "lines": [
+       "x = np.array([10002, 10004, 10006, 10008], dtype=np.float32)",
+       "n = len(x)",
+       "# Version 1",
+       "m = np.sum(x) / n",
+       "v = np.sum((x - m)**2) / (n - 1)",
+       "# Version 2",
+       "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)"
+      ],
+      "note": "Every operation is rounded to float32. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "version",
+     "format": "float32",
+     "prompt": "Both compute the sample variance of x in float32. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "m = np.sum(x) / n",
+        "v = np.sum((x - m)**2) / (n - 1)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, the two-pass formula. Computed in float32: it gives 7 correct digits (relative error 2.38 × 10⁻⁸). Subtracting the mean first leaves small numbers, so nothing large cancels."
+    },
+    {
+     "id": "eps-d-0063b",
+     "context": {
+      "kind": "code",
+      "title": "The sample variance of 4 numbers near 10⁴, in float32, two ways.",
+      "lines": [
+       "x = np.array([10002, 10004, 10006, 10008], dtype=np.float32)",
+       "n = len(x)",
+       "# Version 1",
+       "m = np.sum(x) / n",
+       "v = np.sum((x - m)**2) / (n - 1)",
+       "# Version 2",
+       "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)"
+      ],
+      "note": "Every operation is rounded to float32. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, about how many correct digits does the one-pass formula give? (Relative error, against the exact variance, 20/3.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 6 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float32: the one-pass formula gives 10.666666984558105, so 0 correct digits (relative error 0.6). Σx² and (Σx)²/n are both about 4 × 10⁸ and agree in nearly every digit; their difference is mostly the rounding error in each. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Subtract the mean before you square, not after."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0064",
+   "serial": 64,
+   "date": "2027-02-04",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.48,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w4:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0064a",
+     "context": {
+      "kind": "matrix",
+      "title": "The 5 × 5 Vandermonde matrix A for the nodes t = 1, 2, 3, 4, 5: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 5 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4, 1/5).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27",
+          "81"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64",
+          "256"
+         ],
+         [
+          "1",
+          "5",
+          "25",
+          "125",
+          "625"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "About how large is κ₂(A), the condition number of A in the 2-norm? (A property of the exact matrix, computed exactly, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      },
+      {
+       "label": "about 10¹⁶"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(A) ≈ 26,170, computed from A's singular values (from the exact AᵀA). The columns 1, t, t², … grow alike across the nodes, so they point in nearly the same direction."
+    },
+    {
+     "id": "eps-d-0064b",
+     "context": {
+      "kind": "matrix",
+      "title": "The 5 × 5 Vandermonde matrix A for the nodes t = 1, 2, 3, 4, 5: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 5 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4, 1/5).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27",
+          "81"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64",
+          "256"
+         ],
+         [
+          "1",
+          "5",
+          "25",
+          "125",
+          "625"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Solving Ax = b in float64 (Gaussian elimination with partial pivoting), with b chosen so the exact solution is x = (1, 1/2, 1/3, …): about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 1 digit"
+      },
+      {
+       "label": "about 5 digits"
+      },
+      {
+       "label": "about 9 digits"
+      },
+      {
+       "label": "about 13 digits"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: 13 correct digits (relative error 2.38 × 10⁻¹⁴). Rule of thumb: float64's 16 digits, less log₁₀ κ ≈ 4.4. b is rounded when stored, and κ magnifies that. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0064c",
+     "context": {
+      "kind": "matrix",
+      "title": "The 5 × 5 Vandermonde matrix A for the nodes t = 1, 2, 3, 4, 5: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 5 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4, 1/5).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27",
+          "81"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64",
+          "256"
+         ],
+         [
+          "1",
+          "5",
+          "25",
+          "125",
+          "625"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "With one more node, t = 6 (a 6 × 6 matrix), how would κ₂, the 2-norm condition number, change? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "Less than 10 times larger"
+      },
+      {
+       "label": "Between 10 and 100 times larger"
+      },
+      {
+       "label": "More than 100 times larger"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: κ₂ goes from 26,170 to 731,201, 28 times larger. Each extra power of t makes the columns more alike.",
+     "moral": "Monomials 1, t, t², … make an ill-conditioned basis."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0065",
+   "serial": 65,
+   "date": "2027-02-05",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.34,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w4:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0065a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float32.",
+      "lines": [
+       "x, y = np.float32(3e-25), np.float32(4e-25)",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float32; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float32",
+     "prompt": "Both compute √(x² + y²) in float32. Which is safe for x = 3 × 10⁻²⁵ and y = 4 × 10⁻²⁵?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "np.sqrt(x*x + y*y)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+        "m * np.sqrt(1 + (s/m)**2)"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2. Computed in float32: it gives 5.000000097707407 × 10⁻²⁵, exactly the true length of the stored float32 x and y. Dividing by the larger of the two first keeps every intermediate value near 1. (np.hypot does this for you.)"
+    },
+    {
+     "id": "eps-d-0065b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float32.",
+      "lines": [
+       "x, y = np.float32(3e-25), np.float32(4e-25)",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float32; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "With x = 3 × 10⁻²⁵ and y = 4 × 10⁻²⁵, what does np.sqrt(x*x + y*y) return in float32?",
+     "choices": [
+      {
+       "label": "5 × 10⁻²⁵"
+      },
+      {
+       "label": "0.0"
+      },
+      {
+       "label": "inf"
+      },
+      {
+       "label": "nan"
+      }
+     ],
+     "answer": 1,
+     "explanation": "0.0: computed in float32. x*x is already too small for the format, so it underflows to 0, though the answer, 5 × 10⁻²⁵, is an ordinary float32 number."
+    },
+    {
+     "id": "eps-d-0065c",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float32.",
+      "lines": [
+       "x, y = np.float32(3e-25), np.float32(4e-25)",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float32; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, what is the largest power of ten t for which t*t underflows to 0?",
+     "choices": [
+      {
+       "label": "10⁻²³"
+      },
+      {
+       "label": "10⁻¹⁹"
+      },
+      {
+       "label": "10⁻¹⁵"
+      },
+      {
+       "label": "10⁻¹¹"
+      }
+     ],
+     "answer": 0,
+     "explanation": "10⁻²³: computed in float32, 10⁻²³ squared rounds to 0 and 10⁻²² squared does not. The smallest positive float32 number (a subnormal) is 1.4 × 10⁻⁴⁵.",
+     "moral": "Scale before you square: intermediate results can overflow or underflow when the answer would not."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0066",
+   "serial": 66,
+   "date": "2027-02-06",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w4:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0066a",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x² = 5 on [2, 3] in float64: each step keeps the half of the interval where x² − 5 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 2.236068.",
+      "lines": [
+       "lo, hi = 2.0, 3.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**2 - 5 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.5"
+        ],
+        [
+         "1",
+         "2.25"
+        ],
+        [
+         "2",
+         "2.125"
+        ],
+        [
+         "3",
+         "2.1875"
+        ],
+        [
+         "4",
+         "2.21875"
+        ],
+        [
+         "5",
+         "2.234375"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the error |xₖ − x*| do?",
+     "choices": [
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -0.58,
+        -1.86,
+        -0.95,
+        -1.31,
+        -1.76,
+        -2.77,
+        -2.21,
+        -2.65,
+        -3.58,
+        -3.14,
+        -3.64,
+        -4.8,
+        -3.97,
+        -4.35,
+        -4.84,
+        -6.13,
+        -5.16,
+        -5.51,
+        -5.94,
+        -6.69,
+        -6.57,
+        -7.48,
+        -7.06,
+        -7.57,
+        -8.52,
+        -7.93,
+        -8.35,
+        -9.16,
+        -8.93,
+        -9.63,
+        -9.64
+       ]
+      }
+     ],
+     "answer": 3,
+     "explanation": "It settles. Computed: the error goes 0.26, 0.014, 0.11, 0.049, 0.017, 0.0017, 0.0061, 0.0022 … over the first 8 iterates."
+    },
+    {
+     "id": "eps-d-0066b",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x² = 5 on [2, 3] in float64: each step keeps the half of the interval where x² − 5 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 2.236068.",
+      "lines": [
+       "lo, hi = 2.0, 3.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**2 - 5 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.5"
+        ],
+        [
+         "1",
+         "2.25"
+        ],
+        [
+         "2",
+         "2.125"
+        ],
+        [
+         "3",
+         "2.1875"
+        ],
+        [
+         "4",
+         "2.21875"
+        ],
+        [
+         "5",
+         "2.234375"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how many bisection steps does each tenfold drop in the relative error (one more correct digit) take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 3.3: each step halves the interval, and 2ⁿ = 10 for n = log₂ 10 ≈ 3.3. Measured over the run: 3.3 steps per digit."
+    },
+    {
+     "id": "eps-d-0066c",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x² = 5 on [2, 3] in float64: each step keeps the half of the interval where x² − 5 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 2.236068.",
+      "lines": [
+       "lo, hi = 2.0, 3.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**2 - 5 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.5"
+        ],
+        [
+         "1",
+         "2.25"
+        ],
+        [
+         "2",
+         "2.125"
+        ],
+        [
+         "3",
+         "2.1875"
+        ],
+        [
+         "4",
+         "2.21875"
+        ],
+        [
+         "5",
+         "2.234375"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Newton's method on the same equation, from x₀ = 3: about how many steps does it take to get as close to x* as bisection ever gets?",
+     "choices": [
+      {
+       "label": "Fewer than 10"
+      },
+      {
+       "label": "Between 10 and 30"
+      },
+      {
+       "label": "More than 30"
+      }
+     ],
+     "answer": 0,
+     "explanation": "5 steps, computed in float64, against about 51 for bisection. Bisection gains a fixed amount per step; Newton doubles its digits.",
+     "moral": "Bisection is slow but sure: a fixed digit every 3.3 steps."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0067",
+   "serial": 67,
+   "date": "2027-02-07",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.48,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w4:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0067a",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 6.5 in the 2-norm, b = (4, 8, 5). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "-2",
+          "2"
+         ],
+         [
+          "5",
+          "-1",
+          "-3"
+         ],
+         [
+          "-5",
+          "3",
+          "5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16",
+     "prompt": "Solving Ax = b entirely in bfloat16 (Gaussian elimination with partial pivoting): about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 2 correct digits (relative error 0.00255). bfloat16 keeps only about 2 decimal digits, and a solve can keep no more. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0067b",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 6.5 in the 2-norm, b = (4, 8, 5). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "-2",
+          "2"
+         ],
+         [
+          "5",
+          "-1",
+          "-3"
+         ],
+         [
+          "-5",
+          "3",
+          "5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "bfloat16 and float64",
+     "prompt": "Now 8 steps of iterative refinement, keeping the bfloat16 factors: each step computes the residual b − Ax in float64, solves for the correction d with the same bfloat16 factors (in float64 arithmetic), and sets x = x + d. About how many correct digits? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      },
+      {
+       "label": "about 16 digits"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: 16 correct digits (relative error 7.25 × 10⁻¹⁷). Step by step: 2 digits, 5 digits, 7 digits, 10 digits, 13 digits, 15 digits, 16 digits, 16 digits, 16 digits. Each step multiplies the error by at most about κ times bfloat16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0067c",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 6.5 in the 2-norm, b = (4, 8, 5). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "2",
+          "-2",
+          "2"
+         ],
+         [
+          "5",
+          "-1",
+          "-3"
+         ],
+         [
+          "-5",
+          "3",
+          "5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "Would a plain float64 solve (Gaussian elimination with partial pivoting, no low precision at all) keep at least one more correct digit than the refined answer? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No. Computed: the float64 solve gives 16 correct digits (relative error 7.25 × 10⁻¹⁷), the refined one 16 correct digits (relative error 7.25 × 10⁻¹⁷). Refinement converges to about the float64 rounding of the exact x, so it can match or even edge out a plain float64 solve. The slow, expensive part (the factorization) ran in bfloat16, yet the answer has float64 accuracy.",
+     "moral": "Factor in low precision, refine in high precision: fast hardware, accurate answers."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0068",
+   "serial": 68,
+   "date": "2027-02-08",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.48,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w5:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0068a",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 5 × 3 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "-1",
+          "1"
+         ],
+         [
+          "-2",
+          "-2",
+          "-2"
+         ],
+         [
+          "1",
+          "-2",
+          "3"
+         ],
+         [
+          "1",
+          "-3",
+          "1"
+         ],
+         [
+          "0",
+          "-3",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "A is 5 × 3. What shape is AᵀA?",
+     "choices": [
+      {
+       "label": "3 × 5"
+      },
+      {
+       "label": "5 × 5"
+      },
+      {
+       "label": "3 × 3"
+      },
+      {
+       "label": "5 × 3"
+      }
+     ],
+     "answer": 2,
+     "explanation": "3 × 3: Aᵀ is 3 × 5 and A is 5 × 3, so the inner size 5 disappears. Computed by multiplying them."
+    },
+    {
+     "id": "eps-d-0068b",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 5 × 3 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "-1",
+          "1"
+         ],
+         [
+          "-2",
+          "-2",
+          "-2"
+         ],
+         [
+          "1",
+          "-2",
+          "3"
+         ],
+         [
+          "1",
+          "-3",
+          "1"
+         ],
+         [
+          "0",
+          "-3",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Is AᵀA invertible?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: det(AᵀA) = 506, computed exactly. In general, AᵀA is invertible exactly when the columns of A are independent."
+    },
+    {
+     "id": "eps-d-0068c",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 5 × 3 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "-1",
+          "1"
+         ],
+         [
+          "-2",
+          "-2",
+          "-2"
+         ],
+         [
+          "1",
+          "-2",
+          "3"
+         ],
+         [
+          "1",
+          "-3",
+          "1"
+         ],
+         [
+          "0",
+          "-3",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Is AAᵀ (5 × 5) invertible?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: det(AAᵀ) = 0, computed exactly. AAᵀ has the same rank as A, 3, which is at most 3, the number of columns, and less than 5.",
+     "moral": "AᵀA and AAᵀ both have the rank of A, whatever their size."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0069",
+   "serial": 69,
+   "date": "2027-02-09",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w5:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0069a",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, float16.",
+      "lines": [
+       "a = np.float16(1e-4)",
+       "a * a",
+       "a * np.float16(1e-1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "In float16, what is 10⁻⁴ × 10⁻⁴?",
+     "choices": [
+      {
+       "label": "inf"
+      },
+      {
+       "label": "about 10⁻⁴"
+      },
+      {
+       "label": "0"
+      },
+      {
+       "label": "about 10⁻⁸"
+      }
+     ],
+     "answer": 2,
+     "explanation": "0: computed in float16. The exact product, about 10⁻⁸, is less than half the smallest positive float16 number, so it rounds to zero (underflow)."
+    },
+    {
+     "id": "eps-d-0069b",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, float16.",
+      "lines": [
+       "a = np.float16(1e-4)",
+       "a * a",
+       "a * np.float16(1e-1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "About how big is the smallest positive normal float16 number (the smallest with all its significant bits)?",
+     "choices": [
+      {
+       "label": "about 10⁻¹²"
+      },
+      {
+       "label": "about 10⁻⁸"
+      },
+      {
+       "label": "about 10⁻⁴"
+      },
+      {
+       "label": "about 1"
+      }
+     ],
+     "answer": 2,
+     "explanation": "2⁻¹⁴ ≈ 6.1 × 10⁻⁵, computed from the format. Below it, subnormal numbers fill the gap to zero with fewer and fewer significant bits."
+    },
+    {
+     "id": "eps-d-0069c",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, float16.",
+      "lines": [
+       "a = np.float16(1e-4)",
+       "a * a",
+       "a * np.float16(1e-1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float16",
+     "prompt": "In float16, is 10⁻⁴ × 10⁻¹ zero?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed in float16, it is 1.0013580322265625 × 10⁻⁵, a subnormal number: tiny, with fewer significant bits, but not zero.",
+     "moral": "Numbers too small for the format quietly become zero."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0070",
+   "serial": 70,
+   "date": "2027-02-10",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w5:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0070a",
+     "context": {
+      "kind": "code",
+      "title": "A central difference for the derivative of sin x at x = 1, in float64 (the exact derivative is cos 1 ≈ 0.5403).",
+      "lines": [
+       "x = 1.0",
+       "h = 10.0**-k   # k varies",
+       "d = (np.sin(x + h) - np.sin(x - h)) / (2 * h)"
+      ],
+      "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "With h = 10⁻¹³, about how many correct digits of the derivative does d have, in float64? (Relative error, against the exact derivative.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 3 correct digits (relative error 3.31 × 10⁻⁴). The two function values agree in nearly all their digits, so the subtraction keeps mostly their rounding errors, and dividing by a tiny h magnifies them. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0070b",
+     "context": {
+      "kind": "code",
+      "title": "A central difference for the derivative of sin x at x = 1, in float64 (the exact derivative is cos 1 ≈ 0.5403).",
+      "lines": [
+       "x = 1.0",
+       "h = 10.0**-k   # k varies",
+       "d = (np.sin(x + h) - np.sin(x - h)) / (2 * h)"
+      ],
+      "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Which step h gives the most correct digits in float64? (Relative error, against the exact derivative.)",
+     "choices": [
+      {
+       "label": "h = 10⁻²"
+      },
+      {
+       "label": "h = 10⁻⁵"
+      },
+      {
+       "label": "h = 10⁻⁸"
+      },
+      {
+       "label": "h = 10⁻¹¹"
+      }
+     ],
+     "answer": 1,
+     "explanation": "h = 10⁻⁵. Computed in float64: 10⁻²: 4 digits; 10⁻⁵: 10 digits; 10⁻⁸: 8 digits; 10⁻¹¹: 5 digits. A large h has truncation error about h²/6, relative; a small h has rounding error that grows like u/h. The best h balances the two.",
+     "moral": "A smaller step is not always better: below the sweet spot, cancellation wins."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0071",
+   "serial": 71,
+   "date": "2027-02-11",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.38,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 2,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w5:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0071a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two 3 × 3 matrices with 1 on the diagonal: A is a Jordan block (1s just above the diagonal, every eigenvalue 1); B is symmetric (1s on both sides of the diagonal).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "1",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "1",
+          "1",
+          "0"
+         ],
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "0",
+          "1",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "If the bottom-left entry of A changes by ε = 10⁻⁹, about how far do its eigenvalues move? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁵"
+      },
+      {
+       "label": "about 10⁻¹¹"
+      },
+      {
+       "label": "about 10⁻⁷"
+      },
+      {
+       "label": "about 10⁻³"
+      }
+     ],
+     "answer": 3,
+     "explanation": "About 0.001, computed exactly: the changed matrix has (λ − 1)³ = ε, so every eigenvalue moves by ∛ε. A change of 10⁻⁹ becomes a move of 0.001."
+    },
+    {
+     "id": "eps-d-0071b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two 3 × 3 matrices with 1 on the diagonal: A is a Jordan block (1s just above the diagonal, every eigenvalue 1); B is symmetric (1s on both sides of the diagonal).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "1",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "1",
+          "1",
+          "0"
+         ],
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "0",
+          "1",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "The same change, ε = 10⁻⁹ in the bottom-left entry, made to the symmetric matrix B: about how far do its eigenvalues move? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁷"
+      },
+      {
+       "label": "about 10⁻¹³"
+      },
+      {
+       "label": "about 10⁻⁹"
+      },
+      {
+       "label": "about 10⁻⁵"
+      }
+     ],
+     "answer": 2,
+     "explanation": "About 5 × 10⁻¹⁰, computed from the exact characteristic polynomial, its roots found to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
+     "moral": "Symmetric matrices have well-conditioned eigenvalues; defective ones can be very sensitive."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0072",
+   "serial": 72,
+   "date": "2027-02-12",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.48,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w5:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0072a",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float32, with ε = 10⁻⁴: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁴",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁴",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁴"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float32; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "After classical Gram-Schmidt in float32, about how big is the largest |qᵢᵀqⱼ| for i ≠ j? (Exactly orthogonal vectors give 0.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹²"
+      },
+      {
+       "label": "about 10⁻⁸"
+      },
+      {
+       "label": "about 10⁻⁴"
+      },
+      {
+       "label": "about 1"
+      }
+     ],
+     "answer": 3,
+     "explanation": "About 0.5, computed from the float32 vectors: q₂ and q₃ are far from orthogonal. ε² = 10⁻⁸ is lost entirely when 1 + ε² is rounded, so to float32 the three columns look almost identical."
+    },
+    {
+     "id": "eps-d-0072b",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float32, with ε = 10⁻⁴: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁴",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁴",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁴"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float32; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float32",
+     "prompt": "Which keeps q₁, q₂, q₃ closer to orthogonal in float32?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "for j in range(3):",
+        "    c = Q[:, :j].T @ A[:, j]      # all at once",
+        "    v = A[:, j] - Q[:, :j] @ c",
+        "    Q[:, j] = v / np.linalg.norm(v)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "for j in range(3):",
+        "    v = A[:, j]",
+        "    for i in range(j):            # one at a time",
+        "        v = v - (Q[:, i] @ v) * Q[:, i]",
+        "    Q[:, j] = v / np.linalg.norm(v)"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2, modified Gram-Schmidt. Computed in float32: its largest |qᵢᵀqⱼ| is 7.07 × 10⁻⁵, against 0.5 for classical. Projecting the updated vector, one direction at a time, removes the error each step leaves."
+    },
+    {
+     "id": "eps-d-0072c",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float32, with ε = 10⁻⁴: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁴",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁴",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁴"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float32; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "Classical Gram-Schmidt with reorthogonalization (every projection done twice) in float32: about how big is the largest |qᵢᵀqⱼ| now?",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁷"
+      },
+      {
+       "label": "about 10⁻¹³"
+      },
+      {
+       "label": "about 10⁻⁹"
+      },
+      {
+       "label": "about 10⁻⁵"
+      }
+     ],
+     "answer": 2,
+     "explanation": "About 2.89 × 10⁻⁹, computed: at or below the unit roundoff of float32, 5.96 × 10⁻⁸. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
+     "moral": "Classical Gram-Schmidt loses orthogonality; modified or repeated Gram-Schmidt keeps it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0073",
+   "serial": 73,
+   "date": "2027-02-13",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w5:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0073a",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[4, -1, 0], [-1, 4, -1], [0, -1, 4]]",
+       "b = [3, 2, 3]",
+       "x = [0.0] * 3",
+       "for k in range(250):",
+       "    for i in range(3):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(3) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(0.75, 0.6875, 0.921875)"
+        ],
+        [
+         "2",
+         "(0.921875, 0.9609375, 0.990234375)"
+        ],
+        [
+         "3",
+         "(0.990234375, 0.9951171875, 0.998779296875)"
+        ],
+        [
+         "4",
+         "(0.998779296875, 0.9993896484375, 0.999847412109375)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the relative error ‖xₖ − x*‖ / ‖x*‖ do?",
+     "choices": [
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        0,
+        -0.63,
+        -1.29,
+        -2.2,
+        -3.1,
+        -4,
+        -4.91,
+        -5.81,
+        -6.71,
+        -7.62,
+        -8.52,
+        -9.42,
+        -10.33,
+        -11.23,
+        -12.13,
+        -13.03,
+        -13.94,
+        -14.84,
+        -15.89,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17
+       ]
+      }
+     ],
+     "answer": 3,
+     "explanation": "It settles. Computed: the error goes 1, 0.24, 0.051, 0.0063, 7.9 × 10⁻⁴, 9.9 × 10⁻⁵, 1.2 × 10⁻⁵, 1.5 × 10⁻⁶ … over the first 8 iterates."
+    },
+    {
+     "id": "eps-d-0073b",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[4, -1, 0], [-1, 4, -1], [0, -1, 4]]",
+       "b = [3, 2, 3]",
+       "x = [0.0] * 3",
+       "for k in range(250):",
+       "    for i in range(3):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(3) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(0.75, 0.6875, 0.921875)"
+        ],
+        [
+         "2",
+         "(0.921875, 0.9609375, 0.990234375)"
+        ],
+        [
+         "3",
+         "(0.990234375, 0.9951171875, 0.998779296875)"
+        ],
+        [
+         "4",
+         "(0.998779296875, 0.9993896484375, 0.999847412109375)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how many Gauss-Seidel steps does each tenfold drop in the relative error (one more correct digit) take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Measured over the run: 1.1 steps per digit (the error shrinks by about 0.136 per step)."
+    },
+    {
+     "id": "eps-d-0073c",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[4, -1, 0], [-1, 4, -1], [0, -1, 4]]",
+       "b = [3, 2, 3]",
+       "x = [0.0] * 3",
+       "for k in range(250):",
+       "    for i in range(3):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(3) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(0.75, 0.6875, 0.921875)"
+        ],
+        [
+         "2",
+         "(0.921875, 0.9609375, 0.990234375)"
+        ],
+        [
+         "3",
+         "(0.990234375, 0.9951171875, 0.998779296875)"
+        ],
+        [
+         "4",
+         "(0.998779296875, 0.9993896484375, 0.999847412109375)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Jacobi's method on the same system (each step uses only the old entries): how many steps per digit does it need, compared with Gauss-Seidel?",
+     "choices": [
+      {
+       "label": "About the same"
+      },
+      {
+       "label": "About twice as many"
+      },
+      {
+       "label": "About ten times as many"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured: Jacobi takes 2.2 steps per digit, 1.9 times as many. For matrices like this one, Gauss-Seidel's spectral radius is the square of Jacobi's, so it gains twice the digits per step.",
+     "moral": "Using each new entry at once, Gauss-Seidel doubles Jacobi's pace here."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0074",
+   "serial": 74,
+   "date": "2027-02-14",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.36,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w5:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0074a",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 2/3 and y = 1/9 each split into 2 float16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 2/3 and y = 1/9, exactly",
+       "s1 = float16(x); s2 = float16(x - s1)",
+       "t1 = float16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to float16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "About how many correct digits of x does the first piece, s₁ = float16(x), have? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 3 correct digits (relative error 2.44 × 10⁻⁴). float16 keeps 11 significant bits. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0074b",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 2/3 and y = 1/9 each split into 2 float16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 2/3 and y = 1/9, exactly",
+       "s1 = float16(x); s2 = float16(x - s1)",
+       "t1 = float16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to float16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "And the sum of both pieces, s₁ + s₂, added exactly: about how many correct digits of x? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 7 correct digits (relative error 5.96 × 10⁻⁸). Each piece holds the leading 11 bits of what is left, so 2 pieces carry at least 2 × 11 = 22 significant bits (the sign of each remainder adds a little more). Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0074c",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 2/3 and y = 1/9 each split into 2 float16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 2/3 and y = 1/9, exactly",
+       "s1 = float16(x); s2 = float16(x - s1)",
+       "t1 = float16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to float16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float16 and float32",
+     "prompt": "Is the product s₁ × t₁ of the leading pieces of x and y exact in float32?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed, the float32 product equals the exact one. Two 11-bit numbers multiply to at most 22 bits, and float32 keeps 24: so products of pieces, summed in higher precision, give accurate results on low-precision hardware.",
+     "moral": "Split numbers into low-precision pieces, and exact products of pieces rebuild high precision."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0075",
+   "serial": 75,
+   "date": "2027-02-15",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.48,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w6:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0075a",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 3 × 5 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-2",
+          "-3",
+          "1",
+          "-1",
+          "-3"
+         ],
+         [
+          "3",
+          "-1",
+          "-2",
+          "0",
+          "-3"
+         ],
+         [
+          "1",
+          "-4",
+          "-1",
+          "-1",
+          "-6"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of A?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Rank 2, computed exactly with fractions: the last row is the sum of the first two."
+    },
+    {
+     "id": "eps-d-0075b",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 3 × 5 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-2",
+          "-3",
+          "1",
+          "-1",
+          "-3"
+         ],
+         [
+          "3",
+          "-1",
+          "-2",
+          "0",
+          "-3"
+         ],
+         [
+          "1",
+          "-4",
+          "-1",
+          "-1",
+          "-6"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "How many independent solutions does Ax = 0 have (the dimension of the null space of A)?",
+     "choices": [
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 1,
+     "explanation": "3: A has 5 columns and rank 2, and the columns left over, 5 − 2, each give an independent solution. Computed exactly."
+    },
+    {
+     "id": "eps-d-0075c",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 3 × 5 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-2",
+          "-3",
+          "1",
+          "-1",
+          "-3"
+         ],
+         [
+          "3",
+          "-1",
+          "-2",
+          "0",
+          "-3"
+         ],
+         [
+          "1",
+          "-4",
+          "-1",
+          "-1",
+          "-6"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Does Ax = b have a solution for every right-hand side b = (b₁, b₂, b₃)?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed, A has rank 2, fewer than its 3 rows, so its columns reach only part of the space of right-hand sides.",
+     "moral": "Rank plus the dimension of the null space equals the number of columns."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0076",
+   "serial": 76,
+   "date": "2027-02-16",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w6:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0076a",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(100):",
+       "    s += 0.01",
+       "s == 1.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64 (Python floats), after adding 0.01 to s = 0 100 times, is s == 1.0 True?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "False: computed in float64, s is a different number from 1.0. 0.01 has no exact binary form, so it is rounded when stored, and every addition rounds again."
+    },
+    {
+     "id": "eps-d-0076b",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(100):",
+       "    s += 0.01",
+       "s == 1.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "What does print(s) show in float64?",
+     "choices": [
+      {
+       "label": "1.0000000000000007"
+      },
+      {
+       "label": "1.0"
+      },
+      {
+       "label": "0.9999999999999999"
+      }
+     ],
+     "answer": 0,
+     "explanation": "It shows 1.0000000000000007 (computed in float64). Python prints the shortest decimal that reads back as the same number; the rounding errors of the 100 additions add up instead of cancelling."
+    },
+    {
+     "id": "eps-d-0076c",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(100):",
+       "    s += 0.01",
+       "s == 1.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "With np.float32(0.01) added 100 times in float32 instead, does the sum equal 1 exactly?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed in float32, the sum is 0.9999993443489075. Fewer bits, bigger roundings: float32 misses too.",
+     "moral": "Repeated additions of a rounded step add up their rounding errors."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0077",
+   "serial": 77,
+   "date": "2027-02-17",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w6:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0077a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to sum the Taylor series for e⁻ˣ at x = 10, in float32.",
+      "lines": [
+       "x = np.float32(10)",
+       "# Version 1",
+       "t = s = np.float32(1)",
+       "for k in range(1, 60):",
+       "    t = t * x / k",
+       "    s = s + t",
+       "s = 1 / s",
+       "# Version 2",
+       "t = s = np.float32(1)",
+       "for k in range(1, 60):",
+       "    t = t * (-x) / k",
+       "    s = s + t"
+      ],
+      "note": "Every operation is rounded to float32. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "version",
+     "format": "float32",
+     "prompt": "Both compute e⁻ˣ at x = 10 in float32. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "t = s = np.float32(1)",
+        "for k in range(1, 60):",
+        "    t = t * x / k",
+        "    s = s + t",
+        "s = 1 / s"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "t = s = np.float32(1)",
+        "for k in range(1, 60):",
+        "    t = t * (-x) / k",
+        "    s = s + t"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1. Computed in float32: it gives 6 correct digits (relative error 1.34 × 10⁻⁷). The terms of the series for eˣ are all positive, so nothing cancels; dividing 1 by the sum loses nothing."
+    },
+    {
+     "id": "eps-d-0077b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to sum the Taylor series for e⁻ˣ at x = 10, in float32.",
+      "lines": [
+       "x = np.float32(10)",
+       "# Version 1",
+       "t = s = np.float32(1)",
+       "for k in range(1, 60):",
+       "    t = t * x / k",
+       "    s = s + t",
+       "s = 1 / s",
+       "# Version 2",
+       "t = s = np.float32(1)",
+       "for k in range(1, 60):",
+       "    t = t * (-x) / k",
+       "    s = s + t"
+      ],
+      "note": "Every operation is rounded to float32. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "Summing the alternating series for e⁻ˣ term by term (t = t * (−x) / k), in float32: about how many correct digits of e⁻¹⁰ does s have? (Relative error, against the exact value.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 6 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float32: 0 correct digits (relative error 2.38), against the exact value ≈ 4.54 × 10⁻⁵. The terms grow to 2,756 before they shrink, and each carries a rounding error near u times its size, about 1.64 × 10⁻⁴, against an answer of 4.54 × 10⁻⁵: the digits below that rounding error are lost. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "A sum of huge terms with opposite signs cannot deliver a tiny answer."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0078",
+   "serial": 78,
+   "date": "2027-02-18",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.28,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 2,
+    "size": 4
+   },
+   "seed": "epsilonfables-v1:p2w6:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0078a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two matrices: A is the 3 × 3 identity times 0.01, and B is 2 × 2.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0.01",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0.01",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0.01"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "100",
+          "99"
+         ],
+         [
+          "99",
+          "98"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "det(A) = 10⁻⁶. About how large is κ₂(A), the condition number of A in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 1"
+      },
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(A) = 1, computed exactly: A is 0.01 times the identity, so every direction is scaled alike and a solve loses nothing. The determinant, 10⁻⁶, only measures how A scales volume."
+    },
+    {
+     "id": "eps-d-0078b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two matrices: A is the 3 × 3 identity times 0.01, and B is 2 × 2.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0.01",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0.01",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0.01"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "100",
+          "99"
+         ],
+         [
+          "99",
+          "98"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "det(B) = −1. About how large is κ₂(B), the condition number of B in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10¹"
+      },
+      {
+       "label": "about 10⁵"
+      },
+      {
+       "label": "about 10⁹"
+      },
+      {
+       "label": "about 10¹³"
+      }
+     ],
+     "answer": 1,
+     "explanation": "κ₂(B) ≈ 39,206, computed from B's singular values: one direction is stretched far more than another. A determinant of −1 says nothing about that.",
+     "moral": "The determinant measures volume, not closeness to singular; κ₂ does."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0079",
+   "serial": 79,
+   "date": "2027-02-19",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.36,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w6:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0079a",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 50, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 50, 0.05",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "With h = 0.05, which version stays bounded, like the true solution, in float64?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y / (1 + h * lam)     # implicit Euler"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y - h * lam * y       # explicit Euler"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, implicit Euler. Computed in float64: after 50 steps it gives 6.26 × 10⁻²⁸, decaying like the true solution. Implicit Euler divides by 1 + hλ, which is above 1 for every positive h."
+    },
+    {
+     "id": "eps-d-0079b",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 50, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 50, 0.05",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Explicit Euler with h = 0.05, 50 steps from y₀ = 1, in float64: about how big is |y₅₀|? (The exact solution has decayed to e⁻¹²⁵.)",
+     "choices": [
+      {
+       "label": "about 10⁵"
+      },
+      {
+       "label": "about 10⁹"
+      },
+      {
+       "label": "about 10¹³"
+      },
+      {
+       "label": "about 10¹⁷"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 6.38 × 10⁸, computed in float64. Each step multiplies y by 1 − hλ = −1.5, whose size is above 1, so the numerical solution grows while the true one decays."
+    },
+    {
+     "id": "eps-d-0079c",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 50, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 50, 0.05",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "For explicit Euler on this problem, what is the largest of these steps h for which |yₖ| never grows, in float64?",
+     "choices": [
+      {
+       "label": "h = 0.004"
+      },
+      {
+       "label": "h = 0.04"
+      },
+      {
+       "label": "h = 0.4"
+      },
+      {
+       "label": "h = 4"
+      }
+     ],
+     "answer": 1,
+     "explanation": "h = 0.04, which is 2/λ. Computed: 50 steps in float64 at each h; |1 − hλ| ≤ 1 exactly when h ≤ 2/λ. Stiff problems (large λ) force tiny explicit steps.",
+     "moral": "An explicit method is stable only for small enough steps; an implicit one can take any step."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0080",
+   "serial": 80,
+   "date": "2027-02-20",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w6:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0080a",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[5, 2], [2, 2]] (λ₁ = 6), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[5, 2], [2, 2]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "5.96551724137931"
+        ],
+        [
+         "1",
+         "5.999035679845709"
+        ],
+        [
+         "2",
+         "5.999973208305425"
+        ],
+        [
+         "3",
+         "5.9999992557823845"
+        ],
+        [
+         "4",
+         "5.999999979327285"
+        ],
+        [
+         "5",
+         "5.999999999425757"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the relative error |μₖ − 6| / 6 do?",
+     "choices": [
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -2.24,
+        -3.79,
+        -5.35,
+        -6.91,
+        -8.46,
+        -10.02,
+        -11.58,
+        -13.13,
+        -14.72,
+        -15.83,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17,
+        -17
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      }
+     ],
+     "answer": 2,
+     "explanation": "It settles. Measured over 40 steps in float64: the relative error of μₖ falls steadily until μₖ equals 6 exactly in float64."
+    },
+    {
+     "id": "eps-d-0080b",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[5, 2], [2, 2]] (λ₁ = 6), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[5, 2], [2, 2]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "5.96551724137931"
+        ],
+        [
+         "1",
+         "5.999035679845709"
+        ],
+        [
+         "2",
+         "5.999973208305425"
+        ],
+        [
+         "3",
+         "5.9999992557823845"
+        ],
+        [
+         "4",
+         "5.999999979327285"
+        ],
+        [
+         "5",
+         "5.999999999425757"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Each step cuts the relative error of μₖ by about what factor? (A's eigenvalues are 6 and 1.)",
+     "choices": [
+      {
+       "label": "About 1/6"
+      },
+      {
+       "label": "About 1/36"
+      },
+      {
+       "label": "About 1/2"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 1/36: measured, the error shrinks by 0.028 per step. The vector loses its second component like (1/6)ᵏ, and for a symmetric matrix the Rayleigh quotient's error is the square of that."
+    },
+    {
+     "id": "eps-d-0080c",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[5, 2], [2, 2]] (λ₁ = 6), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[5, 2], [2, 2]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "5.96551724137931"
+        ],
+        [
+         "1",
+         "5.999035679845709"
+        ],
+        [
+         "2",
+         "5.999973208305425"
+        ],
+        [
+         "3",
+         "5.9999992557823845"
+        ],
+        [
+         "4",
+         "5.999999979327285"
+        ],
+        [
+         "5",
+         "5.999999999425757"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "For B = [[5.85, 0.15], [0.15, 5.85]], whose eigenvalues 6 and 5.7 are close, about how many steps does each tenfold drop in the relative error of μₖ take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Measured: 23.0 steps per digit, run in float64. The factor per step is about (5.7/6)² ≈ 0.902, close to 1: nearly equal eigenvalues make the power method crawl.",
+     "moral": "The power method's pace is set by the ratio of the top two eigenvalues."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0081",
+   "serial": 81,
+   "date": "2027-02-21",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.36,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w6:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0081a",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in bfloat16.",
+      "lines": [
+       "h, y = 1e-3, dtype(1)",
+       "for k in range(1000):",
+       "    y = y - h * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻ ≈ 0.367879. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, with h = 10⁻³ (1,000 steps), about how many correct digits of y(1) = e⁻¹ does Euler give? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 3 correct digits (relative error 5 × 10⁻⁴). Euler's error shrinks in proportion to h; here it is about 5 × 10⁻⁴, relative. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0081b",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in bfloat16.",
+      "lines": [
+       "h, y = 1e-3, dtype(1)",
+       "for k in range(1000):",
+       "    y = y - h * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻ ≈ 0.367879. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16",
+     "prompt": "The same 1,000 steps in bfloat16: what is y at the end?",
+     "choices": [
+      {
+       "label": "0.3679"
+      },
+      {
+       "label": "0.0"
+      },
+      {
+       "label": "1.0"
+      }
+     ],
+     "answer": 2,
+     "explanation": "1.0: computed in bfloat16. Each step subtracts h·y ≈ 0.001, less than half the gap between 1 and the bfloat16 number below it (the gap is 0.00391, half of it 0.00195), so y − h·y rounds back to 1 every time."
+    },
+    {
+     "id": "eps-d-0081c",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in bfloat16.",
+      "lines": [
+       "h, y = 1e-3, dtype(1)",
+       "for k in range(1000):",
+       "    y = y - h * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻ ≈ 0.367879. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "yesno",
+     "format": "bfloat16",
+     "prompt": "In bfloat16, would the much larger step h = 10⁻¹ (10 steps) give at least one more correct digit? (Relative error.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. Computed in bfloat16: y = 0.345703125, 1 correct digit (relative error 0.0603), against 0 digits with the small step. In low precision a smaller step can lose everything: the updates fall below the rounding.",
+     "moral": "In low precision, a smaller step can make the answer worse."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0082",
+   "serial": 82,
+   "date": "2027-02-22",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.38,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 2,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w7:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0082a",
+     "context": {
+      "kind": "matrix",
+      "title": "An upper triangular 3 × 3 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "2",
+          "-3"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is det(A), the determinant of A?",
+     "choices": [
+      {
+       "label": "0"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "1"
+      }
+     ],
+     "answer": 0,
+     "explanation": "0, computed exactly. A is upper triangular (zeros below the diagonal), so its determinant is the product of the diagonal entries."
+    },
+    {
+     "id": "eps-d-0082b",
+     "context": {
+      "kind": "matrix",
+      "title": "An upper triangular 3 × 3 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "2",
+          "-3"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of A?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Rank 2, computed exactly with fractions. A zero on the diagonal makes A singular, but the other columns stay independent.",
+     "moral": "A triangular matrix shows its determinant on its diagonal."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0083",
+   "serial": 83,
+   "date": "2027-02-23",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w7:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0083a",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 0.1, cast down and back up.",
+      "lines": [
+       "x = 1 / 10",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(np.float16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64, does np.float64(np.float32(x)) == x come out True?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "False: computed, the float32 copy of x is rounded to fewer bits, and converting it back to float64 fills the rest with zeros, not with the lost bits of 0.1."
+    },
+    {
+     "id": "eps-d-0083b",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 0.1, cast down and back up.",
+      "lines": [
+       "x = 1 / 10",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(np.float16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32 and float64",
+     "prompt": "About how many correct digits of x does np.float64(np.float32(x)) keep? (Relative error, against x as stored in float64.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 7 correct digits (relative error 1.49 × 10⁻⁸). That is float32's precision: the float64 container does not restore anything. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0083c",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 0.1, cast down and back up.",
+      "lines": [
+       "x = 1 / 10",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(np.float16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16 and float64",
+     "prompt": "And through float16 instead, np.float64(np.float16(x)): about how many correct digits? (Relative error, against x as stored in float64.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 3 correct digits (relative error 2.44 × 10⁻⁴). float16 keeps 11 significant bits, about 3 decimal digits. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Casting down loses digits, and casting back up never brings them back."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0084",
+   "serial": 84,
+   "date": "2027-02-24",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.36,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w7:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0084a",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in bfloat16: adding 1, 1,000 times.",
+      "lines": [
+       "s = bfloat16(0)",
+       "for _ in range(1000):",
+       "    s += bfloat16(1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16",
+     "prompt": "Adding 1 to a bfloat16 running sum, starting at 0, 1,000 times: what is the sum at the end?",
+     "choices": [
+      {
+       "label": "1,000"
+      },
+      {
+       "label": "512"
+      },
+      {
+       "label": "128"
+      },
+      {
+       "label": "256"
+      }
+     ],
+     "answer": 3,
+     "explanation": "256: computed in bfloat16. Once the sum reaches 256, the bfloat16 numbers there are 2 apart, so adding 1 is a tie that rounds back to even: the sum stops growing."
+    },
+    {
+     "id": "eps-d-0084b",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in bfloat16: adding 1, 1,000 times.",
+      "lines": [
+       "s = bfloat16(0)",
+       "for _ in range(1000):",
+       "    s += bfloat16(1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "bfloat16",
+     "prompt": "Adding the same 1,000 copies of 1 pairwise in bfloat16 (halves, then halves of halves), does the sum come out exactly 1,000?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in bfloat16, pairwise summation gives 1,000. Every partial sum adds two numbers of similar size, and each of them is exact in bfloat16."
+    },
+    {
+     "id": "eps-d-0084c",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in bfloat16: adding 1, 1,000 times.",
+      "lines": [
+       "s = bfloat16(0)",
+       "for _ in range(1000):",
+       "    s += bfloat16(1)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "With a float32 running sum instead (the same loop), is the final sum exact?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float32, the sum is 1,000. float32 counts by 1 exactly up to 1.68 × 10⁷.",
+     "moral": "A low-precision running sum stops growing long before the count is done."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0085",
+   "serial": 85,
+   "date": "2027-02-25",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.48,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w7:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0085a",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly twice the first minus the second, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "6",
+          "4",
+          "6"
+         ],
+         [
+          "5",
+          "2",
+          "2"
+         ],
+         [
+          "7",
+          "6.00002",
+          "10"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "About how large is κ₂(A), the condition number of A in the 2-norm? (A property of the exact matrix, computed exactly, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10²"
+      },
+      {
+       "label": "about 10⁶"
+      },
+      {
+       "label": "about 10¹⁰"
+      },
+      {
+       "label": "about 10¹⁴"
+      }
+     ],
+     "answer": 1,
+     "explanation": "κ₂(A) ≈ 2.36 × 10⁶, computed from A's singular values. The third row is nearly twice the first minus the second, off by a single small entry, so A is close to a singular matrix."
+    },
+    {
+     "id": "eps-d-0085b",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly twice the first minus the second, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "6",
+          "4",
+          "6"
+         ],
+         [
+          "5",
+          "2",
+          "2"
+         ],
+         [
+          "7",
+          "6.00002",
+          "10"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Solving Ax = b in float64 (Gaussian elimination with partial pivoting), with b chosen so the exact solution is all ones: about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 1 digit"
+      },
+      {
+       "label": "about 5 digits"
+      },
+      {
+       "label": "about 9 digits"
+      },
+      {
+       "label": "about 13 digits"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: 9 correct digits (relative error 1.15 × 10⁻¹⁰). Rule of thumb: about 16 − log₁₀ κ ≈ 10 digits. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0085c",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly twice the first minus the second, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "6",
+          "4",
+          "6"
+         ],
+         [
+          "5",
+          "2",
+          "2"
+         ],
+         [
+          "7",
+          "6.00002",
+          "10"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "The same solve in float32 (Gaussian elimination with partial pivoting): does x keep at least one correct digit? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. Computed: 1 correct digit (relative error 0.0153). float32 carries about 7 digits, and κ ≈ 2.36 × 10⁶ takes about 6 of them.",
+     "moral": "The digits a solve keeps are the format's digits less log₁₀ κ."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0086",
+   "serial": 86,
+   "date": "2027-02-26",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "size": 5
+   },
+   "seed": "epsilonfables-v1:p2w7:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0086a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to evaluate (x − 2)⁵ = x⁵ − 10x⁴ + 40x³ − 80x² + 80x − 32, in float64, at x = 2 + 10⁻³.",
+      "lines": [
+       "x = 2 + 1e-3",
+       "# Version 1",
+       "(x - 2)**5",
+       "# Version 2",
+       "p = 0.0",
+       "for a in [1, -10, 40, -80, 80, -32]:",
+       "    p = p * x + a"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute (x − 2)⁵ in float64 near x = 2. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "(x - 2)**5"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "p = 0.0",
+        "for a in [1, -10, 40, -80, 80, -32]:",
+        "    p = p * x + a"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, the factored form. Computed in float64: 15 correct digits (relative error 1.23 × 10⁻¹⁶). x − 2 is exact here, and multiplying small numbers loses nothing."
+    },
+    {
+     "id": "eps-d-0086b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to evaluate (x − 2)⁵ = x⁵ − 10x⁴ + 40x³ − 80x² + 80x − 32, in float64, at x = 2 + 10⁻³.",
+      "lines": [
+       "x = 2 + 1e-3",
+       "# Version 1",
+       "(x - 2)**5",
+       "# Version 2",
+       "p = 0.0",
+       "for a in [1, -10, 40, -80, 80, -32]:",
+       "    p = p * x + a"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "At x = 2 + 10⁻³, about how many correct digits does the expanded form (by Horner's rule) give in float64? (Relative error, against the exact value at the stored x.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 0 correct digits (relative error 20.3), against the exact value ≈ 1 × 10⁻¹⁵. The terms are as large as 320 and nearly cancel; their rounding errors, near u times that, swamp the tiny answer. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Expanded polynomials cancel near their roots; keep the factored form when you have it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0087",
+   "serial": 87,
+   "date": "2027-02-27",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w7:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0087a",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x³ − 3x² + 3x − 1 = (x − 1)³, in float64, from x₀ = 2, with f and f′ evaluated in the expanded form. x* = 1, a root of multiplicity 3.",
+      "lines": [
+       "x = 2.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.0"
+        ],
+        [
+         "1",
+         "1.6666666666666667"
+        ],
+        [
+         "2",
+         "1.4444444444444446"
+        ],
+        [
+         "3",
+         "1.2962962962962967"
+        ],
+        [
+         "4",
+         "1.1975308641975309"
+        ],
+        [
+         "5",
+         "1.1316872427983555"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the error |xₖ − x*| do?",
+     "choices": [
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -0.58,
+        -0.7,
+        -0.93,
+        -1.07,
+        -1.26,
+        -1.42,
+        -1.6,
+        -1.77,
+        -1.95,
+        -2.11,
+        -2.29,
+        -2.46,
+        -2.63,
+        -2.8,
+        -2.97,
+        -3.15,
+        -3.32,
+        -3.49,
+        -3.66,
+        -3.83,
+        -4,
+        -4.17,
+        -4.35,
+        -4.52,
+        -4.69,
+        -4.86,
+        -5.03,
+        -5.2,
+        -5.38,
+        -5.55,
+        -5.72
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        0,
+        -0.18,
+        -0.35,
+        -0.53,
+        -0.7,
+        -0.88,
+        -1.06,
+        -1.23,
+        -1.41,
+        -1.58,
+        -1.76,
+        -1.94,
+        -2.11,
+        -2.29,
+        -2.47,
+        -2.64,
+        -2.82,
+        -2.99,
+        -3.17,
+        -3.35,
+        -3.52,
+        -3.7,
+        -3.87,
+        -4.05,
+        -4.23,
+        -4.4,
+        -4.58,
+        -4.75,
+        -4.93,
+        -5.13,
+        -5.33
+       ]
+      }
+     ],
+     "answer": 3,
+     "explanation": "It stalls. Measured over 80 steps in float64: the error falls steadily at first, then stops well short of zero and stays there."
+    },
+    {
+     "id": "eps-d-0087b",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x³ − 3x² + 3x − 1 = (x − 1)³, in float64, from x₀ = 2, with f and f′ evaluated in the expanded form. x* = 1, a root of multiplicity 3.",
+      "lines": [
+       "x = 2.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.0"
+        ],
+        [
+         "1",
+         "1.6666666666666667"
+        ],
+        [
+         "2",
+         "1.4444444444444446"
+        ],
+        [
+         "3",
+         "1.2962962962962967"
+        ],
+        [
+         "4",
+         "1.1975308641975309"
+        ],
+        [
+         "5",
+         "1.1316872427983555"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Before roundoff takes over, does it converge linearly (a fixed factor per step) or quadratically (digits double each step)?",
+     "choices": [
+      {
+       "label": "Linearly"
+      },
+      {
+       "label": "Quadratically"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Linearly: measured, each error is 0.667 times the one before, which is (m − 1)/m for a root of multiplicity m = 3. Newton doubles digits only at a simple root, where f′ is not zero."
+    },
+    {
+     "id": "eps-d-0087c",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x³ − 3x² + 3x − 1 = (x − 1)³, in float64, from x₀ = 2, with f and f′ evaluated in the expanded form. x* = 1, a root of multiplicity 3.",
+      "lines": [
+       "x = 2.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.0"
+        ],
+        [
+         "1",
+         "1.6666666666666667"
+        ],
+        [
+         "2",
+         "1.4444444444444446"
+        ],
+        [
+         "3",
+         "1.2962962962962967"
+        ],
+        [
+         "4",
+         "1.1975308641975309"
+        ],
+        [
+         "5",
+         "1.1316872427983555"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "After 80 steps in float64, about how many correct digits of the root 1 does x₈₀ have? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 1 digit"
+      },
+      {
+       "label": "about 5 digits"
+      },
+      {
+       "label": "about 9 digits"
+      },
+      {
+       "label": "about 13 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 5 correct digits (relative error 4.67 × 10⁻⁶). At x₈₀ the expanded form gives f = 0.0, but the true value (x − 1)³ there is 1 × 10⁻¹⁶: once the true f is as small as the rounding error of the expanded form, the computed f no longer points toward the root. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "At a multiple root Newton slows to linear, and roundoff limits how close it can get."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0088",
+   "serial": 88,
+   "date": "2027-02-28",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.42,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 6
+   },
+   "seed": "epsilonfables-v1:p2w7:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0088a",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻⁶, and b = Ax for the exact solution x = (3, −1).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁶",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁶"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "κ₂(A) ≈ 1.4 × 10⁶ in the 2-norm. About how large is κ₂(AᵀA), the condition number of the normal-equations matrix in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      },
+      {
+       "label": "about 10¹⁶"
+      }
+     ],
+     "answer": 2,
+     "explanation": "κ₂(AᵀA) ≈ 2 × 10¹², computed exactly: the square of κ₂(A). Forming AᵀA squares the condition number."
+    },
+    {
+     "id": "eps-d-0088b",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻⁶, and b = Ax for the exact solution x = (3, −1).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁶",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁶"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Forming AᵀA and Aᵀb in float64 and solving the normal equations AᵀA x = Aᵀb by Gaussian elimination with partial pivoting: about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      },
+      {
+       "label": "about 16 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 4 correct digits (relative error 9.93 × 10⁻⁵). Rule of thumb: float64's 16 digits less log₁₀ κ₂(AᵀA). Here forming 1 + δ² already keeps only 4 digits of δ². Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0088c",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻⁶, and b = Ax for the exact solution x = (3, −1).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁶",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁶"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "The same least-squares problem by QR instead, in float64 (modified Gram-Schmidt on A with b as an extra column, then back substitution): which is more accurate? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "The normal equations"
+      },
+      {
+       "label": "QR (modified Gram-Schmidt)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "QR. Computed in float64: QR gives 15 correct digits (relative error 1.45 × 10⁻¹⁶), the normal equations 4 digits. QR works with A itself, so its error grows with κ₂(A), not with κ₂(A)².",
+     "moral": "The normal equations square the condition number; QR does not."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0089",
+   "serial": 89,
+   "date": "2027-03-01",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.34,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 2,
+    "size": 7
+   },
+   "seed": "epsilonfables-v1:p2w8:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0089a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two columns of whole numbers, v and w.",
+      "matrices": [
+       {
+        "name": "v",
+        "rows": [
+         [
+          "-1"
+         ],
+         [
+          "1"
+         ],
+         [
+          "3"
+         ],
+         [
+          "-1"
+         ]
+        ]
+       },
+       {
+        "name": "w",
+        "rows": [
+         [
+          "-2"
+         ],
+         [
+          "3"
+         ],
+         [
+          "-2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "v is a column of 4 numbers and w a column of 3. What shape is the outer product v wᵀ?",
+     "choices": [
+      {
+       "label": "3 × 4"
+      },
+      {
+       "label": "1 × 1"
+      },
+      {
+       "label": "4 × 3"
+      },
+      {
+       "label": "4 × 1"
+      }
+     ],
+     "answer": 2,
+     "explanation": "4 × 3: v is 4 × 1 and wᵀ is 1 × 3. The inner sizes (1 and 1) match and disappear. Computed by multiplying them."
+    },
+    {
+     "id": "eps-d-0089b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two columns of whole numbers, v and w.",
+      "matrices": [
+       {
+        "name": "v",
+        "rows": [
+         [
+          "-1"
+         ],
+         [
+          "1"
+         ],
+         [
+          "3"
+         ],
+         [
+          "-1"
+         ]
+        ]
+       },
+       {
+        "name": "w",
+        "rows": [
+         [
+          "-2"
+         ],
+         [
+          "3"
+         ],
+         [
+          "-2"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of v wᵀ (the number of linearly independent columns)?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Rank 1, computed exactly with fractions. Column j of v wᵀ is v times the j-th entry of w, so every column is a multiple of v.",
+     "moral": "An outer product of two vectors has rank one, however big it is."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0090",
+   "serial": 90,
+   "date": "2027-03-02",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w8:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0090a",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, single precision (float32).",
+      "lines": [
+       "n = np.float32(2**25)   # 33,554,432",
+       "n + np.float32(2)",
+       "n + np.float32(6)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "In float32, with n = 2²⁵ = 33,554,432, does n + 2 come out exactly equal to n?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float32, n + 2 rounds back to n. float32 keeps 24 significant bits, so from 2²⁵ up the numbers are 4 apart, and n + 2 falls exactly between n and n + 4."
+    },
+    {
+     "id": "eps-d-0090b",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, single precision (float32).",
+      "lines": [
+       "n = np.float32(2**25)   # 33,554,432",
+       "n + np.float32(2)",
+       "n + np.float32(6)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, what does n + 6 give?",
+     "choices": [
+      {
+       "label": "33,554,436"
+      },
+      {
+       "label": "33,554,440"
+      },
+      {
+       "label": "33,554,432"
+      },
+      {
+       "label": "33,554,438"
+      }
+     ],
+     "answer": 1,
+     "explanation": "33,554,440: computed in float32. n + 6 is exactly halfway between n + 4 and n + 8, and a tie goes to the neighbor whose last bit is even, n + 8."
+    },
+    {
+     "id": "eps-d-0090c",
+     "context": {
+      "kind": "code",
+      "title": "NumPy, single precision (float32).",
+      "lines": [
+       "n = np.float32(2**25)   # 33,554,432",
+       "n + np.float32(2)",
+       "n + np.float32(6)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, what is the gap between 2n = 67,108,864 and the next larger float32 number?",
+     "choices": [
+      {
+       "label": "2"
+      },
+      {
+       "label": "4"
+      },
+      {
+       "label": "8"
+      },
+      {
+       "label": "16"
+      }
+     ],
+     "answer": 2,
+     "explanation": "8: computed as the next float32 number after 2n, minus 2n. Each power of two doubles the gap.",
+     "moral": "Past a power of two, whole numbers are skipped, and ties go to even."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0091",
+   "serial": 91,
+   "date": "2027-03-03",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w8:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0091a",
+     "context": {
+      "kind": "code",
+      "title": "The sample variance of 5 numbers near 10⁹, in float64, two ways.",
+      "lines": [
+       "x = np.array([1000000001, 1000000002, 1000000003, 1000000004, 1000000005], dtype=np.float64)",
+       "n = len(x)",
+       "# Version 1",
+       "m = np.sum(x) / n",
+       "v = np.sum((x - m)**2) / (n - 1)",
+       "# Version 2",
+       "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute the sample variance of x in float64. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "m = np.sum(x) / n",
+        "v = np.sum((x - m)**2) / (n - 1)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, the two-pass formula. Computed in float64: it gives the exact answer. Subtracting the mean first leaves small numbers, so nothing large cancels."
+    },
+    {
+     "id": "eps-d-0091b",
+     "context": {
+      "kind": "code",
+      "title": "The sample variance of 5 numbers near 10⁹, in float64, two ways.",
+      "lines": [
+       "x = np.array([1000000001, 1000000002, 1000000003, 1000000004, 1000000005], dtype=np.float64)",
+       "n = len(x)",
+       "# Version 1",
+       "m = np.sum(x) / n",
+       "v = np.sum((x - m)**2) / (n - 1)",
+       "# Version 2",
+       "v = (np.sum(x*x) - np.sum(x)**2 / n) / (n - 1)"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, about how many correct digits does the one-pass formula give? (Relative error, against the exact variance, 5/2.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: the one-pass formula gives 0.0, so 0 correct digits (relative error 1). Σx² and (Σx)²/n are both about 5 × 10¹⁸ and agree in nearly every digit; their difference is mostly the rounding error in each. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Subtract the mean before you square, not after."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0092",
+   "serial": 92,
+   "date": "2027-03-04",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.48,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w8:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0092a",
+     "context": {
+      "kind": "matrix",
+      "title": "The 4 × 4 Vandermonde matrix A for the nodes t = 2, 3, 4, 5: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 4 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "2",
+          "4",
+          "8"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64"
+         ],
+         [
+          "1",
+          "5",
+          "25",
+          "125"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "About how large is κ₂(A), the condition number of A in the 2-norm? (A property of the exact matrix, computed exactly, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      },
+      {
+       "label": "about 10¹⁶"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(A) ≈ 5,646, computed from A's singular values (from the exact AᵀA). The columns 1, t, t², … grow alike across the nodes, so they point in nearly the same direction."
+    },
+    {
+     "id": "eps-d-0092b",
+     "context": {
+      "kind": "matrix",
+      "title": "The 4 × 4 Vandermonde matrix A for the nodes t = 2, 3, 4, 5: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 4 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "2",
+          "4",
+          "8"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64"
+         ],
+         [
+          "1",
+          "5",
+          "25",
+          "125"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Solving Ax = b in float64 (Gaussian elimination with partial pivoting), with b chosen so the exact solution is x = (1, 1/2, 1/3, …): about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: 14 correct digits (relative error 8.82 × 10⁻¹⁵). Rule of thumb: float64's 16 digits, less log₁₀ κ ≈ 3.8. b is rounded when stored, and κ magnifies that. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0092c",
+     "context": {
+      "kind": "matrix",
+      "title": "The 4 × 4 Vandermonde matrix A for the nodes t = 2, 3, 4, 5: row i is (1, tᵢ, tᵢ², …), as in fitting a polynomial through 4 points. The system Ax = b has b chosen so the exact solution is x = (1, 1/2, 1/3, 1/4).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "2",
+          "4",
+          "8"
+         ],
+         [
+          "1",
+          "3",
+          "9",
+          "27"
+         ],
+         [
+          "1",
+          "4",
+          "16",
+          "64"
+         ],
+         [
+          "1",
+          "5",
+          "25",
+          "125"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "With one more node, t = 6 (a 5 × 5 matrix), how would κ₂, the 2-norm condition number, change? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "Less than 10 times larger"
+      },
+      {
+       "label": "Between 10 and 100 times larger"
+      },
+      {
+       "label": "More than 100 times larger"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: κ₂ goes from 5,646 to 159,814, 28 times larger. Each extra power of t makes the columns more alike.",
+     "moral": "Monomials 1, t, t², … make an ill-conditioned basis."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0093",
+   "serial": 93,
+   "date": "2027-03-05",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.34,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w8:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0093a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float32.",
+      "lines": [
+       "x, y = np.float32(5e20), np.float32(12e20)",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float32; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float32",
+     "prompt": "Both compute √(x² + y²) in float32. Which is safe for x = 5 × 10²⁰ and y = 12 × 10²⁰?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "np.sqrt(x*x + y*y)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+        "m * np.sqrt(1 + (s/m)**2)"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2. Computed in float32: it gives 1.3000000612375126 × 10²¹, relative error 2.71 × 10⁻⁸, as accurate as float32 allows. Dividing by the larger of the two first keeps every intermediate value near 1. (np.hypot does this for you.)"
+    },
+    {
+     "id": "eps-d-0093b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float32.",
+      "lines": [
+       "x, y = np.float32(5e20), np.float32(12e20)",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float32; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "With x = 5 × 10²⁰ and y = 12 × 10²⁰, what does np.sqrt(x*x + y*y) return in float32?",
+     "choices": [
+      {
+       "label": "0.0"
+      },
+      {
+       "label": "inf"
+      },
+      {
+       "label": "1.3 × 10²¹"
+      },
+      {
+       "label": "nan"
+      }
+     ],
+     "answer": 1,
+     "explanation": "inf: computed in float32. x*x is already too big for the format, so it overflows to inf, though the answer, 1.3 × 10²¹, is an ordinary float32 number."
+    },
+    {
+     "id": "eps-d-0093c",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to compute the length √(x² + y²) in float32.",
+      "lines": [
+       "x, y = np.float32(5e20), np.float32(12e20)",
+       "# Version 1",
+       "np.sqrt(x*x + y*y)",
+       "# Version 2",
+       "m = max(abs(x), abs(y)); s = min(abs(x), abs(y))",
+       "m * np.sqrt(1 + (s/m)**2)"
+      ],
+      "note": "Every operation is rounded to float32; np.sqrt is correctly rounded."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float32",
+     "prompt": "In float32, what is the smallest power of ten t for which t*t overflows?",
+     "choices": [
+      {
+       "label": "10¹²"
+      },
+      {
+       "label": "10¹⁶"
+      },
+      {
+       "label": "10²⁰"
+      },
+      {
+       "label": "10²⁴"
+      }
+     ],
+     "answer": 2,
+     "explanation": "10²⁰: computed in float32, 10¹⁹ squared still fits and 10²⁰ squared does not. The largest float32 number is 3.4 × 10³⁸, and its square root is 1.84 × 10¹⁹.",
+     "moral": "Scale before you square: intermediate results can overflow or underflow when the answer would not."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0094",
+   "serial": 94,
+   "date": "2027-03-06",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w8:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0094a",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x³ = 10 on [2, 3] in float64: each step keeps the half of the interval where x³ − 10 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 2.154435.",
+      "lines": [
+       "lo, hi = 2.0, 3.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**3 - 10 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.5"
+        ],
+        [
+         "1",
+         "2.25"
+        ],
+        [
+         "2",
+         "2.125"
+        ],
+        [
+         "3",
+         "2.1875"
+        ],
+        [
+         "4",
+         "2.15625"
+        ],
+        [
+         "5",
+         "2.140625"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the error |xₖ − x*| do?",
+     "choices": [
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -0.46,
+        -1.02,
+        -1.53,
+        -1.48,
+        -2.74,
+        -1.86,
+        -2.22,
+        -2.68,
+        -3.86,
+        -3.08,
+        -3.46,
+        -3.97,
+        -4.8,
+        -4.34,
+        -4.83,
+        -6.31,
+        -5.15,
+        -5.48,
+        -5.85,
+        -6.33,
+        -8.04,
+        -6.64,
+        -6.96,
+        -7.3,
+        -7.68,
+        -8.24,
+        -8.78,
+        -8.68,
+        -9.66,
+        -9.15,
+        -9.61
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "It settles. Computed: the error goes 0.35, 0.096, 0.029, 0.033, 0.0018, 0.014, 0.006, 0.0021 … over the first 8 iterates."
+    },
+    {
+     "id": "eps-d-0094b",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x³ = 10 on [2, 3] in float64: each step keeps the half of the interval where x³ − 10 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 2.154435.",
+      "lines": [
+       "lo, hi = 2.0, 3.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**3 - 10 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.5"
+        ],
+        [
+         "1",
+         "2.25"
+        ],
+        [
+         "2",
+         "2.125"
+        ],
+        [
+         "3",
+         "2.1875"
+        ],
+        [
+         "4",
+         "2.15625"
+        ],
+        [
+         "5",
+         "2.140625"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how many bisection steps does each tenfold drop in the relative error (one more correct digit) take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 3.3: each step halves the interval, and 2ⁿ = 10 for n = log₂ 10 ≈ 3.3. Measured over the run: 3.3 steps per digit."
+    },
+    {
+     "id": "eps-d-0094c",
+     "context": {
+      "kind": "iteration",
+      "title": "Bisection for x³ = 10 on [2, 3] in float64: each step keeps the half of the interval where x³ − 10 changes sign, and xₖ is its midpoint. x* is the exact root, ≈ 2.154435.",
+      "lines": [
+       "lo, hi = 2.0, 3.0",
+       "for k in range(60):",
+       "    x = (lo + hi) / 2",
+       "    if x**3 - 10 > 0: hi = x",
+       "    else: lo = x"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "2.5"
+        ],
+        [
+         "1",
+         "2.25"
+        ],
+        [
+         "2",
+         "2.125"
+        ],
+        [
+         "3",
+         "2.1875"
+        ],
+        [
+         "4",
+         "2.15625"
+        ],
+        [
+         "5",
+         "2.140625"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Newton's method on the same equation, from x₀ = 3: about how many steps does it take to get as close to x* as bisection ever gets?",
+     "choices": [
+      {
+       "label": "Fewer than 10"
+      },
+      {
+       "label": "Between 10 and 30"
+      },
+      {
+       "label": "More than 30"
+      }
+     ],
+     "answer": 0,
+     "explanation": "5 steps, computed in float64, against about 60 for bisection. Bisection gains a fixed amount per step; Newton doubles its digits.",
+     "moral": "Bisection is slow but sure: a fixed digit every 3.3 steps."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0095",
+   "serial": 95,
+   "date": "2027-03-07",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.48,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w8:capstone#5",
+   "parts": [
+    {
+     "id": "eps-d-0095a",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 36 in the 2-norm, b = (1, −5, −6). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-1",
+          "-5",
+          "-4"
+         ],
+         [
+          "5",
+          "5",
+          "2"
+         ],
+         [
+          "-5",
+          "4",
+          "5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "Solving Ax = b entirely in float16 (Gaussian elimination with partial pivoting): about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 2 correct digits (relative error 0.00344). float16 keeps only about 3 decimal digits, and a solve can keep no more. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0095b",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 36 in the 2-norm, b = (1, −5, −6). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-1",
+          "-5",
+          "-4"
+         ],
+         [
+          "5",
+          "5",
+          "2"
+         ],
+         [
+          "-5",
+          "4",
+          "5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float16 and float64",
+     "prompt": "Now 6 steps of iterative refinement, keeping the float16 factors: each step computes the residual b − Ax in float64, solves for the correction d with the same float16 factors (in float64 arithmetic), and sets x = x + d. About how many correct digits? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: 15 correct digits (relative error 1.9 × 10⁻¹⁶). Step by step: 2 digits, 5 digits, 7 digits, 10 digits, 12 digits, 15 digits, 15 digits. Each step multiplies the error by at most about κ times float16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0095c",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ 36 in the 2-norm, b = (1, −5, −6). x is the exact solution.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "-1",
+          "-5",
+          "-4"
+         ],
+         [
+          "5",
+          "5",
+          "2"
+         ],
+         [
+          "-5",
+          "4",
+          "5"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "Would a plain float64 solve (Gaussian elimination with partial pivoting, no low precision at all) keep at least one more correct digit than the refined answer? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No. Computed: the float64 solve gives 15 correct digits (relative error 9.32 × 10⁻¹⁶), the refined one 15 correct digits (relative error 1.9 × 10⁻¹⁶). Refinement converges to about the float64 rounding of the exact x, so it can match or even edge out a plain float64 solve. The slow, expensive part (the factorization) ran in float16, yet the answer has float64 accuracy.",
+     "moral": "Factor in low precision, refine in high precision: fast hardware, accurate answers."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0096",
+   "serial": 96,
+   "date": "2027-03-08",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.42,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 6
+   },
+   "seed": "epsilonfables-v1:p2w9:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0096a",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 3 × 2 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "0"
+         ],
+         [
+          "1",
+          "-1"
+         ],
+         [
+          "1",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "A is 3 × 2. What shape is AᵀA?",
+     "choices": [
+      {
+       "label": "2 × 3"
+      },
+      {
+       "label": "2 × 2"
+      },
+      {
+       "label": "3 × 2"
+      },
+      {
+       "label": "3 × 3"
+      }
+     ],
+     "answer": 1,
+     "explanation": "2 × 2: Aᵀ is 2 × 3 and A is 3 × 2, so the inner size 3 disappears. Computed by multiplying them."
+    },
+    {
+     "id": "eps-d-0096b",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 3 × 2 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "0"
+         ],
+         [
+          "1",
+          "-1"
+         ],
+         [
+          "1",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Is AᵀA invertible?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: det(AᵀA) = 0, computed exactly. In general, AᵀA is invertible exactly when the columns of A are independent."
+    },
+    {
+     "id": "eps-d-0096c",
+     "context": {
+      "kind": "matrix",
+      "title": "A tall 3 × 2 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "0"
+         ],
+         [
+          "1",
+          "-1"
+         ],
+         [
+          "1",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Is AAᵀ (3 × 3) invertible?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: det(AAᵀ) = 0, computed exactly. AAᵀ has the same rank as A, 1 (its last column is a multiple of the first), which is at most 2, the number of columns, and less than 3.",
+     "moral": "AᵀA and AAᵀ both have the rank of A, whatever their size."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0097",
+   "serial": 97,
+   "date": "2027-03-09",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w9:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0097a",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "a = 1e-200",
+       "a * a",
+       "a * 1e-100"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, what is 10⁻²⁰⁰ × 10⁻²⁰⁰?",
+     "choices": [
+      {
+       "label": "0"
+      },
+      {
+       "label": "about 10⁻⁴⁰⁰"
+      },
+      {
+       "label": "about 10⁻²⁰⁰"
+      },
+      {
+       "label": "inf"
+      }
+     ],
+     "answer": 0,
+     "explanation": "0: computed in float64. The exact product, about 10⁻⁴⁰⁰, is less than half the smallest positive float64 number, so it rounds to zero (underflow)."
+    },
+    {
+     "id": "eps-d-0097b",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "a = 1e-200",
+       "a * a",
+       "a * 1e-100"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how big is the smallest positive normal float64 number (the smallest with all its significant bits)?",
+     "choices": [
+      {
+       "label": "about 10⁻³²⁰"
+      },
+      {
+       "label": "about 10⁻³¹⁶"
+      },
+      {
+       "label": "about 10⁻³¹²"
+      },
+      {
+       "label": "about 10⁻³⁰⁸"
+      }
+     ],
+     "answer": 3,
+     "explanation": "2⁻¹⁰²² ≈ 2.23 × 10⁻³⁰⁸, computed from the format. Below it, subnormal numbers fill the gap to zero with fewer and fewer significant bits."
+    },
+    {
+     "id": "eps-d-0097c",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "a = 1e-200",
+       "a * a",
+       "a * 1e-100"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64, is 10⁻²⁰⁰ × 10⁻¹⁰⁰ zero?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed in float64, it is 1 × 10⁻³⁰⁰, a normal number.",
+     "moral": "Numbers too small for the format quietly become zero."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0098",
+   "serial": 98,
+   "date": "2027-03-10",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w9:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0098a",
+     "context": {
+      "kind": "code",
+      "title": "A forward difference for the derivative of ln x at x = 2, in float64 (the exact derivative is 1/2).",
+      "lines": [
+       "x = 2.0",
+       "h = 10.0**-k   # k varies",
+       "d = (np.log(x + h) - np.log(x)) / h"
+      ],
+      "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "With h = 10⁻¹⁴, about how many correct digits of the derivative does d have, in float64? (Relative error, against the exact derivative.)",
+     "choices": [
+      {
+       "label": "about 1 digit"
+      },
+      {
+       "label": "about 5 digits"
+      },
+      {
+       "label": "about 9 digits"
+      },
+      {
+       "label": "about 13 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 1 correct digit (relative error 0.0214). The two function values agree in nearly all their digits, so the subtraction keeps mostly their rounding errors, and dividing by a tiny h magnifies them. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0098b",
+     "context": {
+      "kind": "code",
+      "title": "A forward difference for the derivative of ln x at x = 2, in float64 (the exact derivative is 1/2).",
+      "lines": [
+       "x = 2.0",
+       "h = 10.0**-k   # k varies",
+       "d = (np.log(x + h) - np.log(x)) / h"
+      ],
+      "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Which step h gives the most correct digits in float64? (Relative error, against the exact derivative.)",
+     "choices": [
+      {
+       "label": "h = 10⁻³"
+      },
+      {
+       "label": "h = 10⁻⁸"
+      },
+      {
+       "label": "h = 10⁻¹³"
+      }
+     ],
+     "answer": 1,
+     "explanation": "h = 10⁻⁸. Computed in float64: 10⁻³: 3 digits; 10⁻⁸: 8 digits; 10⁻¹³: 3 digits. A large h has truncation error about h/4, relative; a small h has rounding error that grows like u/h. The best h balances the two.",
+     "moral": "A smaller step is not always better: below the sweet spot, cancellation wins."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0099",
+   "serial": 99,
+   "date": "2027-03-11",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.38,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 2,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w9:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0099a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two 4 × 4 matrices with 3 on the diagonal: A is a Jordan block (1s just above the diagonal, every eigenvalue 3); B is symmetric (1s on both sides of the diagonal).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "3",
+          "1",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "3",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "3",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "3"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "3",
+          "1",
+          "0",
+          "0"
+         ],
+         [
+          "1",
+          "3",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "1",
+          "3",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "3"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "If the bottom-left entry of A changes by ε = 10⁻¹², about how far do its eigenvalues move? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁵"
+      },
+      {
+       "label": "about 10⁻¹¹"
+      },
+      {
+       "label": "about 10⁻⁷"
+      },
+      {
+       "label": "about 10⁻³"
+      }
+     ],
+     "answer": 3,
+     "explanation": "About 0.001, computed exactly: the changed matrix has (λ − 3)⁴ = ε, so every eigenvalue moves by ε to the power 1/4. A change of 10⁻¹² becomes a move of 0.001."
+    },
+    {
+     "id": "eps-d-0099b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two 4 × 4 matrices with 3 on the diagonal: A is a Jordan block (1s just above the diagonal, every eigenvalue 3); B is symmetric (1s on both sides of the diagonal).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "3",
+          "1",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "3",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "3",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "3"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "3",
+          "1",
+          "0",
+          "0"
+         ],
+         [
+          "1",
+          "3",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "1",
+          "3",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "3"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "The same change, ε = 10⁻¹² in the bottom-left entry, made to the symmetric matrix B: about how far do its eigenvalues move? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁻²⁰"
+      },
+      {
+       "label": "about 10⁻¹⁶"
+      },
+      {
+       "label": "about 10⁻¹²"
+      },
+      {
+       "label": "about 10⁻⁸"
+      }
+     ],
+     "answer": 2,
+     "explanation": "About 3.62 × 10⁻¹³, computed from the exact characteristic polynomial, its roots found to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
+     "moral": "Symmetric matrices have well-conditioned eigenvalues; defective ones can be very sensitive."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0100",
+   "serial": 100,
+   "date": "2027-03-12",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.48,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w9:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0100a",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float64, with ε = 10⁻⁷: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁷",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁷",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁷"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float64; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "After classical Gram-Schmidt in float64, about how big is the largest |qᵢᵀqⱼ| for i ≠ j? (Exactly orthogonal vectors give 0.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁴"
+      },
+      {
+       "label": "about 10⁻¹⁰"
+      },
+      {
+       "label": "about 10⁻⁶"
+      },
+      {
+       "label": "about 10⁻²"
+      }
+     ],
+     "answer": 3,
+     "explanation": "About 0.0133, computed from the float64 vectors: q₂ and q₃ are far from orthogonal. ε² = 10⁻¹⁴ keeps only 3 digits when 1 + ε² is rounded, so to float64 the three columns look nearly identical."
+    },
+    {
+     "id": "eps-d-0100b",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float64, with ε = 10⁻⁷: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁷",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁷",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁷"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float64; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Which keeps q₁, q₂, q₃ closer to orthogonal in float64?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "for j in range(3):",
+        "    v = A[:, j]",
+        "    for i in range(j):            # one at a time",
+        "        v = v - (Q[:, i] @ v) * Q[:, i]",
+        "    Q[:, j] = v / np.linalg.norm(v)"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "for j in range(3):",
+        "    c = Q[:, :j].T @ A[:, j]      # all at once",
+        "    v = A[:, j] - Q[:, :j] @ c",
+        "    Q[:, j] = v / np.linalg.norm(v)"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, modified Gram-Schmidt. Computed in float64: its largest |qᵢᵀqⱼ| is 1.63 × 10⁻⁹, against 0.0133 for classical. Projecting the updated vector, one direction at a time, removes the error each step leaves."
+    },
+    {
+     "id": "eps-d-0100c",
+     "context": {
+      "kind": "matrix",
+      "title": "Orthonormalizing the columns of A in float64, with ε = 10⁻⁷: two versions of Gram-Schmidt.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁷",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁷",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10⁻⁷"
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       "# Version 1",
+       "for j in range(3):",
+       "    v = A[:, j]",
+       "    for i in range(j):            # one at a time",
+       "        v = v - (Q[:, i] @ v) * Q[:, i]",
+       "    Q[:, j] = v / np.linalg.norm(v)",
+       "# Version 2",
+       "for j in range(3):",
+       "    c = Q[:, :j].T @ A[:, j]      # all at once",
+       "    v = A[:, j] - Q[:, :j] @ c",
+       "    Q[:, j] = v / np.linalg.norm(v)"
+      ],
+      "note": "Every operation is rounded to float64; the norm is a correctly rounded square root. qᵢ is column i of Q."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Classical Gram-Schmidt with reorthogonalization (every projection done twice) in float64: about how big is the largest |qᵢᵀqⱼ| now?",
+     "choices": [
+      {
+       "label": "about 10⁻¹⁷"
+      },
+      {
+       "label": "about 10⁻¹³"
+      },
+      {
+       "label": "about 10⁻⁹"
+      },
+      {
+       "label": "about 10⁻⁵"
+      }
+     ],
+     "answer": 0,
+     "explanation": "About 2.52 × 10⁻¹⁷, computed: at or below the unit roundoff of float64, 1.11 × 10⁻¹⁶. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
+     "moral": "Classical Gram-Schmidt loses orthogonality; modified or repeated Gram-Schmidt keeps it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0101",
+   "serial": 101,
+   "date": "2027-03-13",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w9:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0101a",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[5, 4], [4, 5]]",
+       "b = [9, 9]",
+       "x = [0.0] * 2",
+       "for k in range(250):",
+       "    for i in range(2):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.8, 0.36)"
+        ],
+        [
+         "2",
+         "(1.512, 0.5904)"
+        ],
+        [
+         "3",
+         "(1.32768, 0.7378560000000001)"
+        ],
+        [
+         "4",
+         "(1.2097152, 0.83222784)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the relative error ‖xₖ − x*‖ / ‖x*‖ do?",
+     "choices": [
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        0,
+        -0.14,
+        -0.33,
+        -0.53,
+        -0.72,
+        -0.92,
+        -1.11,
+        -1.3,
+        -1.5,
+        -1.69,
+        -1.88,
+        -2.08,
+        -2.27,
+        -2.47,
+        -2.66,
+        -2.85,
+        -3.05,
+        -3.24,
+        -3.43,
+        -3.63,
+        -3.82,
+        -4.02,
+        -4.21,
+        -4.4,
+        -4.6,
+        -4.79,
+        -4.99,
+        -5.18,
+        -5.37,
+        -5.57,
+        -5.76
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "It settles. Computed: the error goes 1, 0.72, 0.46, 0.3, 0.19, 0.12, 0.078, 0.05 … over the first 8 iterates."
+    },
+    {
+     "id": "eps-d-0101b",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[5, 4], [4, 5]]",
+       "b = [9, 9]",
+       "x = [0.0] * 2",
+       "for k in range(250):",
+       "    for i in range(2):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.8, 0.36)"
+        ],
+        [
+         "2",
+         "(1.512, 0.5904)"
+        ],
+        [
+         "3",
+         "(1.32768, 0.7378560000000001)"
+        ],
+        [
+         "4",
+         "(1.2097152, 0.83222784)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how many Gauss-Seidel steps does each tenfold drop in the relative error (one more correct digit) take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "5"
+      },
+      {
+       "label": "20"
+      },
+      {
+       "label": "80"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured over the run: 5.2 steps per digit (the error shrinks by about 0.641 per step)."
+    },
+    {
+     "id": "eps-d-0101c",
+     "context": {
+      "kind": "iteration",
+      "title": "Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.",
+      "lines": [
+       "A = [[5, 4], [4, 5]]",
+       "b = [9, 9]",
+       "x = [0.0] * 2",
+       "for k in range(250):",
+       "    for i in range(2):",
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "(0.0, 0.0)"
+        ],
+        [
+         "1",
+         "(1.8, 0.36)"
+        ],
+        [
+         "2",
+         "(1.512, 0.5904)"
+        ],
+        [
+         "3",
+         "(1.32768, 0.7378560000000001)"
+        ],
+        [
+         "4",
+         "(1.2097152, 0.83222784)"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Jacobi's method on the same system (each step uses only the old entries): how many steps per digit does it need, compared with Gauss-Seidel?",
+     "choices": [
+      {
+       "label": "About the same"
+      },
+      {
+       "label": "About twice as many"
+      },
+      {
+       "label": "About ten times as many"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measured: Jacobi takes 10.3 steps per digit, 2.0 times as many. For matrices like this one, Gauss-Seidel's spectral radius is the square of Jacobi's, so it gains twice the digits per step.",
+     "moral": "Using each new entry at once, Gauss-Seidel doubles Jacobi's pace here."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0102",
+   "serial": 102,
+   "date": "2027-03-14",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.36,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w9:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0102a",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 1/√3 and y = 2/7 each split into 3 bfloat16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 1/√3 and y = 2/7, exactly",
+       "s1 = bfloat16(x); s2 = bfloat16(x - s1); s3 = bfloat16(x - s1 - s2)",
+       "t1 = bfloat16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to bfloat16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16",
+     "prompt": "About how many correct digits of x does the first piece, s₁ = bfloat16(x), have? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 2 correct digits (relative error 0.00134). bfloat16 keeps 8 significant bits. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0102b",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 1/√3 and y = 2/7 each split into 3 bfloat16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 1/√3 and y = 2/7, exactly",
+       "s1 = bfloat16(x); s2 = bfloat16(x - s1); s3 = bfloat16(x - s1 - s2)",
+       "t1 = bfloat16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to bfloat16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16",
+     "prompt": "And the sum of all 3 pieces, s₁ + s₂ + s₃, added exactly: about how many correct digits of x? (Relative error.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: 8 correct digits (relative error 1.41 × 10⁻⁹). Each piece holds the leading 8 bits of what is left, so 3 pieces carry at least 3 × 8 = 24 significant bits (the sign of each remainder adds a little more). Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0102c",
+     "context": {
+      "kind": "code",
+      "title": "Precision emulation: x = 1/√3 and y = 2/7 each split into 3 bfloat16 pieces, the way Ozaki-style methods run high-precision products on low-precision hardware.",
+      "lines": [
+       "# x = 1/√3 and y = 2/7, exactly",
+       "s1 = bfloat16(x); s2 = bfloat16(x - s1); s3 = bfloat16(x - s1 - s2)",
+       "t1 = bfloat16(y)   # and so on for y",
+       "p = float32(s1) * float32(t1)"
+      ],
+      "note": "Each piece is the exact remainder rounded once to bfloat16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "bfloat16 and float32",
+     "prompt": "Is the product s₁ × t₁ of the leading pieces of x and y exact in float32?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed, the float32 product equals the exact one. Two 8-bit numbers multiply to at most 16 bits, and float32 keeps 24: so products of pieces, summed in higher precision, give accurate results on low-precision hardware.",
+     "moral": "Split numbers into low-precision pieces, and exact products of pieces rebuild high precision."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0103",
+   "serial": 103,
+   "date": "2027-03-15",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.46,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 8
+   },
+   "seed": "epsilonfables-v1:p2w10:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0103a",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 2 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "-2",
+          "-2",
+          "1"
+         ],
+         [
+          "3",
+          "0",
+          "0",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of A?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Rank 2, computed exactly with fractions: every row is independent of the others."
+    },
+    {
+     "id": "eps-d-0103b",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 2 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "-2",
+          "-2",
+          "1"
+         ],
+         [
+          "3",
+          "0",
+          "0",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "How many independent solutions does Ax = 0 have (the dimension of the null space of A)?",
+     "choices": [
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      }
+     ],
+     "answer": 0,
+     "explanation": "2: A has 4 columns and rank 2, and the columns left over, 4 − 2, each give an independent solution. Computed exactly."
+    },
+    {
+     "id": "eps-d-0103c",
+     "context": {
+      "kind": "matrix",
+      "title": "A wide 2 × 4 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "-2",
+          "-2",
+          "1"
+         ],
+         [
+          "3",
+          "0",
+          "0",
+          "-1"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "yesno",
+     "prompt": "Does Ax = b have a solution for every right-hand side b = (b₁, b₂)?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed, A has rank 2, as many as its rows, so its columns reach every b.",
+     "moral": "Rank plus the dimension of the null space equals the number of columns."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0104",
+   "serial": 104,
+   "date": "2027-03-16",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w10:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0104a",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(100):",
+       "    s += 0.1",
+       "s == 10.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64 (Python floats), after adding 0.1 to s = 0 100 times, is s == 10.0 True?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "False: computed in float64, s is a different number from 10.0. 0.1 has no exact binary form, so it is rounded when stored, and every addition rounds again."
+    },
+    {
+     "id": "eps-d-0104b",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(100):",
+       "    s += 0.1",
+       "s == 10.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "What does print(s) show in float64?",
+     "choices": [
+      {
+       "label": "10.000000000000002"
+      },
+      {
+       "label": "10.0"
+      },
+      {
+       "label": "9.99999999999998"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It shows 9.99999999999998 (computed in float64). Python prints the shortest decimal that reads back as the same number; the rounding errors of the 100 additions add up instead of cancelling."
+    },
+    {
+     "id": "eps-d-0104c",
+     "context": {
+      "kind": "code",
+      "title": "Python, where every float is float64.",
+      "lines": [
+       "s = 0.0",
+       "for _ in range(100):",
+       "    s += 0.1",
+       "s == 10.0"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "With np.float32(0.1) added 100 times in float32 instead, does the sum equal 10 exactly?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No: computed in float32, the sum is 10.000001907348633. Fewer bits, bigger roundings: float32 misses too.",
+     "moral": "Repeated additions of a rounded step add up their rounding errors."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0105",
+   "serial": 105,
+   "date": "2027-03-17",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 2,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w10:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0105a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to sum the Taylor series for sin x at x = 20, in float64.",
+      "lines": [
+       "x = 20.0",
+       "# Version 1",
+       "t = s = x",
+       "for k in range(1, 60):",
+       "    t = t * (-x*x) / ((2*k) * (2*k + 1))",
+       "    s = s + t",
+       "# Version 2",
+       "y = x - 6 * np.pi   # the same sine, near 0",
+       "t = s = y",
+       "for k in range(1, 60):",
+       "    t = t * (-y*y) / ((2*k) * (2*k + 1))",
+       "    s = s + t"
+      ],
+      "note": "Every operation is rounded to float64. np.pi is π rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute sin x at x = 20 in float64. Which keeps more correct digits? (Relative error, against the exact value.)",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "t = s = x",
+        "for k in range(1, 60):",
+        "    t = t * (-x*x) / ((2*k) * (2*k + 1))",
+        "    s = s + t"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "y = x - 6 * np.pi   # the same sine, near 0",
+        "t = s = y",
+        "for k in range(1, 60):",
+        "    t = t * (-y*y) / ((2*k) * (2*k + 1))",
+        "    s = s + t"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2. Computed in float64: it gives 15 correct digits (relative error 2.56 × 10⁻¹⁶). Near 0 the series has small terms that shrink at once, so there is nothing large to cancel."
+    },
+    {
+     "id": "eps-d-0105b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to sum the Taylor series for sin x at x = 20, in float64.",
+      "lines": [
+       "x = 20.0",
+       "# Version 1",
+       "t = s = x",
+       "for k in range(1, 60):",
+       "    t = t * (-x*x) / ((2*k) * (2*k + 1))",
+       "    s = s + t",
+       "# Version 2",
+       "y = x - 6 * np.pi   # the same sine, near 0",
+       "t = s = y",
+       "for k in range(1, 60):",
+       "    t = t * (-y*y) / ((2*k) * (2*k + 1))",
+       "    s = s + t"
+      ],
+      "note": "Every operation is rounded to float64. np.pi is π rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Summing the series at x = 20 itself, without subtracting 6π, in float64: about how many correct digits of sin 20 does s have? (Relative error, against the exact value.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed in float64: 8 correct digits (relative error 5.06 × 10⁻⁹), against the exact value ≈ 0.9129. The terms grow to 4.31 × 10⁷ before they shrink, and each carries a rounding error near u times its size, about 4.79 × 10⁻⁹, against an answer of 0.913: the digits below that rounding error are lost. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Large terms that cancel cost digits: reduce the argument first."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0106",
+   "serial": 106,
+   "date": "2027-03-18",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.28,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 2,
+    "size": 4
+   },
+   "seed": "epsilonfables-v1:p2w10:conditioning#0",
+   "parts": [
+    {
+     "id": "eps-d-0106a",
+     "context": {
+      "kind": "matrix",
+      "title": "Two matrices: A is the 4 × 4 identity times 10, and B is 2 × 2.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "10",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "10"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "1",
+          "2"
+         ],
+         [
+          "2",
+          "4.001"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "det(A) = 10⁴. About how large is κ₂(A), the condition number of A in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 1"
+      },
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      }
+     ],
+     "answer": 0,
+     "explanation": "κ₂(A) = 1, computed exactly: A is 10 times the identity, so every direction is scaled alike and a solve loses nothing. The determinant, 10⁴, only measures how A scales volume."
+    },
+    {
+     "id": "eps-d-0106b",
+     "context": {
+      "kind": "matrix",
+      "title": "Two matrices: A is the 4 × 4 identity times 10, and B is 2 × 2.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "10",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "10",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "10",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "10"
+         ]
+        ]
+       },
+       {
+        "name": "B",
+        "rows": [
+         [
+          "1",
+          "2"
+         ],
+         [
+          "2",
+          "4.001"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "det(B) = 10⁻³. About how large is κ₂(B), the condition number of B in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 1"
+      },
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      }
+     ],
+     "answer": 1,
+     "explanation": "κ₂(B) ≈ 25,008, computed from B's singular values: one direction is stretched far more than another. A determinant of 10⁻³ says nothing about that.",
+     "moral": "The determinant measures volume, not closeness to singular; κ₂ does."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0107",
+   "serial": 107,
+   "date": "2027-03-19",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.36,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w10:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0107a",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 20, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 20, 0.12",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "With h = 0.12, which version stays bounded, like the true solution, in float64?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y / (1 + h * lam)     # implicit Euler"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y - h * lam * y       # explicit Euler"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "Version 1, implicit Euler. Computed in float64: after 50 steps it gives 2.67 × 10⁻²⁷, decaying like the true solution. Implicit Euler divides by 1 + hλ, which is above 1 for every positive h."
+    },
+    {
+     "id": "eps-d-0107b",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 20, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 20, 0.12",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Explicit Euler with h = 0.12, 50 steps from y₀ = 1, in float64: about how big is |y₅₀|? (The exact solution has decayed to e⁻¹²⁰.)",
+     "choices": [
+      {
+       "label": "about 10⁻¹"
+      },
+      {
+       "label": "about 10³"
+      },
+      {
+       "label": "about 10⁷"
+      },
+      {
+       "label": "about 10¹¹"
+      }
+     ],
+     "answer": 2,
+     "explanation": "About 2.02 × 10⁷, computed in float64. Each step multiplies y by 1 − hλ = −1.4, whose size is above 1, so the numerical solution grows while the true one decays."
+    },
+    {
+     "id": "eps-d-0107c",
+     "context": {
+      "kind": "code",
+      "title": "The decay equation y′ = −λy with λ = 20, y(0) = 1, stepped two ways with step h, in float64.",
+      "lines": [
+       "lam, h = 20, 0.12",
+       "# Version 1",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
+      ],
+      "note": "Every operation is rounded to float64. yₖ is y after k steps."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "For explicit Euler on this problem, what is the largest of these steps h for which |yₖ| never grows, in float64?",
+     "choices": [
+      {
+       "label": "h = 0.01"
+      },
+      {
+       "label": "h = 0.1"
+      },
+      {
+       "label": "h = 1"
+      },
+      {
+       "label": "h = 10"
+      }
+     ],
+     "answer": 1,
+     "explanation": "h = 0.1, which is 2/λ. Computed: 50 steps in float64 at each h; |1 − hλ| ≤ 1 exactly when h ≤ 2/λ. Stiff problems (large λ) force tiny explicit steps.",
+     "moral": "An explicit method is stable only for small enough steps; an implicit one can take any step."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0108",
+   "serial": 108,
+   "date": "2027-03-20",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w10:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0108a",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[4, 1], [1, 4]] (λ₁ = 5), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[4, 1], [1, 4]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "4.470588235294118"
+        ],
+        [
+         "1",
+         "4.770538243626062"
+        ],
+        [
+         "2",
+         "4.910847499082792"
+        ],
+        [
+         "3",
+         "4.966962581762701"
+        ],
+        [
+         "4",
+         "4.987979448478392"
+        ],
+        [
+         "5",
+         "4.995655891506635"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the relative error |μₖ − 5| / 5 do?",
+     "choices": [
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        -0.38,
+        -1.07,
+        -2.74,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82,
+        -3.82
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -0.98,
+        -1.34,
+        -1.75,
+        -2.18,
+        -2.62,
+        -3.06,
+        -3.5,
+        -3.95,
+        -4.39,
+        -4.83,
+        -5.28,
+        -5.72,
+        -6.17,
+        -6.61,
+        -7.05,
+        -7.5,
+        -7.94,
+        -8.38,
+        -8.83,
+        -9.27,
+        -9.72,
+        -10.16,
+        -10.6,
+        -11.05,
+        -11.49,
+        -11.93,
+        -12.38,
+        -12.82,
+        -13.26,
+        -13.71,
+        -14.16
+       ]
+      },
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      }
+     ],
+     "answer": 2,
+     "explanation": "It settles. Measured over 40 steps in float64: the relative error of μₖ falls steadily until μₖ equals 5 exactly in float64."
+    },
+    {
+     "id": "eps-d-0108b",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[4, 1], [1, 4]] (λ₁ = 5), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[4, 1], [1, 4]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "4.470588235294118"
+        ],
+        [
+         "1",
+         "4.770538243626062"
+        ],
+        [
+         "2",
+         "4.910847499082792"
+        ],
+        [
+         "3",
+         "4.966962581762701"
+        ],
+        [
+         "4",
+         "4.987979448478392"
+        ],
+        [
+         "5",
+         "4.995655891506635"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Each step cuts the relative error of μₖ by about what factor? (A's eigenvalues are 5 and 3.)",
+     "choices": [
+      {
+       "label": "About 3/5"
+      },
+      {
+       "label": "About 9/25"
+      },
+      {
+       "label": "About 1/2"
+      }
+     ],
+     "answer": 1,
+     "explanation": "About 9/25: measured, the error shrinks by 0.364 per step. The vector loses its second component like (3/5)ᵏ, and for a symmetric matrix the Rayleigh quotient's error is the square of that."
+    },
+    {
+     "id": "eps-d-0108c",
+     "context": {
+      "kind": "iteration",
+      "title": "The power method for the largest eigenvalue of A = [[4, 1], [1, 4]] (λ₁ = 5), in float64, from v = (1, 0). Each step multiplies v by A and rescales; μₖ = vᵀAv / vᵀv is the estimate after k + 1 steps.",
+      "lines": [
+       "A = np.array([[4, 1], [1, 4]])",
+       "v = np.array([1.0, 0.0])",
+       "for k in range(40):",
+       "    v = A @ v; v = v / abs(v).max()",
+       "    mu = (v @ A @ v) / (v @ v)"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "μₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "4.470588235294118"
+        ],
+        [
+         "1",
+         "4.770538243626062"
+        ],
+        [
+         "2",
+         "4.910847499082792"
+        ],
+        [
+         "3",
+         "4.966962581762701"
+        ],
+        [
+         "4",
+         "4.987979448478392"
+        ],
+        [
+         "5",
+         "4.995655891506635"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "For B = [[4.9, 0.1], [0.1, 4.9]], whose eigenvalues 5 and 4.8 are close, about how many steps does each tenfold drop in the relative error of μₖ take?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "10"
+      },
+      {
+       "label": "30"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Measured: 28.9 steps per digit, run in float64. The factor per step is about (4.8/5)² ≈ 0.922, close to 1: nearly equal eigenvalues make the power method crawl.",
+     "moral": "The power method's pace is set by the ratio of the top two eigenvalues."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0109",
+   "serial": 109,
+   "date": "2027-03-21",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.36,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w10:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0109a",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −2y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in float16.",
+      "lines": [
+       "h, y = 1e-4, dtype(1)",
+       "for k in range(10000):",
+       "    y = y - h * 2 * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻² ≈ 0.135335. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, with h = 10⁻⁴ (10,000 steps), about how many correct digits of y(1) = e⁻² does Euler give? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 3 correct digits (relative error 2 × 10⁻⁴). Euler's error shrinks in proportion to h; here it is about 2 × 10⁻⁴, relative. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0109b",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −2y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in float16.",
+      "lines": [
+       "h, y = 1e-4, dtype(1)",
+       "for k in range(10000):",
+       "    y = y - h * 2 * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻² ≈ 0.135335. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "The same 10,000 steps in float16: what is y at the end?",
+     "choices": [
+      {
+       "label": "0.1353"
+      },
+      {
+       "label": "0.0"
+      },
+      {
+       "label": "1.0"
+      }
+     ],
+     "answer": 2,
+     "explanation": "1.0: computed in float16. Each step subtracts h·2·y ≈ 2 × 10⁻⁴, less than half the gap between 1 and the float16 number below it (the gap is 4.88 × 10⁻⁴, half of it 2.44 × 10⁻⁴), so y − h·2·y rounds back to 1 every time."
+    },
+    {
+     "id": "eps-d-0109c",
+     "context": {
+      "kind": "code",
+      "title": "Explicit Euler for y′ = −2y, y(0) = 1, from t = 0 to t = 1 with step h, in float64 and in float16.",
+      "lines": [
+       "h, y = 1e-4, dtype(1)",
+       "for k in range(10000):",
+       "    y = y - h * 2 * y"
+      ],
+      "note": "Every operation is rounded to the format named (dtype). The exact answer is y(1) = e⁻² ≈ 0.135335. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "yesno",
+     "format": "float16",
+     "prompt": "In float16, would the much larger step h = 10⁻² (100 steps) give at least one more correct digit? (Relative error.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. Computed in float16: y = 0.1326904296875, 1 correct digit (relative error 0.0195), against 0 digits with the small step. In low precision a smaller step can lose everything: the updates fall below the rounding.",
+     "moral": "In low precision, a smaller step can make the answer worse."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0110",
+   "serial": 110,
+   "date": "2027-03-22",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "shapes"
+   ],
+   "difficulty": 1.38,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 2,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w11:shapes#0",
+   "parts": [
+    {
+     "id": "eps-d-0110a",
+     "context": {
+      "kind": "matrix",
+      "title": "An upper triangular 5 × 5 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "3",
+          "-1",
+          "-2",
+          "2"
+         ],
+         [
+          "0",
+          "-1",
+          "-1",
+          "1",
+          "3"
+         ],
+         [
+          "0",
+          "0",
+          "-3",
+          "0",
+          "-3"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "-4",
+          "2"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "0",
+          "3"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is det(A), the determinant of A?",
+     "choices": [
+      {
+       "label": "−5"
+      },
+      {
+       "label": "−36"
+      },
+      {
+       "label": "0"
+      },
+      {
+       "label": "2"
+      }
+     ],
+     "answer": 2,
+     "explanation": "0, computed exactly. A is upper triangular (zeros below the diagonal), so its determinant is the product of the diagonal entries."
+    },
+    {
+     "id": "eps-d-0110b",
+     "context": {
+      "kind": "matrix",
+      "title": "An upper triangular 5 × 5 matrix of whole numbers.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "0",
+          "3",
+          "-1",
+          "-2",
+          "2"
+         ],
+         [
+          "0",
+          "-1",
+          "-1",
+          "1",
+          "3"
+         ],
+         [
+          "0",
+          "0",
+          "-3",
+          "0",
+          "-3"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "-4",
+          "2"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "0",
+          "3"
+         ]
+        ]
+       }
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Shape",
+     "kind": "pick",
+     "prompt": "What is the rank of A?",
+     "choices": [
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      },
+      {
+       "label": "5"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Rank 4, computed exactly with fractions. A zero on the diagonal makes A singular, but the other columns stay independent.",
+     "moral": "A triangular matrix shows its determinant on its diagonal."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0111",
+   "serial": 111,
+   "date": "2027-03-23",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "precision"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "epsilonfables-v1:p2w11:precision#0",
+   "parts": [
+    {
+     "id": "eps-d-0111a",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 1/7, cast down and back up.",
+      "lines": [
+       "x = 1 / 7",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(bfloat16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float64",
+     "prompt": "In float64, does np.float64(np.float32(x)) == x come out True?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "False: computed, the float32 copy of x is rounded to fewer bits, and converting it back to float64 fills the rest with zeros, not with the lost bits of 1/7."
+    },
+    {
+     "id": "eps-d-0111b",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 1/7, cast down and back up.",
+      "lines": [
+       "x = 1 / 7",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(bfloat16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float32 and float64",
+     "prompt": "About how many correct digits of x does np.float64(np.float32(x)) keep? (Relative error, against x as stored in float64.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 7 correct digits (relative error 4.47 × 10⁻⁸). That is float32's precision: the float64 container does not restore anything. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0111c",
+     "context": {
+      "kind": "code",
+      "title": "Python (float64), with x = 1/7, cast down and back up.",
+      "lines": [
+       "x = 1 / 7",
+       "y = np.float64(np.float32(x))",
+       "z = np.float64(bfloat16(x))"
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "bfloat16 and float64",
+     "prompt": "And through bfloat16 instead, np.float64(bfloat16(x)): about how many correct digits? (Relative error, against x as stored in float64.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 2 correct digits (relative error 0.00195). bfloat16 keeps 8 significant bits, about 2 decimal digits. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Casting down loses digits, and casting back up never brings them back."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0112",
+   "serial": 112,
+   "date": "2027-03-24",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "cancellation"
+   ],
+   "difficulty": 3.36,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "epsilonfables-v1:p2w11:cancellation#0",
+   "parts": [
+    {
+     "id": "eps-d-0112a",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in float16: adding 0.5, 4,000 times.",
+      "lines": [
+       "s = np.float16(0)",
+       "for _ in range(4000):",
+       "    s += np.float16(0.5)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "pick",
+     "format": "float16",
+     "prompt": "Adding 0.5 to a float16 running sum, starting at 0, 4,000 times: what is the sum at the end?",
+     "choices": [
+      {
+       "label": "512"
+      },
+      {
+       "label": "2,000"
+      },
+      {
+       "label": "2,048"
+      },
+      {
+       "label": "1,024"
+      }
+     ],
+     "answer": 3,
+     "explanation": "1,024: computed in float16. Once the sum reaches 1,024, the float16 numbers there are 1 apart, so adding 0.5 is a tie that rounds back to even: the sum stops growing."
+    },
+    {
+     "id": "eps-d-0112b",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in float16: adding 0.5, 4,000 times.",
+      "lines": [
+       "s = np.float16(0)",
+       "for _ in range(4000):",
+       "    s += np.float16(0.5)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float16",
+     "prompt": "Adding the same 4,000 copies of 0.5 pairwise in float16 (halves, then halves of halves), does the sum come out exactly 2,000?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float16, pairwise summation gives 2,000. Every partial sum adds two numbers of similar size, and each of them is exact in float16."
+    },
+    {
+     "id": "eps-d-0112c",
+     "context": {
+      "kind": "code",
+      "title": "A running sum in float16: adding 0.5, 4,000 times.",
+      "lines": [
+       "s = np.float16(0)",
+       "for _ in range(4000):",
+       "    s += np.float16(0.5)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Precision",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "With a float32 running sum instead (the same loop), is the final sum exact?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes: computed in float32, the sum is 2,000. float32 counts by 0.5 exactly up to 8.39 × 10⁶.",
+     "moral": "A low-precision running sum stops growing long before the count is done."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0113",
+   "serial": 113,
+   "date": "2027-03-25",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "conditioning"
+   ],
+   "difficulty": 4.48,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 9
+   },
+   "seed": "epsilonfables-v1:p2w11:conditioning#3",
+   "parts": [
+    {
+     "id": "eps-d-0113a",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly the first minus the second, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "6",
+          "4",
+          "2"
+         ],
+         [
+          "4",
+          "5",
+          "1"
+         ],
+         [
+          "2",
+          "-1",
+          "1.0000002"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "prompt": "About how large is κ₂(A), the condition number of A in the 2-norm? (A property of the exact matrix, computed exactly, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 1"
+      },
+      {
+       "label": "about 10⁴"
+      },
+      {
+       "label": "about 10⁸"
+      },
+      {
+       "label": "about 10¹²"
+      }
+     ],
+     "answer": 2,
+     "explanation": "κ₂(A) ≈ 9.34 × 10⁷, computed from A's singular values. The third row is nearly the first minus the second, off by a single small entry, so A is close to a singular matrix."
+    },
+    {
+     "id": "eps-d-0113b",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly the first minus the second, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "6",
+          "4",
+          "2"
+         ],
+         [
+          "4",
+          "5",
+          "1"
+         ],
+         [
+          "2",
+          "-1",
+          "1.0000002"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Solving Ax = b in float64 (Gaussian elimination with partial pivoting), with b chosen so the exact solution is all ones: about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      },
+      {
+       "label": "about 16 digits"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 8 correct digits (relative error 1.23 × 10⁻⁹). Rule of thumb: about 16 − log₁₀ κ ≈ 8 digits. Solved by Gaussian elimination with partial pivoting, every operation rounded to the format, with A and b first stored in that format. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0113c",
+     "context": {
+      "kind": "matrix",
+      "title": "A 3 × 3 system Ax = b whose third row is nearly the first minus the second, with b chosen so the exact solution x is all ones.",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "6",
+          "4",
+          "2"
+         ],
+         [
+          "4",
+          "5",
+          "1"
+         ],
+         [
+          "2",
+          "-1",
+          "1.0000002"
+         ]
+        ]
+       }
+      ],
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "yesno",
+     "format": "float32",
+     "prompt": "The same solve in float32 (Gaussian elimination with partial pivoting): does x keep at least one correct digit? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No. Computed: 0 correct digits (relative error 1.39). float32 carries about 7 digits, and κ ≈ 9.34 × 10⁷ takes about 8 of them.",
+     "moral": "The digits a solve keeps are the format's digits less log₁₀ κ."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0114",
+   "serial": 114,
+   "date": "2027-03-26",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "stability"
+   ],
+   "difficulty": 5.32,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "size": 6
+   },
+   "seed": "epsilonfables-v1:p2w11:stability#0",
+   "parts": [
+    {
+     "id": "eps-d-0114a",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to evaluate (x − 1)⁶ = x⁶ − 6x⁵ + 15x⁴ − 20x³ + 15x² − 6x + 1, in float64, at x = 1 + 10⁻³.",
+      "lines": [
+       "x = 1 + 1e-3",
+       "# Version 1",
+       "p = 0.0",
+       "for a in [1, -6, 15, -20, 15, -6, 1]:",
+       "    p = p * x + a",
+       "# Version 2",
+       "(x - 1)**6"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "version",
+     "format": "float64",
+     "prompt": "Both compute (x − 1)⁶ in float64 near x = 1. Which is safe?",
+     "choices": [
+      {
+       "label": "Version 1",
+       "lines": [
+        "p = 0.0",
+        "for a in [1, -6, 15, -20, 15, -6, 1]:",
+        "    p = p * x + a"
+       ]
+      },
+      {
+       "label": "Version 2",
+       "lines": [
+        "(x - 1)**6"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version 2, the factored form. Computed in float64: 16 correct digits (relative error 8.97 × 10⁻¹⁷). x − 1 is exact here, and multiplying small numbers loses nothing."
+    },
+    {
+     "id": "eps-d-0114b",
+     "context": {
+      "kind": "code",
+      "title": "Two ways to evaluate (x − 1)⁶ = x⁶ − 6x⁵ + 15x⁴ − 20x³ + 15x² − 6x + 1, in float64, at x = 1 + 10⁻³.",
+      "lines": [
+       "x = 1 + 1e-3",
+       "# Version 1",
+       "p = 0.0",
+       "for a in [1, -6, 15, -20, 15, -6, 1]:",
+       "    p = p * x + a",
+       "# Version 2",
+       "(x - 1)**6"
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "At x = 1 + 10⁻³, about how many correct digits does the expanded form (by Horner's rule) give in float64? (Relative error, against the exact value at the stored x.)",
+     "choices": [
+      {
+       "label": "none"
+      },
+      {
+       "label": "about 4 digits"
+      },
+      {
+       "label": "about 8 digits"
+      },
+      {
+       "label": "about 12 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 0 correct digits (relative error 667), against the exact value ≈ 1 × 10⁻¹⁸. The terms are as large as 20.1 and nearly cancel; their rounding errors, near u times that, swamp the tiny answer. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Expanded polynomials cancel near their roots; keep the factored form when you have it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0115",
+   "serial": 115,
+   "date": "2027-03-27",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "convergence"
+   ],
+   "difficulty": 6.32,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "epsilonfables-v1:p2w11:convergence#0",
+   "parts": [
+    {
+     "id": "eps-d-0115a",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x⁴ − 8x³ + 24x² − 32x + 16 = (x − 2)⁴, in float64, from x₀ = 3, with f and f′ evaluated in the expanded form. x* = 2, a root of multiplicity 4.",
+      "lines": [
+       "x = 3.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "3.0"
+        ],
+        [
+         "1",
+         "2.75"
+        ],
+        [
+         "2",
+         "2.5625"
+        ],
+        [
+         "3",
+         "2.421875"
+        ],
+        [
+         "4",
+         "2.31640625"
+        ],
+        [
+         "5",
+         "2.2373046875"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "spark",
+     "format": "float64",
+     "prompt": "Run on in float64, what does the error |xₖ − x*| do?",
+     "choices": [
+      {
+       "label": "Oscillates: it bounces without settling",
+       "shape": "oscillates",
+       "spark": [
+        -0.31,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95,
+        -0.76,
+        -0.95
+       ]
+      },
+      {
+       "label": "Settles: the error falls toward zero",
+       "shape": "settles",
+       "spark": [
+        -0.58,
+        -0.7,
+        -0.93,
+        -1.07,
+        -1.26,
+        -1.42,
+        -1.6,
+        -1.77,
+        -1.95,
+        -2.11,
+        -2.29,
+        -2.46,
+        -2.63,
+        -2.8,
+        -2.97,
+        -3.15,
+        -3.32,
+        -3.49,
+        -3.66,
+        -3.83,
+        -4,
+        -4.17,
+        -4.35,
+        -4.52,
+        -4.69,
+        -4.86,
+        -5.03,
+        -5.2,
+        -5.38,
+        -5.55,
+        -5.72
+       ]
+      },
+      {
+       "label": "Stalls: the error stops falling short of zero",
+       "shape": "stalls",
+       "spark": [
+        0,
+        -0.12,
+        -0.25,
+        -0.37,
+        -0.5,
+        -0.62,
+        -0.75,
+        -0.87,
+        -1,
+        -1.12,
+        -1.25,
+        -1.37,
+        -1.5,
+        -1.62,
+        -1.75,
+        -1.87,
+        -2,
+        -2.12,
+        -2.25,
+        -2.37,
+        -2.5,
+        -2.62,
+        -2.75,
+        -2.87,
+        -3,
+        -3.12,
+        -3.25,
+        -3.36,
+        -3.49,
+        -3.64,
+        -3.64
+       ]
+      },
+      {
+       "label": "Diverges: the error grows",
+       "shape": "diverges",
+       "spark": [
+        -3,
+        -2.8,
+        -2.59,
+        -2.39,
+        -2.18,
+        -1.98,
+        -1.78,
+        -1.57,
+        -1.37,
+        -1.16,
+        -0.96,
+        -0.75,
+        -0.55,
+        -0.35,
+        -0.14,
+        0.06,
+        0.27,
+        0.47,
+        0.67,
+        0.88,
+        1.08,
+        1.29,
+        1.49,
+        1.69,
+        1.9,
+        2.1,
+        2.31,
+        2.51,
+        2.72,
+        2.92,
+        3.12
+       ]
+      }
+     ],
+     "answer": 2,
+     "explanation": "It stalls. Measured over 80 steps in float64: the error falls steadily at first, then stops well short of zero and stays there."
+    },
+    {
+     "id": "eps-d-0115b",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x⁴ − 8x³ + 24x² − 32x + 16 = (x − 2)⁴, in float64, from x₀ = 3, with f and f′ evaluated in the expanded form. x* = 2, a root of multiplicity 4.",
+      "lines": [
+       "x = 3.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "3.0"
+        ],
+        [
+         "1",
+         "2.75"
+        ],
+        [
+         "2",
+         "2.5625"
+        ],
+        [
+         "3",
+         "2.421875"
+        ],
+        [
+         "4",
+         "2.31640625"
+        ],
+        [
+         "5",
+         "2.2373046875"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Before roundoff takes over, does it converge linearly (a fixed factor per step) or quadratically (digits double each step)?",
+     "choices": [
+      {
+       "label": "Linearly"
+      },
+      {
+       "label": "Quadratically"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Linearly: measured, each error is 0.750 times the one before, which is (m − 1)/m for a root of multiplicity m = 4. Newton doubles digits only at a simple root, where f′ is not zero."
+    },
+    {
+     "id": "eps-d-0115c",
+     "context": {
+      "kind": "iteration",
+      "title": "Newton's method for f(x) = x⁴ − 8x³ + 24x² − 32x + 16 = (x − 2)⁴, in float64, from x₀ = 3, with f and f′ evaluated in the expanded form. x* = 2, a root of multiplicity 4.",
+      "lines": [
+       "x = 3.0",
+       "for k in range(80):",
+       "    x = x - f(x) / fprime(x)   # expanded, by Horner's rule"
+      ],
+      "table": {
+       "head": [
+        "k",
+        "xₖ"
+       ],
+       "rows": [
+        [
+         "0",
+         "3.0"
+        ],
+        [
+         "1",
+         "2.75"
+        ],
+        [
+         "2",
+         "2.5625"
+        ],
+        [
+         "3",
+         "2.421875"
+        ],
+        [
+         "4",
+         "2.31640625"
+        ],
+        [
+         "5",
+         "2.2373046875"
+        ]
+       ]
+      },
+      "note": "Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Convergence",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "After 80 steps in float64, about how many correct digits of the root 2 does x₈₀ have? (Relative error.)",
+     "choices": [
+      {
+       "label": "about 3 digits"
+      },
+      {
+       "label": "about 7 digits"
+      },
+      {
+       "label": "about 11 digits"
+      },
+      {
+       "label": "about 15 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: 3 correct digits (relative error 1.15 × 10⁻⁴). At x₈₀ the expanded form gives f = 0.0, but the true value (x − 2)⁴ there is 2.8 × 10⁻¹⁵: once the true f is as small as the rounding error of the expanded form, the computed f no longer points toward the root. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "At a multiple root Newton slows to linear, and roundoff limits how close it can get."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "eps-d-0116",
+   "serial": 116,
+   "date": "2027-03-28",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.42,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 6
+   },
+   "seed": "epsilonfables-v1:p2w11:capstone#0",
+   "parts": [
+    {
+     "id": "eps-d-0116a",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻⁷, and b = Ax for the exact solution x = (2, 5).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁷",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁷"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Conditioning",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "κ₂(A) ≈ 1.4 × 10⁷ in the 2-norm. About how large is κ₂(AᵀA), the condition number of the normal-equations matrix in the 2-norm? (Exact, with no floating point.)",
+     "choices": [
+      {
+       "label": "about 10⁶"
+      },
+      {
+       "label": "about 10¹⁰"
+      },
+      {
+       "label": "about 10¹⁴"
+      },
+      {
+       "label": "about 10¹⁸"
+      }
+     ],
+     "answer": 2,
+     "explanation": "κ₂(AᵀA) ≈ 2 × 10¹⁴, computed exactly: the square of κ₂(A). Forming AᵀA squares the condition number."
+    },
+    {
+     "id": "eps-d-0116b",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻⁷, and b = Ax for the exact solution x = (2, 5).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁷",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁷"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Forming AᵀA and Aᵀb in float64 and solving the normal equations AᵀA x = Aᵀb by Gaussian elimination with partial pivoting: about how many correct digits does x have? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "about 2 digits"
+      },
+      {
+       "label": "about 6 digits"
+      },
+      {
+       "label": "about 10 digits"
+      },
+      {
+       "label": "about 14 digits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed in float64: 2 correct digits (relative error 0.00584). Rule of thumb: float64's 16 digits less log₁₀ κ₂(AᵀA). Here forming 1 + δ² already keeps only 3 digits of δ². Correct digits are counted as −log₁₀ of the relative error, rounded down."
+    },
+    {
+     "id": "eps-d-0116c",
+     "context": {
+      "kind": "matrix",
+      "title": "Least squares: find x minimizing ‖Ax − b‖ for this 3 × 2 matrix A with δ = 10⁻⁷, and b = Ax for the exact solution x = (2, 5).",
+      "matrices": [
+       {
+        "name": "A",
+        "rows": [
+         [
+          "1",
+          "1"
+         ],
+         [
+          "10⁻⁷",
+          "0"
+         ],
+         [
+          "0",
+          "10⁻⁷"
+         ]
+        ]
+       }
+      ],
+      "note": "Every operation is rounded to float64. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     },
+     "maxAttempts": 2,
+     "label": "Stability",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "The same least-squares problem by QR instead, in float64 (modified Gram-Schmidt on A with b as an extra column, then back substitution): which is more accurate? (Relative error in the 2-norm.)",
+     "choices": [
+      {
+       "label": "The normal equations"
+      },
+      {
+       "label": "QR (modified Gram-Schmidt)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "QR. Computed in float64: QR gives 15 correct digits (relative error 3.69 × 10⁻¹⁶), the normal equations 2 digits. QR works with A itself, so its error grows with κ₂(A), not with κ₂(A)².",
+     "moral": "The normal equations square the condition number; QR does not."
+    }
+   ],
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [

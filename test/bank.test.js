@@ -8,7 +8,7 @@ const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
 const Fables = require('../fables-core/fables.js');
-const { build, clarityProblems, DIGITS_RULE } = require('../tools/build-bank.js');
+const { build, clarityProblems, DIGITS_RULE, WEEKS, PHASE2_WEEKS } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
 // A version is metadata, not content: pins of published puzzles leave it out.
@@ -32,9 +32,22 @@ test('the first edition never changes', () => {
   assert.deepEqual(unversioned(committed.unlimited.slice(0, v1.unlimited.length)), v1.unlimited);
 });
 
-test('a Thursday-to-Sunday launch week, then four weeks that climb, each day on its theme, with a Sunday capstone', () => {
+// The Phase 2 weeks (from 2027-01-04) are pinned the same way, once published: a deliberate correction
+// re-pins bank-v2.json; adding more weeks after them never may change them.
+test('the Phase 2 weeks never change', () => {
+  const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
+  const v2 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v2.json'), 'utf8'));
+  assert.equal(v2.daily[0].date, '2027-01-04');
+  assert.deepEqual(unversioned(committed.daily.slice(v1.daily.length, v1.daily.length + v2.daily.length)), v2.daily);
+});
+
+test('a Thursday-to-Sunday launch week, then four weeks and twelve Phase 2 weeks that climb, each day on its theme, with a Sunday capstone', () => {
   assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
-  assert.equal(committed.daily.length, 4 + 28);
+  assert.equal(WEEKS, 4);
+  assert.equal(PHASE2_WEEKS, 12);
+  assert.equal(committed.daily.length, 4 + 28 + 84);
+  assert.equal(committed.daily[32].date, '2027-01-04', 'Phase 2 starts the Monday after the first edition ends');
+  assert.equal(committed.daily.at(-1).date, '2027-03-28');
   assert.equal(committed.firstDay, '2026-12-03');
   assert.equal(committed.daily[0].date, '2026-12-03');
   assert.equal(Fables.weekday(committed.daily[4].date), 1, 'full weeks start on a Monday');
