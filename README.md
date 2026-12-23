@@ -38,6 +38,18 @@ Every answer is a tap:
 | Saturday | Convergence | `x = cos x`, Newton's method for √a, Jacobi (settling or diverging), the logistic map |
 | Sunday | Capstone | A float32 solve with κ ≈ 10⁵ and iterative refinement; a long float32 sum, plain, pairwise and Kahan; the right formula in float32 against the wrong one in float64; Newton in float16 stalling |
 
+From Monday 2027-01-04, twelve Phase 2 weeks bring new objects. Each weekday has four kinds, and each kind comes back three times with other sizes, formats or numbers:
+
+| Day | The Phase 2 objects |
+| --- | --- |
+| Monday | An outer product v wᵀ; AᵀA and AAᵀ for a tall A; a wide A (rank, null space, which b can be reached); a triangular A (determinant, rank) |
+| Tuesday | Whole numbers past 2ᵖ and ties to even (float32, float64); underflow and subnormals (float32, float16, float64); adding 0.1 or 0.01 in a loop; casting down to float32, float16 or bfloat16 and back |
+| Wednesday | One-pass against two-pass variance; the best step for a finite-difference derivative; the Taylor series for e⁻ˣ and sin x at large x; a float16 or bfloat16 running sum that stops growing |
+| Thursday | Vandermonde matrices; eigenvalue sensitivity (a Jordan block against a symmetric matrix); a small determinant is not a large κ₂; nearly singular 3 × 3 systems in float64 and float32 |
+| Friday | √(x² + y²) with overflow and underflow; classical against modified Gram-Schmidt, and reorthogonalization; explicit against implicit Euler and the step-size limit 2/λ; an expanded polynomial near its root |
+| Saturday | Bisection against Newton; Gauss-Seidel against Jacobi; the power method and the eigenvalue gap; Newton at a double, triple or quadruple root |
+| Sunday | float16 or bfloat16 factors with iterative refinement in float64; splitting numbers into bfloat16 or float16 pieces (precision emulation); Euler in float16 or bfloat16 that never moves; normal equations against QR in least squares |
+
 ## Nothing is asserted: everything is computed
 
 `tools/scenarios.py` holds each object and what it claims. `tools/build-bank.js` runs it and stops with an error if any claim disagrees, or if any puzzle breaks a clarity rule. Nothing in an answer or an explanation comes from a hand calculation.
@@ -67,19 +79,22 @@ Each explanation quotes what was computed, for example: "Computed: 13 correct di
 
 ## The bank
 
-`node tools/build-bank.js` (about 10 seconds) writes `puzzles/bank.js`. The game launched on Thursday 2026-12-03: launch week runs Thursday to Sunday, with objects the later weeks don't repeat, and four full weeks follow from Monday 2026-12-07 (32 days, 88 questions). There are also 60 Unlimited questions from every theme, including 7 tap-in-order questions. Unlimited serves them in random order with a mix of levels, avoiding repeats.
+`node tools/build-bank.js` (about 15 seconds) writes `puzzles/bank.js`. The game launched on Thursday 2026-12-03: launch week runs Thursday to Sunday, with objects the later weeks don't repeat, and four full weeks follow from Monday 2026-12-07 (the first edition: 32 days, 88 questions). Twelve Phase 2 weeks follow from Monday 2027-01-04, so the daily bank now runs through **Sunday 2027-03-28** (116 days, 316 questions). There are also 60 Unlimited questions from every theme, including 7 tap-in-order questions. Unlimited serves them in random order with a mix of levels, avoiding repeats.
 
-Puzzle versions follow ScaleFables: a deliberate correction to a published puzzle bumps its `puzzleVersion`. `test/fixtures/bank-v1.json` pins the first edition, so adding weeks later never changes a puzzle that exists.
+The Phase 2 weeks come from `PHASE2` in `tools/scenarios.py` (`PHASE2_WEEKS` in `tools/build-bank.js`). They reach it through `edition: 2` and seeds of their own, so they never touch the first edition or Unlimited. Raising `WEEKS` instead would repeat objects. To add more weeks, add new object kinds or parameter sets to `PHASE2` (or a later edition), append the weeks, and keep every object distinct.
+
+Puzzle versions follow ScaleFables: a deliberate correction to a published puzzle bumps its `puzzleVersion`. `test/fixtures/bank-v1.json` pins the first edition and `test/fixtures/bank-v2.json` pins the Phase 2 weeks, so adding weeks later never changes a puzzle that exists. When you rebuild after changing new, unpublished puzzles, first restore the committed `puzzles/bank.js`, then rebuild once, so they stay at version 1.
 
 ## Phases
 
 - **Phase 1 (this version):** the seven daily themes, at float64 and float32, plus float16 and bfloat16 on Tuesdays and in capstones.
-- **Phase 2 (later, as pools, as in ScaleFables):**
-  - mixed precision and iterative refinement
-  - loss of orthogonality in Krylov methods (Gram-Schmidt variants, reorthogonalization)
-  - eigenvalue sensitivity
-  - step-size stability for ODE solvers
-  - precision emulation (Ozaki-style splitting on low-precision hardware)
+- **Phase 2 (daily weeks from 2027-01-04):**
+  - mixed precision and iterative refinement: float16 and bfloat16 factors refined in float64 (Sundays)
+  - loss of orthogonality: classical and modified Gram-Schmidt, and reorthogonalization (Fridays). Krylov methods themselves are not in yet.
+  - eigenvalue sensitivity: a Jordan block against a symmetric matrix (Thursdays)
+  - step-size stability for ODE solvers: explicit and implicit Euler (Fridays), and Euler stalling in low precision (Sundays)
+  - precision emulation: splitting numbers into bfloat16 or float16 pieces, Ozaki-style (Sundays)
+  - Unlimited has no Phase 2 questions yet; adding them as a pool would be the next step.
 
 ## Preview
 
@@ -89,12 +104,14 @@ In GitHub Desktop, choose **Repository > Show in Finder** and double-click `inde
 - `?date=2026-12-07`: a Monday (shapes)
 - `?date=2026-12-11`: a Friday (stability)
 - `?date=2026-12-13`: a Sunday capstone (a float32 solve and iterative refinement)
+- `?date=2027-01-04`: the first Phase 2 day, a Monday (an outer product)
+- `?date=2027-01-10`: a Phase 2 capstone (float16 factors and iterative refinement)
 
 ## Working on it
 
 | Command | Does |
 | --- | --- |
-| `npm test` | The arithmetic checked against the hardware and known IEEE facts; the bank rebuilt and compared; the ramp, the clarity rules, clear answers and the first-edition pin; the published site |
+| `npm test` | The arithmetic checked against the hardware and known IEEE facts; the bank rebuilt and compared; the ramp, the clarity rules, clear answers and the first-edition and Phase 2 pins; the published site |
 | `npm run bank` | Rebuilds `puzzles/bank.js` |
 | `npm run site` | Builds `dist/` as the publish workflow does: only daily puzzles through today |
 | `npm run icon` | Redraws the icons from `icon.json` (needs FablesCore beside this repo) |
