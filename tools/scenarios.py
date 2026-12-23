@@ -424,17 +424,18 @@ def cancel_assoc(r):
         'label': 'Precision', 'kind': 'pick', 'format': fmt,
         'prompt': f'In {fmt}, with a = {N.pow10(e)}, b = −{N.pow10(e)} and c = 1, which grouping gives the exact sum, 1?',
         'choices': [{'label': l} for l in labels], 'answer': good.index(True),
-        'explanation': f'Computed in {fmt}: (a + b) + c = {N.show(left)} and a + (b + c) = {N.show(right)}. In a + (b + c), c is too small to change b, so it is lost before the cancellation.',
+        'explanation': f'Computed in {fmt}: (a + b) + c gives exactly 1 and a + (b + c) does not. In b + c, c is too small to change b, so rounding loses it before a is added.',
     }
     bad = right if good[0] else left
     rel = N.rel_error(bad, exact)
     q2 = {
         'label': 'Precision', 'kind': 'pick', 'format': fmt,
-        'prompt': 'How large is the relative error of the other grouping?', 'solo': False,
-        'choices': [{'label': '0%'}, {'label': 'About 10⁻⁸'}, {'label': '100%: the answer is 0'}], 'answer': 2,
-        'explanation': f'Computed: it gives {N.show(bad)} where the exact sum is 1, a relative error of {N.sci(rel)} (100%).',
+        'prompt': f'In {fmt}, how large is the relative error of a + (b + c), compared with the exact sum, 1?', 'solo': False,
+        'choices': [{'label': 'About 10⁻¹⁶'}, {'label': 'About 10⁻⁸'}, {'label': '1 (100%): no correct digits'}], 'answer': 2,
+        'explanation': f'Computed in {fmt}: b + c rounds back to b, so a + (b + c) = a + b = {N.show(bad)}. The exact sum is 1, so the relative error is {N.sci(rel)} (100%).',
     }
     need(rel == 1, 'not 100%')
+    need(good[0] and not good[1], 'a + (b + c) is not the lossy grouping')
     return {'concept': 'cancellation', 'context': {'kind': 'code', 'title': f'Three numbers in {fmt}: a = {N.pow10(e)}, b = −{N.pow10(e)}, c = 1.',
                                                   'lines': [f'a, b, c = np.{fmt}(1e{e}), np.{fmt}(-1e{e}), np.{fmt}(1)', '(a + b) + c', 'a + (b + c)']},
             'parts': [q1, q2], 'moral': 'Floating-point addition is not associative.', 'inputs': {'size': 2}}

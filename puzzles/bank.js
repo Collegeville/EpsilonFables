@@ -3351,7 +3351,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed in float64: (a + b) + c = 1.0 and a + (b + c) = 0.0. In a + (b + c), c is too small to change b, so it is lost before the cancellation."
+     "explanation": "Computed in float64: (a + b) + c gives exactly 1 and a + (b + c) does not. In b + c, c is too small to change b, so rounding loses it before a is added."
     },
     {
      "id": "eps-d-0021b",
@@ -3368,24 +3368,24 @@ window.EPSILONFABLES_BANK = {
      "label": "Precision",
      "kind": "pick",
      "format": "float64",
-     "prompt": "How large is the relative error of the other grouping?",
+     "prompt": "In float64, how large is the relative error of a + (b + c), compared with the exact sum, 1?",
      "choices": [
       {
-       "label": "0%"
+       "label": "About 10⁻¹⁶"
       },
       {
        "label": "About 10⁻⁸"
       },
       {
-       "label": "100%: the answer is 0"
+       "label": "1 (100%): no correct digits"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: it gives 0.0 where the exact sum is 1, a relative error of 1 (100%).",
+     "explanation": "Computed in float64: b + c rounds back to b, so a + (b + c) = a + b = 0.0. The exact sum is 1, so the relative error is 1 (100%).",
      "moral": "Floating-point addition is not associative."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "eps-d-0022",
@@ -6320,11 +6320,11 @@ window.EPSILONFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Computed in float32: (a + b) + c = 1.0 and a + (b + c) = 0.0. In a + (b + c), c is too small to change b, so it is lost before the cancellation.",
+   "explanation": "Computed in float32: (a + b) + c gives exactly 1 and a + (b + c) does not. In b + c, c is too small to change b, so rounding loses it before a is added.",
    "moral": "Floating-point addition is not associative.",
    "seed": "epsilonfables-v1:u2:cancellation#0",
    "serial": 21,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "eps-u-0022",
