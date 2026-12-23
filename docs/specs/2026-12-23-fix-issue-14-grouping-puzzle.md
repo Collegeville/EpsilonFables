@@ -74,9 +74,25 @@ This fix was tried in a scratch copy of `main` at `0dd9c7f`. Only these two puzz
 
 ## Done checklist
 
-- [ ] All acceptance tests pass (say which were run and how).
-- [ ] README updated for anything a user or maintainer needs to know (probably nothing for this fix).
-- [ ] Nothing committed that breaks a standing policy.
-- [ ] Any git steps for Mike given as GitHub Desktop actions.
-- [ ] Outcome section added at the bottom of this spec.
-- [ ] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
+- [x] All acceptance tests pass (say which were run and how). 1 to 4 run; 5 waits for the merge. See Outcome.
+- [x] README updated for anything a user or maintainer needs to know (probably nothing for this fix). Nothing needed.
+- [x] Nothing committed that breaks a standing policy.
+- [x] Any git steps for Mike given as GitHub Desktop actions.
+- [x] Outcome section added at the bottom of this spec.
+- [x] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike. No findings, so one run was enough.
+
+## Outcome
+
+Done on December 23, 2026, on branch `fix-14-grouping-wording`.
+
+- `cancel_assoc` in `tools/scenarios.py` uses the new text from Deliverable 1, word for word, and has the new builder check from Deliverable 2.
+- `node tools/build-bank.js` was run once. Only eps-d-0021 and eps-u-0021 changed in `puzzles/bank.js`, and each went from `puzzleVersion` 1 to 2.
+- `test/fixtures/bank-v1.json` was re-pinned for those two puzzles only. It is still one line, without `puzzleVersion`.
+- Acceptance tests:
+  - **1 and 2:** played in Chrome from a local copy at `?date=2026-12-23`. Part a's explanation no longer says what `a + (b + c)` returns. Part b names `a + (b + c)` and float64 and shows the three new choices. Picking "1 (100%): no correct digits" is marked correct, and the explanation shows 0.0 and a relative error of 1 (100%).
+  - **3:** checked from the diff.
+  - **4:** `npm test` passed 18 of 18.
+  - **5:** waits for the merge and the Publish workflow.
+- Reviewer verdict: ready to merge, with no findings. The report is in `docs/reviews/2026-12-23-fix-14-grouping-wording.md`.
+- Not done, as the spec says: adding more weeks. The daily bank still ends on January 3, 2027.
+
