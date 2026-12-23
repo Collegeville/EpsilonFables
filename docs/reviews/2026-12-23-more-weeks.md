@@ -32,3 +32,23 @@ The review was written against the brief for this work (extend the daily bank by
 
 - Every new puzzle (84) is at `puzzleVersion` 1. Compared with main, `puzzles/bank.js` only has insertions. The 32 first-edition daily puzzles and the 60 Unlimited puzzles are unchanged.
 - `npm test`: 19 of 19 pass, including "the Phase 2 weeks never change" against the re-pinned `bank-v2.json`.
+
+## Second pass (commit bc6828f)
+
+**Verdict: ready to merge**
+
+Findings 1 to 9 are fixed in the rebuilt puzzles, and the fixes broke nothing found:
+
+1. eps-d-0065a now says the float32 result is exactly the true length of the stored x and y; reference square roots (and the 1/√3 split in 0102) are taken at 60 digits.
+2. eps-d-0105 asks "Which keeps more correct digits?" with its own moral, "Large terms that cancel cost digits: reduce the argument first." 8 digits against 15 makes Version 2 clearly right; the e⁻ˣ draws keep "Which is safe?".
+3. eps-d-0074 computes the products in float32, so part c is "Yes" (11 × 11 bits fit in float32's 24), guarded by a new check; the moral fits all three split draws.
+4. The derivative code reads `h = 10.0**-k   # k varies`.
+5. The Gauss-Seidel line is valid Python.
+6. Each Euler version has its own loop.
+7. Refinement explanations say "at most about κ × u" and that refinement converges to about the float64 rounding of the exact x.
+8. The Newton multiple-root and power-method sparks no longer list the error sequence; the AᵀA puzzles no longer state the rank in part b.
+9. Range choices for 0036c/0064c/0092c and 0038c/0066c/0094c with checked clearance from each boundary; "at or below the unit roundoff"; gap and half gap both stated; "from the exact characteristic polynomial, its roots found to 60 digits"; 0057c notes the float32 copy of A is exactly singular, only when true.
+
+Leftover, consistent with the first edition: the bisection and Gauss-Seidel spark explanations still list the first 8 errors, loosely hinting at Gauss-Seidel part b. No fix needed.
+
+Checked: `npm test` 19 of 19; the 32 first-edition daily and 60 Unlimited puzzles byte-identical to main; all 84 new puzzles at version 1; `bank-v2.json` re-pinned. Not checked: browser or phone.
