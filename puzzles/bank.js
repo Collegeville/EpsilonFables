@@ -5902,13 +5902,13 @@ window.EPSILONFABLES_BANK = {
      "prompt": "With one more node, t = 5 (a 5 × 5 matrix), how would κ₂, the 2-norm condition number, change? (Exact, with no floating point.)",
      "choices": [
       {
-       "label": "About 3 times larger"
+       "label": "Less than 10 times larger"
       },
       {
-       "label": "About 30 times larger"
+       "label": "Between 10 and 100 times larger"
       },
       {
-       "label": "About 300 times larger"
+       "label": "More than 100 times larger"
       }
      ],
      "answer": 1,
@@ -6393,13 +6393,13 @@ window.EPSILONFABLES_BANK = {
      "prompt": "Newton's method on the same equation, from x₀ = 2: about how many steps does it take to get as close to x* as bisection ever gets?",
      "choices": [
       {
-       "label": "About 5"
+       "label": "Fewer than 10"
       },
       {
-       "label": "About 50"
+       "label": "Between 10 and 30"
       },
       {
-       "label": "About 500"
+       "label": "More than 30"
       }
      ],
      "answer": 0,
@@ -6526,7 +6526,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: 16 correct digits (relative error 8.16 × 10⁻¹⁷). Step by step: 2 digits, 6 digits, 10 digits, 14 digits, 16 digits. Each step multiplies the error by roughly κ times float16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     "explanation": "Computed: 16 correct digits (relative error 8.16 × 10⁻¹⁷). Step by step: 2 digits, 6 digits, 10 digits, 14 digits, 16 digits. Each step multiplies the error by at most about κ times float16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
      "id": "eps-d-0039c",
@@ -6571,7 +6571,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "No. Computed: the float64 solve gives 15 correct digits (relative error 2.92 × 10⁻¹⁶), the refined one 16 correct digits (relative error 8.16 × 10⁻¹⁷). The slow, expensive part (the factorization) ran in float16, yet the answer has float64 accuracy.",
+     "explanation": "No. Computed: the float64 solve gives 15 correct digits (relative error 2.92 × 10⁻¹⁶), the refined one 16 correct digits (relative error 8.16 × 10⁻¹⁷). Refinement converges to about the float64 rounding of the exact x, so it can match or even edge out a plain float64 solve. The slow, expensive part (the factorization) ran in float16, yet the answer has float64 accuracy.",
      "moral": "Factor in low precision, refine in high precision: fast hardware, accurate answers."
     }
    ],
@@ -6686,7 +6686,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "det(AᵀA) = 62, computed exactly. AᵀA is invertible exactly when the columns of A are independent; here they are (A has rank 2)."
+     "explanation": "Yes: det(AᵀA) = 62, computed exactly. In general, AᵀA is invertible exactly when the columns of A are independent."
     },
     {
      "id": "eps-d-0040c",
@@ -6874,7 +6874,7 @@ window.EPSILONFABLES_BANK = {
       "title": "A forward difference for the derivative of eˣ at x = 1, in float64 (the exact derivative is e ≈ 2.718).",
       "lines": [
        "x = 1.0",
-       "h = 1e-8   # the step varies",
+       "h = 10.0**-k   # k varies",
        "d = (np.exp(x + h) - np.exp(x)) / h"
       ],
       "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
@@ -6908,7 +6908,7 @@ window.EPSILONFABLES_BANK = {
       "title": "A forward difference for the derivative of eˣ at x = 1, in float64 (the exact derivative is e ≈ 2.718).",
       "lines": [
        "x = 1.0",
-       "h = 1e-8   # the step varies",
+       "h = 10.0**-k   # k varies",
        "d = (np.exp(x + h) - np.exp(x)) / h"
       ],
       "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
@@ -7061,7 +7061,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "About 5 × 10⁻¹¹, computed exactly from the characteristic polynomial to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
+     "explanation": "About 5 × 10⁻¹¹, computed from the exact characteristic polynomial, its roots found to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
      "moral": "Symmetric matrices have well-conditioned eigenvalues; defective ones can be very sensitive."
     }
    ],
@@ -7296,7 +7296,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "About 1.65 × 10⁻¹⁷, computed: near the unit roundoff of float64. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
+     "explanation": "About 1.65 × 10⁻¹⁷, computed: at or below the unit roundoff of float64, 1.11 × 10⁻¹⁶. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
      "moral": "Classical Gram-Schmidt loses orthogonality; modified or repeated Gram-Schmidt keeps it."
     }
    ],
@@ -7330,7 +7330,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 2",
        "for k in range(250):",
        "    for i in range(2):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -7531,7 +7531,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 2",
        "for k in range(250):",
        "    for i in range(2):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -7596,7 +7596,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 2",
        "for k in range(250):",
        "    for i in range(2):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -8152,7 +8152,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed in float64: 0 correct digits (relative error 1.73), against the exact value ≈ 2.061 × 10⁻⁹. The terms grow to 4.31 × 10⁷ before they shrink, and each carries a rounding error near u times its size, about 4.79 × 10⁻⁹, while the answer is only 2.06 × 10⁻⁹. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "explanation": "Computed in float64: 0 correct digits (relative error 1.73), against the exact value ≈ 2.061 × 10⁻⁹. The terms grow to 4.31 × 10⁷ before they shrink, and each carries a rounding error near u times its size, about 4.79 × 10⁻⁹, against an answer of 2.06 × 10⁻⁹: the digits below that rounding error are lost. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
      "moral": "A sum of huge terms with opposite signs cannot deliver a tiny answer."
     }
    ],
@@ -8366,12 +8366,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 100, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 100, 0.03, 1.0",
+       "lam, h = 100, 0.03",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -8384,13 +8387,17 @@ window.EPSILONFABLES_BANK = {
       {
        "label": "Version 1",
        "lines": [
-        "y = y / (1 + h * lam)        # implicit Euler"
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y / (1 + h * lam)     # implicit Euler"
        ]
       },
       {
        "label": "Version 2",
        "lines": [
-        "y = y - h * lam * y          # explicit Euler"
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y - h * lam * y       # explicit Euler"
        ]
       }
      ],
@@ -8403,12 +8410,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 100, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 100, 0.03, 1.0",
+       "lam, h = 100, 0.03",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -8440,12 +8450,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 100, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 100, 0.03, 1.0",
+       "lam, h = 100, 0.03",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -8693,7 +8706,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "It settles. Computed: the relative error goes 0.067, 0.0081, 9.1 × 10⁻⁴, 1 × 10⁻⁴, 1.1 × 10⁻⁵, 1.3 × 10⁻⁶, 1.4 × 10⁻⁷, 1.5 × 10⁻⁸ … over the first 8 iterates."
+     "explanation": "It settles. Measured over 40 steps in float64: the relative error of μₖ falls steadily until μₖ equals 3 exactly in float64."
     },
     {
      "id": "eps-d-0052b",
@@ -8910,7 +8923,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "1.0: computed in float16. Each step subtracts h·y ≈ 1 × 10⁻⁴, less than half the gap between 1 and the float16 number below it (4.88 × 10⁻⁴), so y − h·y rounds back to 1 every time."
+     "explanation": "1.0: computed in float16. Each step subtracts h·y ≈ 1 × 10⁻⁴, less than half the gap between 1 and the float16 number below it (the gap is 4.88 × 10⁻⁴, half of it 2.44 × 10⁻⁴), so y − h·y rounds back to 1 every time."
     },
     {
      "id": "eps-d-0053c",
@@ -9464,7 +9477,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "No. Computed: 0 correct digits (relative error 8.22). float32 carries about 7 digits, and κ ≈ 1.6 × 10¹⁰ takes about 10 of them.",
+     "explanation": "No. Computed: 0 correct digits (relative error 8.22). float32 carries about 7 digits, and κ ≈ 1.6 × 10¹⁰ takes about 10 of them. Worse, the float32 copy of A is exactly singular: 10.00000002 rounds to 10, so the small entry that kept A invertible is gone.",
      "moral": "The digits a solve keeps are the format's digits less log₁₀ κ."
     }
    ],
@@ -9786,7 +9799,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "It stalls. Computed: the error goes 1, 0.5, 0.25, 0.12, 0.062, 0.031, 0.016, 0.0078 … over the first 8 iterates."
+     "explanation": "It stalls. Measured over 80 steps in float64: the error falls steadily at first, then stops well short of zero and stays there."
     },
     {
      "id": "eps-d-0059b",
@@ -10631,13 +10644,13 @@ window.EPSILONFABLES_BANK = {
      "prompt": "With one more node, t = 6 (a 6 × 6 matrix), how would κ₂, the 2-norm condition number, change? (Exact, with no floating point.)",
      "choices": [
       {
-       "label": "About 3 times larger"
+       "label": "Less than 10 times larger"
       },
       {
-       "label": "About 30 times larger"
+       "label": "Between 10 and 100 times larger"
       },
       {
-       "label": "About 300 times larger"
+       "label": "More than 100 times larger"
       }
      ],
      "answer": 1,
@@ -10700,7 +10713,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Version 2. Computed in float32: it gives 5.000000097707407 × 10⁻²⁵, relative error 8.89 × 10⁻²⁹, as accurate as float32 allows. Dividing by the larger of the two first keeps every intermediate value near 1. (np.hypot does this for you.)"
+     "explanation": "Version 2. Computed in float32: it gives 5.000000097707407 × 10⁻²⁵, exactly the true length of the stored float32 x and y. Dividing by the larger of the two first keeps every intermediate value near 1. (np.hypot does this for you.)"
     },
     {
      "id": "eps-d-0065b",
@@ -11122,13 +11135,13 @@ window.EPSILONFABLES_BANK = {
      "prompt": "Newton's method on the same equation, from x₀ = 3: about how many steps does it take to get as close to x* as bisection ever gets?",
      "choices": [
       {
-       "label": "About 5"
+       "label": "Fewer than 10"
       },
       {
-       "label": "About 50"
+       "label": "Between 10 and 30"
       },
       {
-       "label": "About 500"
+       "label": "More than 30"
       }
      ],
      "answer": 0,
@@ -11255,7 +11268,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: 16 correct digits (relative error 7.25 × 10⁻¹⁷). Step by step: 2 digits, 5 digits, 7 digits, 10 digits, 13 digits, 15 digits, 16 digits, 16 digits, 16 digits. Each step multiplies the error by roughly κ times bfloat16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     "explanation": "Computed: 16 correct digits (relative error 7.25 × 10⁻¹⁷). Step by step: 2 digits, 5 digits, 7 digits, 10 digits, 13 digits, 15 digits, 16 digits, 16 digits, 16 digits. Each step multiplies the error by at most about κ times bfloat16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
      "id": "eps-d-0067c",
@@ -11300,7 +11313,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "No. Computed: the float64 solve gives 16 correct digits (relative error 7.25 × 10⁻¹⁷), the refined one 16 correct digits (relative error 7.25 × 10⁻¹⁷). The slow, expensive part (the factorization) ran in bfloat16, yet the answer has float64 accuracy.",
+     "explanation": "No. Computed: the float64 solve gives 16 correct digits (relative error 7.25 × 10⁻¹⁷), the refined one 16 correct digits (relative error 7.25 × 10⁻¹⁷). Refinement converges to about the float64 rounding of the exact x, so it can match or even edge out a plain float64 solve. The slow, expensive part (the factorization) ran in bfloat16, yet the answer has float64 accuracy.",
      "moral": "Factor in low precision, refine in high precision: fast hardware, accurate answers."
     }
    ],
@@ -11433,7 +11446,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "det(AᵀA) = 506, computed exactly. AᵀA is invertible exactly when the columns of A are independent; here they are (A has rank 3)."
+     "explanation": "Yes: det(AᵀA) = 506, computed exactly. In general, AᵀA is invertible exactly when the columns of A are independent."
     },
     {
      "id": "eps-d-0068c",
@@ -11630,7 +11643,7 @@ window.EPSILONFABLES_BANK = {
       "title": "A central difference for the derivative of sin x at x = 1, in float64 (the exact derivative is cos 1 ≈ 0.5403).",
       "lines": [
        "x = 1.0",
-       "h = 1e-8   # the step varies",
+       "h = 10.0**-k   # k varies",
        "d = (np.sin(x + h) - np.sin(x - h)) / (2 * h)"
       ],
       "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
@@ -11664,7 +11677,7 @@ window.EPSILONFABLES_BANK = {
       "title": "A central difference for the derivative of sin x at x = 1, in float64 (the exact derivative is cos 1 ≈ 0.5403).",
       "lines": [
        "x = 1.0",
-       "h = 1e-8   # the step varies",
+       "h = 10.0**-k   # k varies",
        "d = (np.sin(x + h) - np.sin(x - h)) / (2 * h)"
       ],
       "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
@@ -11848,7 +11861,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "About 5 × 10⁻¹⁰, computed exactly from the characteristic polynomial to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
+     "explanation": "About 5 × 10⁻¹⁰, computed from the exact characteristic polynomial, its roots found to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
      "moral": "Symmetric matrices have well-conditioned eigenvalues; defective ones can be very sensitive."
     }
    ],
@@ -12083,7 +12096,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "About 2.89 × 10⁻⁹, computed: near the unit roundoff of float32. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
+     "explanation": "About 2.89 × 10⁻⁹, computed: at or below the unit roundoff of float32, 5.96 × 10⁻⁸. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
      "moral": "Classical Gram-Schmidt loses orthogonality; modified or repeated Gram-Schmidt keeps it."
     }
    ],
@@ -12117,7 +12130,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 3",
        "for k in range(250):",
        "    for i in range(3):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(3) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -12318,7 +12331,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 3",
        "for k in range(250):",
        "    for i in range(3):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(3) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -12383,7 +12396,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 3",
        "for k in range(250):",
        "    for i in range(3):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(3) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -12464,7 +12477,7 @@ window.EPSILONFABLES_BANK = {
        "# x = 2/3 and y = 1/9, exactly",
        "s1 = float16(x); s2 = float16(x - s1)",
        "t1 = float16(y)   # and so on for y",
-       "p = float16(s1) * float16(t1)"
+       "p = float32(s1) * float32(t1)"
       ],
       "note": "Each piece is the exact remainder rounded once to float16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
@@ -12499,7 +12512,7 @@ window.EPSILONFABLES_BANK = {
        "# x = 2/3 and y = 1/9, exactly",
        "s1 = float16(x); s2 = float16(x - s1)",
        "t1 = float16(y)   # and so on for y",
-       "p = float16(s1) * float16(t1)"
+       "p = float32(s1) * float32(t1)"
       ],
       "note": "Each piece is the exact remainder rounded once to float16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
@@ -12534,15 +12547,15 @@ window.EPSILONFABLES_BANK = {
        "# x = 2/3 and y = 1/9, exactly",
        "s1 = float16(x); s2 = float16(x - s1)",
        "t1 = float16(y)   # and so on for y",
-       "p = float16(s1) * float16(t1)"
+       "p = float32(s1) * float32(t1)"
       ],
       "note": "Each piece is the exact remainder rounded once to float16. Correct digits are counted as −log₁₀ of the relative error, rounded down."
      },
      "maxAttempts": 2,
      "label": "Precision",
      "kind": "yesno",
-     "format": "float16 and float16",
-     "prompt": "Is the product s₁ × t₁ of the leading pieces of x and y exact in float16?",
+     "format": "float16 and float32",
+     "prompt": "Is the product s₁ × t₁ of the leading pieces of x and y exact in float32?",
      "choices": [
       {
        "label": "Yes"
@@ -12551,8 +12564,8 @@ window.EPSILONFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 1,
-     "explanation": "No: computed, the exact product has more bits than float16's 11, so it is rounded (relative error 3.06 × 10⁻⁵). Two 11-bit numbers can need 22 bits: emulation methods accumulate the products in a wider format.",
+     "answer": 0,
+     "explanation": "Yes: computed, the float32 product equals the exact one. Two 11-bit numbers multiply to at most 22 bits, and float32 keeps 24: so products of pieces, summed in higher precision, give accurate results on low-precision hardware.",
      "moral": "Split numbers into low-precision pieces, and exact products of pieces rebuild high precision."
     }
    ],
@@ -12945,7 +12958,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed in float32: 0 correct digits (relative error 2.38), against the exact value ≈ 4.54 × 10⁻⁵. The terms grow to 2,756 before they shrink, and each carries a rounding error near u times its size, about 1.64 × 10⁻⁴, while the answer is only 4.54 × 10⁻⁵. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "explanation": "Computed in float32: 0 correct digits (relative error 2.38), against the exact value ≈ 4.54 × 10⁻⁵. The terms grow to 2,756 before they shrink, and each carries a rounding error near u times its size, about 1.64 × 10⁻⁴, against an answer of 4.54 × 10⁻⁵: the digits below that rounding error are lost. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
      "moral": "A sum of huge terms with opposite signs cannot deliver a tiny answer."
     }
    ],
@@ -13119,12 +13132,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 50, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 50, 0.05, 1.0",
+       "lam, h = 50, 0.05",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -13137,13 +13153,17 @@ window.EPSILONFABLES_BANK = {
       {
        "label": "Version 1",
        "lines": [
-        "y = y / (1 + h * lam)        # implicit Euler"
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y / (1 + h * lam)     # implicit Euler"
        ]
       },
       {
        "label": "Version 2",
        "lines": [
-        "y = y - h * lam * y          # explicit Euler"
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y - h * lam * y       # explicit Euler"
        ]
       }
      ],
@@ -13156,12 +13176,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 50, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 50, 0.05, 1.0",
+       "lam, h = 50, 0.05",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -13193,12 +13216,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 50, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 50, 0.05, 1.0",
+       "lam, h = 50, 0.05",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -13446,7 +13472,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "It settles. Computed: the relative error goes 0.0057, 1.6 × 10⁻⁴, 4.5 × 10⁻⁶, 1.2 × 10⁻⁷, 3.4 × 10⁻⁹, 9.6 × 10⁻¹¹, 2.7 × 10⁻¹², 7.4 × 10⁻¹⁴ … over the first 8 iterates."
+     "explanation": "It settles. Measured over 40 steps in float64: the relative error of μₖ falls steadily until μₖ equals 6 exactly in float64."
     },
     {
      "id": "eps-d-0080b",
@@ -13663,7 +13689,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "1.0: computed in bfloat16. Each step subtracts h·y ≈ 0.001, less than half the gap between 1 and the bfloat16 number below it (0.00391), so y − h·y rounds back to 1 every time."
+     "explanation": "1.0: computed in bfloat16. Each step subtracts h·y ≈ 0.001, less than half the gap between 1 and the bfloat16 number below it (the gap is 0.00391, half of it 0.00195), so y − h·y rounds back to 1 every time."
     },
     {
      "id": "eps-d-0081c",
@@ -14518,7 +14544,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "It stalls. Computed: the error goes 1, 0.67, 0.44, 0.3, 0.2, 0.13, 0.088, 0.059 … over the first 8 iterates."
+     "explanation": "It stalls. Measured over 80 steps in float64: the error falls steadily at first, then stops well short of zero and stays there."
     },
     {
      "id": "eps-d-0087b",
@@ -15339,13 +15365,13 @@ window.EPSILONFABLES_BANK = {
      "prompt": "With one more node, t = 6 (a 5 × 5 matrix), how would κ₂, the 2-norm condition number, change? (Exact, with no floating point.)",
      "choices": [
       {
-       "label": "About 3 times larger"
+       "label": "Less than 10 times larger"
       },
       {
-       "label": "About 30 times larger"
+       "label": "Between 10 and 100 times larger"
       },
       {
-       "label": "About 300 times larger"
+       "label": "More than 100 times larger"
       }
      ],
      "answer": 1,
@@ -15830,13 +15856,13 @@ window.EPSILONFABLES_BANK = {
      "prompt": "Newton's method on the same equation, from x₀ = 3: about how many steps does it take to get as close to x* as bisection ever gets?",
      "choices": [
       {
-       "label": "About 5"
+       "label": "Fewer than 10"
       },
       {
-       "label": "About 50"
+       "label": "Between 10 and 30"
       },
       {
-       "label": "About 500"
+       "label": "More than 30"
       }
      ],
      "answer": 0,
@@ -15963,7 +15989,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: 15 correct digits (relative error 1.9 × 10⁻¹⁶). Step by step: 2 digits, 5 digits, 7 digits, 10 digits, 12 digits, 15 digits, 15 digits. Each step multiplies the error by roughly κ times float16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
+     "explanation": "Computed: 15 correct digits (relative error 1.9 × 10⁻¹⁶). Step by step: 2 digits, 5 digits, 7 digits, 10 digits, 12 digits, 15 digits, 15 digits. Each step multiplies the error by at most about κ times float16's unit roundoff, well below 1 here. Correct digits are counted as −log₁₀ of the relative error, rounded down."
     },
     {
      "id": "eps-d-0095c",
@@ -16008,7 +16034,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "No. Computed: the float64 solve gives 15 correct digits (relative error 9.32 × 10⁻¹⁶), the refined one 15 correct digits (relative error 1.9 × 10⁻¹⁶). The slow, expensive part (the factorization) ran in float16, yet the answer has float64 accuracy.",
+     "explanation": "No. Computed: the float64 solve gives 15 correct digits (relative error 9.32 × 10⁻¹⁶), the refined one 15 correct digits (relative error 1.9 × 10⁻¹⁶). Refinement converges to about the float64 rounding of the exact x, so it can match or even edge out a plain float64 solve. The slow, expensive part (the factorization) ran in float16, yet the answer has float64 accuracy.",
      "moral": "Factor in low precision, refine in high precision: fast hardware, accurate answers."
     }
    ],
@@ -16115,7 +16141,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "det(AᵀA) = 0, computed exactly. AᵀA is invertible exactly when the columns of A are independent; here the last column is a multiple of the first."
+     "explanation": "No: det(AᵀA) = 0, computed exactly. In general, AᵀA is invertible exactly when the columns of A are independent."
     },
     {
      "id": "eps-d-0096c",
@@ -16155,7 +16181,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "No: det(AAᵀ) = 0, computed exactly. AAᵀ has the same rank as A, 1, which is at most 2, the number of columns, and less than 3.",
+     "explanation": "No: det(AAᵀ) = 0, computed exactly. AAᵀ has the same rank as A, 1 (its last column is a multiple of the first), which is at most 2, the number of columns, and less than 3.",
      "moral": "AᵀA and AAᵀ both have the rank of A, whatever their size."
     }
    ],
@@ -16299,7 +16325,7 @@ window.EPSILONFABLES_BANK = {
       "title": "A forward difference for the derivative of ln x at x = 2, in float64 (the exact derivative is 1/2).",
       "lines": [
        "x = 2.0",
-       "h = 1e-8   # the step varies",
+       "h = 10.0**-k   # k varies",
        "d = (np.log(x + h) - np.log(x)) / h"
       ],
       "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
@@ -16333,7 +16359,7 @@ window.EPSILONFABLES_BANK = {
       "title": "A forward difference for the derivative of ln x at x = 2, in float64 (the exact derivative is 1/2).",
       "lines": [
        "x = 2.0",
-       "h = 1e-8   # the step varies",
+       "h = 10.0**-k   # k varies",
        "d = (np.log(x + h) - np.log(x)) / h"
       ],
       "note": "Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded. Correct digits are counted as −log₁₀ of the relative error, rounded down."
@@ -16550,7 +16576,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "About 3.62 × 10⁻¹³, computed exactly from the characteristic polynomial to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
+     "explanation": "About 3.62 × 10⁻¹³, computed from the exact characteristic polynomial, its roots found to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.",
      "moral": "Symmetric matrices have well-conditioned eigenvalues; defective ones can be very sensitive."
     }
    ],
@@ -16785,7 +16811,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "About 2.52 × 10⁻¹⁷, computed: near the unit roundoff of float64. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
+     "explanation": "About 2.52 × 10⁻¹⁷, computed: at or below the unit roundoff of float64, 1.11 × 10⁻¹⁶. \"Twice is enough\": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.",
      "moral": "Classical Gram-Schmidt loses orthogonality; modified or repeated Gram-Schmidt keeps it."
     }
    ],
@@ -16819,7 +16845,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 2",
        "for k in range(250):",
        "    for i in range(2):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -17020,7 +17046,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 2",
        "for k in range(250):",
        "    for i in range(2):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -17085,7 +17111,7 @@ window.EPSILONFABLES_BANK = {
        "x = [0.0] * 2",
        "for k in range(250):",
        "    for i in range(2):",
-       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]"
+       "        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(2) if j != i)) / A[i][i]"
       ],
       "table": {
        "head": [
@@ -17551,7 +17577,7 @@ window.EPSILONFABLES_BANK = {
      "label": "Precision",
      "kind": "version",
      "format": "float64",
-     "prompt": "Both compute sin x at x = 20 in float64. Which is safe?",
+     "prompt": "Both compute sin x at x = 20 in float64. Which keeps more correct digits? (Relative error, against the exact value.)",
      "choices": [
       {
        "label": "Version 1",
@@ -17617,8 +17643,8 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed in float64: 8 correct digits (relative error 5.06 × 10⁻⁹), against the exact value ≈ 0.9129. The terms grow to 4.31 × 10⁷ before they shrink, and each carries a rounding error near u times its size, about 4.79 × 10⁻⁹, while the answer is only 0.913. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
-     "moral": "A sum of huge terms with opposite signs cannot deliver a tiny answer."
+     "explanation": "Computed in float64: 8 correct digits (relative error 5.06 × 10⁻⁹), against the exact value ≈ 0.9129. The terms grow to 4.31 × 10⁷ before they shrink, and each carries a rounding error near u times its size, about 4.79 × 10⁻⁹, against an answer of 0.913: the digits below that rounding error are lost. Correct digits are counted as −log₁₀ of the relative error, rounded down.",
+     "moral": "Large terms that cancel cost digits: reduce the argument first."
     }
    ],
    "puzzleVersion": 1
@@ -17809,12 +17835,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 20, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 20, 0.12, 1.0",
+       "lam, h = 20, 0.12",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -17827,13 +17856,17 @@ window.EPSILONFABLES_BANK = {
       {
        "label": "Version 1",
        "lines": [
-        "y = y / (1 + h * lam)        # implicit Euler"
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y / (1 + h * lam)     # implicit Euler"
        ]
       },
       {
        "label": "Version 2",
        "lines": [
-        "y = y - h * lam * y          # explicit Euler"
+        "y = 1.0",
+        "for k in range(50):",
+        "    y = y - h * lam * y       # explicit Euler"
        ]
       }
      ],
@@ -17846,12 +17879,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 20, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 20, 0.12, 1.0",
+       "lam, h = 20, 0.12",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -17883,12 +17919,15 @@ window.EPSILONFABLES_BANK = {
       "kind": "code",
       "title": "The decay equation y′ = −λy with λ = 20, y(0) = 1, stepped two ways with step h, in float64.",
       "lines": [
-       "lam, h, y = 20, 0.12, 1.0",
+       "lam, h = 20, 0.12",
+       "# Version 1",
+       "y = 1.0",
        "for k in range(50):",
-       "    # Version 1",
-       "    y = y / (1 + h * lam)        # implicit Euler",
-       "    # Version 2",
-       "    y = y - h * lam * y          # explicit Euler"
+       "    y = y / (1 + h * lam)     # implicit Euler",
+       "# Version 2",
+       "y = 1.0",
+       "for k in range(50):",
+       "    y = y - h * lam * y       # explicit Euler"
       ],
       "note": "Every operation is rounded to float64. yₖ is y after k steps."
      },
@@ -18136,7 +18175,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "It settles. Computed: the relative error goes 0.11, 0.046, 0.018, 0.0066, 0.0024, 8.7 × 10⁻⁴, 3.1 × 10⁻⁴, 1.1 × 10⁻⁴ … over the first 8 iterates."
+     "explanation": "It settles. Measured over 40 steps in float64: the relative error of μₖ falls steadily until μₖ equals 5 exactly in float64."
     },
     {
      "id": "eps-d-0108b",
@@ -18353,7 +18392,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "1.0: computed in float16. Each step subtracts h·2·y ≈ 2 × 10⁻⁴, less than half the gap between 1 and the float16 number below it (4.88 × 10⁻⁴), so y − h·2·y rounds back to 1 every time."
+     "explanation": "1.0: computed in float16. Each step subtracts h·2·y ≈ 2 × 10⁻⁴, less than half the gap between 1 and the float16 number below it (the gap is 4.88 × 10⁻⁴, half of it 2.44 × 10⁻⁴), so y − h·2·y rounds back to 1 every time."
     },
     {
      "id": "eps-d-0109c",
@@ -19251,7 +19290,7 @@ window.EPSILONFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "It stalls. Computed: the error goes 1, 0.75, 0.56, 0.42, 0.32, 0.24, 0.18, 0.13 … over the first 8 iterates."
+     "explanation": "It stalls. Measured over 80 steps in float64: the error falls steadily at first, then stops well short of zero and stays there."
     },
     {
      "id": "eps-d-0115b",

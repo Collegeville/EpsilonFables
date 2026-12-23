@@ -1153,6 +1153,14 @@ SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
 NONZERO = [-3, -2, -1, 1, 2, 3]
 
 
+def _sqrt60(q):
+    """√q to 60 digits, as an exact Fraction of that decimal."""
+    from decimal import localcontext
+    with localcontext() as c:
+        c.prec = N.PREC
+        return Fr(N.dec(q).sqrt())
+
+
 def _picks(r, right, wrong, limit=4):
     """Choices from a right label and distinct wrong ones, shuffled."""
     labels = [right] + [w for w in dict.fromkeys(wrong) if w != right][:limit - 1]
@@ -1232,12 +1240,12 @@ def p2_gram(r, m, n):
     c2, a2 = yes_no(dg != 0)
     q2 = {
         'label': 'Shape', 'kind': 'yesno', 'prompt': 'Is AᵀA invertible?', 'choices': c2, 'answer': a2,
-        'explanation': f'det(AᵀA) = {str(dg).replace("-", "−")}, computed exactly. AᵀA is invertible exactly when the columns of A are independent; ' + ('here the last column is a multiple of the first.' if dependent else f'here they are (A has rank {ra}).'),
+        'explanation': f'{"Yes" if dg != 0 else "No"}: det(AᵀA) = {str(dg).replace("-", "−")}, computed exactly. In general, AᵀA is invertible exactly when the columns of A are independent.',
     }
     c3, a3 = yes_no(dh != 0)
     q3 = {
         'label': 'Shape', 'kind': 'yesno', 'prompt': f'Is AAᵀ ({m} × {m}) invertible?', 'choices': c3, 'answer': a3,
-        'explanation': f'No: det(AAᵀ) = {dh}, computed exactly. AAᵀ has the same rank as A, {ra}, which is at most {n}, the number of columns, and less than {m}.',
+        'explanation': f'No: det(AAᵀ) = {dh}, computed exactly. AAᵀ has the same rank as A, {ra}' + (f' (its last column is a multiple of the first)' if dependent else '') + f', which is at most {n}, the number of columns, and less than {m}.',
     }
     return {'concept': 'shapes', 'context': {'kind': 'matrix', 'title': f'A tall {m} × {n} matrix of whole numbers.', 'matrices': [grid('A', A)]},
             'parts': [q1, q2, q3], 'moral': 'AᵀA and AAᵀ both have the rank of A, whatever their size.', 'inputs': {'size': m * n}}
@@ -1517,7 +1525,7 @@ def p2_derivative(r, key):
         'explanation': f'h = {N.pow10(-best)}. Computed in float64: ' + '; '.join(f'{N.pow10(-k)}: {max(0, math.floor(v))} digits' for k, v in digs.items()) + f'. A large h has {s["rule"]}; a small h has rounding error that grows like u/h. The best h balances the two.',
     }
     title = f'A {s["kind"]} difference for the derivative of {s["name"]}, in float64 (the exact derivative is {s["exact_text"]}).'
-    return {'concept': 'cancellation', 'context': {'kind': 'code', 'title': title, 'lines': [f'x = {x}', 'h = 1e-8   # the step varies', s['line']],
+    return {'concept': 'cancellation', 'context': {'kind': 'code', 'title': title, 'lines': [f'x = {x}', 'h = 10.0**-k   # k varies', s['line']],
                                                   'note': 'Every operation is rounded to float64; np.exp, np.log and np.sin are correctly rounded.'},
             'parts': [q1, q2], 'moral': 'A smaller step is not always better: below the sweet spot, cancellation wins.', 'inputs': {'size': 3}}
 
@@ -1543,6 +1551,8 @@ def p2_series(r, kind, xv, fmt, K):
         what, value_text = f'e⁻ˣ at x = {xv}', f'e⁻{str(xv).translate(N.SUPERSCRIPT)}'
         why = 'The terms of the series for eˣ are all positive, so nothing cancels; dividing 1 by the sum loses nothing.'
         direct = f'Summing the alternating series for e⁻ˣ term by term (t = t * (−x) / k)'
+        ask = 'Which is safe?'
+        moral = 'A sum of huge terms with opposite signs cannot deliver a tiny answer.'
     else:  # sin by its Taylor series, without and with first subtracting 2π multiples
         ref = N.ref('sin', Fr(x))
         def series(y):
@@ -1561,24 +1571,26 @@ def p2_series(r, kind, xv, fmt, K):
         what, value_text = f'sin x at x = {xv}', f'sin {xv}'
         why = 'Near 0 the series has small terms that shrink at once, so there is nothing large to cancel.'
         direct = f'Summing the series at x = {xv} itself, without subtracting 6π'
+        ask = 'Which keeps more correct digits? (Relative error, against the exact value.)'
+        moral = 'Large terms that cancel cost digits: reduce the argument first.'
     eu, es_ = N.rel_error(s, ref), N.rel_error(safe_val, ref)
     need(N.digits_real(es_) - N.digits_real(eu) >= 2, 'safe not clearly better')
     ch, ans, dg = digit_choices(r, min(eu, Fr(1)), f)
     q1 = {
         'label': 'Precision', 'kind': 'pick', 'format': f,
         'prompt': f'{direct}, in {f}: about how many correct digits of {value_text} does s have? (Relative error, against the exact value.)', 'choices': ch, 'answer': ans,
-        'explanation': f'Computed in {f}: {digits_text(eu)}, against the exact value ≈ {N.sci(ref, 4)}. The terms grow to {N.sci(big)} before they shrink, and each carries a rounding error near u times its size, about {N.sci(big * N.unit_roundoff(f))}, while the answer is only {N.sci(ref)}. {DIGITS_RULE}',
+        'explanation': f'Computed in {f}: {digits_text(eu)}, against the exact value ≈ {N.sci(ref, 4)}. The terms grow to {N.sci(big)} before they shrink, and each carries a rounding error near u times its size, about {N.sci(big * N.unit_roundoff(f))}, against an answer of {N.sci(ref)}: the digits below that rounding error are lost. {DIGITS_RULE}',
     }
     ch2, ans2, shown = _versions(r, safe, unsafe)
     q2 = {
         'label': 'Precision', 'kind': 'version', 'format': f,
-        'prompt': f'Both compute {what} in {f}. Which is safe?', 'choices': ch2, 'answer': ans2,
+        'prompt': f'Both compute {what} in {f}. {ask}', 'choices': ch2, 'answer': ans2,
         'explanation': f'Version {ans2 + 1}. Computed in {f}: it gives {digits_text(es_)}. {why}',
     }
     fx = f'x = {xv}.0' if f == 'float64' else f'x = np.{f}({xv})'
     return {'concept': 'cancellation', 'context': {'kind': 'code', 'title': f'Two ways to sum the Taylor series for {what}, in {f}.', 'lines': [fx, *shown],
                                                   'note': f'Every operation is rounded to {f}.' + (' np.pi is π rounded to float64.' if kind == 'sin' else '')},
-            'parts': [q2, q1], 'moral': 'A sum of huge terms with opposite signs cannot deliver a tiny answer.', 'inputs': {'size': 3}}
+            'parts': [q2, q1], 'moral': moral, 'inputs': {'size': 3}}
 
 
 _PI = []
@@ -1674,13 +1686,14 @@ def p2_vandermonde(r, nodes):
     step = Fr(nodes[1]) - Fr(nodes[0])
     more = list(nodes) + [Fr(nodes[-1]) + step]
     ratio = N.cond2(V(more)) / k
-    buckets = [(3, 'About 3 times larger'), (30, 'About 30 times larger'), (300, 'About 300 times larger')]
-    got = min(range(3), key=lambda i: abs(math.log10(ratio) - math.log10(buckets[i][0])))
-    need(abs(math.log10(ratio) - math.log10(buckets[got][0])) <= 0.35, 'growth not clear')
+    # Brackets, not a rounded factor: the value must sit well inside one (at least 20% from an edge).
+    buckets = [(0, 10, 'Less than 10 times larger'), (10, 100, 'Between 10 and 100 times larger'), (100, math.inf, 'More than 100 times larger')]
+    got = next(i for i, (a, b, _) in enumerate(buckets) if a <= ratio < b)
+    need(ratio >= buckets[got][0] * 1.2 and ratio <= buckets[got][1] / 1.2, 'growth too near a bracket edge')
     q3 = {
         'label': 'Conditioning', 'kind': 'pick',
         'prompt': f'With one more node, t = {frac_text(more[-1])} (a {n + 1} × {n + 1} matrix), how would κ₂, the 2-norm condition number, change? (Exact, with no floating point.)',
-        'choices': [{'label': b[1]} for b in buckets], 'answer': got,
+        'choices': [{'label': b[2]} for b in buckets], 'answer': got,
         'explanation': f'Computed: κ₂ goes from {N.sci(k)} to {N.sci(k * ratio)}, {ratio:.0f} times larger. Each extra power of t makes the columns more alike.',
     }
     ts = ', '.join(frac_text(t) for t in nodes)
@@ -1757,7 +1770,7 @@ def p2_eigen(r, n, k, a):
     q2 = {
         'label': 'Conditioning', 'kind': 'pick',
         'prompt': f'The same change, ε = {N.pow10(-k)} in the bottom-left entry, made to the symmetric matrix B: about how far do its eigenvalues move? (Exact, with no floating point.)', 'choices': ch, 'answer': ans,
-        'explanation': f'About {N.sci(move_s)}, computed exactly from the characteristic polynomial to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.',
+        'explanation': f'About {N.sci(move_s)}, computed from the exact characteristic polynomial, its roots found to 60 digits: no more than the change itself. B is symmetric, so its eigenvalues are perfectly conditioned; A is a Jordan block with a single eigenvector, and that makes its eigenvalue extremely sensitive.',
     }
     show = lambda M: [[frac_text(v) for v in row] for row in M]
     return {'concept': 'conditioning', 'context': {'kind': 'matrix', 'title': f'Two {n} × {n} matrices with {a} on the diagonal: A is a Jordan block (1s just above the diagonal, every eigenvalue {a}); B is symmetric (1s on both sides of the diagonal).',
@@ -1849,12 +1862,17 @@ def p2_near_singular(r, kind, target):
         'explanation': f'Computed: {digits_text(f64["err"])}. Rule of thumb: about 16 − log₁₀ κ ≈ {16 - N.log10(k):.0f} digits. {SOLVE_MODEL} {DIGITS_RULE}',
     }
     d32 = N.digits_real(f32['err'])
+    A32 = N.round_matrix(A, 'float32')
+    singular32 = ''
+    if N.det_exact(A32) == 0:
+        moved = [(_short_frac(v), N.short(w)) for row, row32 in zip(A, A32) for v, w in zip(row, row32) if Fr(w) != v]
+        singular32 = f' Worse, the float32 copy of A is exactly singular: {moved[0][0]} rounds to {moved[0][1].rstrip("0").rstrip(".") if "." in moved[0][1] else moved[0][1]}, so the small entry that kept A invertible is gone.'
     need(d32 < 0.7 or d32 >= 1.3, 'float32 digit count unclear')
     c3, a3 = yes_no(d32 >= 1)
     q3 = {
         'label': 'Conditioning', 'kind': 'yesno', 'format': 'float32',
         'prompt': 'The same solve in float32 (Gaussian elimination with partial pivoting): does x keep at least one correct digit? (Relative error in the 2-norm.)', 'choices': c3, 'answer': a3,
-        'explanation': f'{"Yes" if d32 >= 1 else "No"}. Computed: {digits_text(f32["err"])}. float32 carries about 7 digits, and κ ≈ {N.sci(k)} takes about {N.log10(k):.0f} of them.',
+        'explanation': f'{"Yes" if d32 >= 1 else "No"}. Computed: {digits_text(f32["err"])}. float32 carries about 7 digits, and κ ≈ {N.sci(k)} takes about {N.log10(k):.0f} of them.' + singular32,
     }
     return {'concept': 'conditioning', 'context': {'kind': 'matrix', 'title': f'A 3 × 3 system Ax = b whose third row is {words}, with b chosen so the exact solution x is all ones.',
                                                   'matrices': [{'name': 'A', 'rows': [[_short_frac(v) for v in row] for row in A]}]},
@@ -1865,13 +1883,14 @@ def p2_near_singular(r, kind, target):
 def p2_hypot(r, fmt, mant, e):
     f = fmt
     x, y = N.round_to(Fr(mant[0]) * Fr(10) ** e, f), N.round_to(Fr(mant[1]) * Fr(10) ** e, f)
-    ref = (N.dec(x) ** 2 + N.dec(y) ** 2).sqrt()
+    ref = _sqrt60(Fr(x) ** 2 + Fr(y) ** 2)
     sq = N.add(N.mul(x, x, f), N.mul(y, y, f), f)
     naive = sq if math.isinf(sq) else N.fn('sqrt', sq, f)
     m, s = max(abs(x), abs(y)), min(abs(x), abs(y))
     q = N.div(s, m, f)
     safe = N.mul(m, N.fn('sqrt', N.add(1.0, N.mul(q, q, f), f), f), f)
-    es = N.rel_error(safe, ref)
+    # Exact when safe² equals x² + y² as rationals; otherwise measure against the 60-digit root.
+    es = 0 if Fr(safe) ** 2 == Fr(x) ** 2 + Fr(y) ** 2 else N.rel_error(safe, ref)
     need(es <= 4 * N.unit_roundoff(f), 'safe version not accurate')
     big = e > 0
     need(math.isinf(naive) if big else naive == 0, 'naive survives')
@@ -1888,14 +1907,14 @@ def p2_hypot(r, fmt, mant, e):
     q2 = {
         'label': 'Stability', 'kind': 'version', 'format': f,
         'prompt': f'Both compute √(x² + y²) in {f}. Which is safe for x = {mant[0]} × {N.pow10(e)} and y = {mant[1]} × {N.pow10(e)}?', 'choices': ch2, 'answer': ans2,
-        'explanation': f'Version {ans2 + 1}. Computed in {f}: it gives {N.show(safe)}, relative error {N.sci(es)}, as accurate as {f} allows. Dividing by the larger of the two first keeps every intermediate value near 1. (np.hypot does this for you.)',
+        'explanation': f'Version {ans2 + 1}. Computed in {f}: it gives {N.show(safe)}, {"exactly the true length of the stored " + f + " x and y" if es == 0 else "relative error " + N.sci(es) + ", as accurate as " + f + " allows"}. Dividing by the larger of the two first keeps every intermediate value near 1. (np.hypot does this for you.)',
     }
     # The first power of ten whose square overflows, or the last whose square underflows to zero.
     ks = range(-400, 400)
     if big:
         kk = next(j for j in ks if math.isinf(N.mul(N.round_to(Fr(10) ** j, f), N.round_to(Fr(10) ** j, f), f)))
         prompt3 = f'In {f}, what is the smallest power of ten t for which t*t overflows?'
-        why = f'{N.pow10(kk)}: computed in {f}, {N.pow10(kk - 1)} squared still fits and {N.pow10(kk)} squared does not. The largest {f} number is {N.sci(N.largest(f))}, and its square root is {N.sci(Fr(N.dec(N.largest(f)).sqrt()))}.'
+        why = f'{N.pow10(kk)}: computed in {f}, {N.pow10(kk - 1)} squared still fits and {N.pow10(kk)} squared does not. The largest {f} number is {N.sci(N.largest(f))}, and its square root is {N.sci(_sqrt60(N.largest(f)))}.'
     else:
         kk = max(j for j in ks if j < 0 and N.mul(N.round_to(Fr(10) ** j, f), N.round_to(Fr(10) ** j, f), f) == 0)
         prompt3 = f'In {f}, what is the largest power of ten t for which t*t underflows to 0?'
@@ -1966,7 +1985,7 @@ def p2_gram_schmidt(r, fmt, k):
     q3 = {
         'label': 'Stability', 'kind': 'pick', 'format': f,
         'prompt': f'Classical Gram-Schmidt with reorthogonalization (every projection done twice) in {f}: about how big is the largest |qᵢᵀqⱼ| now?', 'choices': ch3, 'answer': ans3,
-        'explanation': f'About {N.sci(loss["cgs2"])}, computed: near the unit roundoff of {f}. "Twice is enough": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.',
+        'explanation': f'About {N.sci(loss["cgs2"])}, computed: {"at or below" if loss["cgs2"] <= N.unit_roundoff(f) else "near"} the unit roundoff of {f}, {N.sci(N.unit_roundoff(f))}. "Twice is enough": the second pass removes what the first left behind, which is why Krylov solvers such as GMRES reorthogonalize.',
     }
     names = {'float64': 'Python floats (float64)', 'float32': 'float32'}
     return {'concept': 'stability', 'context': {'kind': 'matrix', 'title': f'Orthonormalizing the columns of A in {f}, with ε = {N.pow10(-k)}: two versions of Gram-Schmidt.', 'matrices': [{'name': 'A', 'rows': [['1', '1', '1'], [N.pow10(-k), '0', '0'], ['0', N.pow10(-k), '0'], ['0', '0', N.pow10(-k)]]}],
@@ -1992,7 +2011,8 @@ def p2_euler(r, lam, h_text, hs):
         'prompt': f'Explicit Euler with h = {h_text}, 50 steps from y₀ = 1, in float64: about how big is |y₅₀|? (The exact solution has decayed to e⁻{str(round(lam * Fr(h_text) * 50)).translate(N.SUPERSCRIPT)}.)', 'choices': ch, 'answer': ans,
         'explanation': f'About {N.sci(abs(Fr(ye)))}, computed in float64. Each step multiplies y by 1 − hλ = {N.sci(N.sub(1.0, N.mul(h, L, f), f))}, whose size is above 1, so the numerical solution grows while the true one decays.',
     }
-    ch2, ans2, shown = _versions(r, ['y = y / (1 + h * lam)        # implicit Euler'], ['y = y - h * lam * y          # explicit Euler'])
+    ch2, ans2, shown = _versions(r, ['y = 1.0', 'for k in range(50):', '    y = y / (1 + h * lam)     # implicit Euler'],
+                                 ['y = 1.0', 'for k in range(50):', '    y = y - h * lam * y       # explicit Euler'])
     q2 = {
         'label': 'Stability', 'kind': 'version', 'format': f,
         'prompt': f'With h = {h_text}, which version stays bounded, like the true solution, in float64?', 'choices': ch2, 'answer': ans2,
@@ -2009,7 +2029,7 @@ def p2_euler(r, lam, h_text, hs):
         'choices': [{'label': f'h = {x}'} for x in hs], 'answer': hs.index(best),
         'explanation': f'h = {best}, which is 2/λ. Computed: 50 steps in float64 at each h; |1 − hλ| ≤ 1 exactly when h ≤ 2/λ. Stiff problems (large λ) force tiny explicit steps.',
     }
-    return {'concept': 'stability', 'context': {'kind': 'code', 'title': f'The decay equation y′ = −λy with λ = {lam}, y(0) = 1, stepped two ways with step h, in float64.', 'lines': [f'lam, h, y = {lam}, {h_text}, 1.0', 'for k in range(50):', *['    ' + l for l in shown]],
+    return {'concept': 'stability', 'context': {'kind': 'code', 'title': f'The decay equation y′ = −λy with λ = {lam}, y(0) = 1, stepped two ways with step h, in float64.', 'lines': [f'lam, h = {lam}, {h_text}', *shown],
                                                 'note': 'Every operation is rounded to float64. yₖ is y after k steps.'},
             'parts': [q2, q1, q3], 'moral': 'An explicit method is stable only for small enough steps; an implicit one can take any step.', 'inputs': {'size': 3}}
 
@@ -2100,9 +2120,9 @@ def p2_bisection(r, p, a, lo, hi):
             dv = N.mul(dv, x, f)
         x = N.sub(x, N.div(v, dv, f), f)
         steps += 1
-    labels = ['About 5', 'About 50', 'About 500']
-    got = min(range(3), key=lambda i: abs(math.log(steps / [5, 50, 500][i])))
-    need(abs(math.log(steps / [5, 50, 500][got])) < math.log(2), 'Newton count unclear')
+    labels = ['Fewer than 10', 'Between 10 and 30', 'More than 30']
+    got = 0 if steps < 10 else (1 if steps <= 30 else 2)
+    need(steps <= 8, 'Newton count too near a bracket edge')
     q3 = {
         'label': 'Convergence', 'kind': 'pick', 'format': f,
         'prompt': f'Newton\'s method on the same equation, from x₀ = {hi}: about how many steps does it take to get as close to x* as bisection ever gets?', 'choices': [{'label': l} for l in labels], 'answer': got,
@@ -2162,7 +2182,7 @@ def p2_gauss_seidel(r, A, labels):
     shown = [x[0] for x in xs]
     rows = '[' + ', '.join('[' + ', '.join(str(v) for v in row) + ']' for row in A) + ']'
     base = _conv_puzzle(r, f'Gauss-Seidel for Ax = b in float64, from x₀ = 0: each step solves row i for xᵢ, using the entries already updated in this step. b is chosen so the exact solution x* is all ones.',
-                        [f'A = {rows}', f'b = {b}', f'x = [0.0] * {n}', 'for k in range(250):', f'    for i in range({n}):', '        x[i] = (b[i] - sum(A[i][j] * x[j] for j if j != i)) / A[i][i]'],
+                        [f'A = {rows}', f'b = {b}', f'x = [0.0] * {n}', 'for k in range(250):', f'    for i in range({n}):', f'        x[i] = (b[i] - sum(A[i][j] * x[j] for j in range({n}) if j != i)) / A[i][i]'],
                         shown, errs, f, 1e-14, 'Using each new entry at once, Gauss-Seidel doubles Jacobi\'s pace here.', (q2, q3))
     base['parts'][0]['prompt'] = 'Run on in float64, what does the relative error ‖xₖ − x*‖ / ‖x*‖ do?'
     base['context']['table'] = {'head': ['k', 'xₖ'], 'rows': [[str(i), '(' + ', '.join(N.short(v) for v in x) + ')'] for i, x in enumerate(xs[:5])]}
@@ -2209,7 +2229,7 @@ def p2_power(r, A, lams, B, blams, labels):
                         [f'A = np.array({rows})', 'v = np.array([1.0, 0.0])', 'for k in range(40):', '    v = A @ v; v = v / abs(v).max()', '    mu = (v @ A @ v) / (v @ v)'],
                         mus, errs, f, 1e-14, 'The power method\'s pace is set by the ratio of the top two eigenvalues.', (q2, q3), symbol='μ')
     base['parts'][0]['prompt'] = f'Run on in float64, what does the relative error |μₖ − {lams[0]}| / {lams[0]} do?'
-    base['parts'][0]['explanation'] = base['parts'][0]['explanation'].replace('the error goes', 'the relative error goes')
+    base['parts'][0]['explanation'] = f'It settles. Measured over 40 steps in float64: the relative error of μₖ falls steadily until ' + (f'μₖ equals {lams[0]} exactly in float64.' if errs[-1] == 0 else f'it reaches float64\'s rounding level, {N.sci(errs[-1])}.')
     need(base['shape'] == 'settles', 'power shape')
     return dict(base, concept='convergence')
 
@@ -2256,6 +2276,7 @@ def p2_newton_multiple(r, c, m):
                         [f'x = {c + 1}.0', 'for k in range(80):', '    x = x - f(x) / fprime(x)   # expanded, by Horner\'s rule'], xs, errs, f, 1e-14,
                         'At a multiple root Newton slows to linear, and roundoff limits how close it can get.', (q2, q3))
     need(base['shape'] == 'stalls', f'newton multiple shape {base["shape"]}')
+    base['parts'][0]['explanation'] = 'It stalls. Measured over 80 steps in float64: the error falls steadily at first, then stops well short of zero and stays there.'
     return dict(base, concept='convergence')
 
 
@@ -2296,14 +2317,14 @@ def p2_mixed_ir(r, low, steps, kmin, kmax):
     q2 = {
         'label': 'Stability', 'kind': 'pick', 'format': f'{low} and float64',
         'prompt': f'Now {steps} steps of iterative refinement, keeping the {low} factors: each step computes the residual b − Ax in float64, solves for the correction d with the same {low} factors (in float64 arithmetic), and sets x = x + d. About how many correct digits? (Relative error in the 2-norm.)', 'choices': ch, 'answer': ans,
-        'explanation': f'Computed: {digits_text(e_ir)}. Step by step: ' + ', '.join(_digits_word(e) for e in hist) + f'. Each step multiplies the error by roughly κ times {low}\'s unit roundoff, well below 1 here. {DIGITS_RULE}',
+        'explanation': f'Computed: {digits_text(e_ir)}. Step by step: ' + ', '.join(_digits_word(e) for e in hist) + f'. Each step multiplies the error by at most about κ times {low}\'s unit roundoff, well below 1 here. {DIGITS_RULE}',
     }
     better = N.digits_real(e64) - N.digits_real(e_ir) >= 1
     c3, a3 = yes_no(better)
     q3 = {
         'label': 'Precision', 'kind': 'yesno', 'format': 'float64',
         'prompt': 'Would a plain float64 solve (Gaussian elimination with partial pivoting, no low precision at all) keep at least one more correct digit than the refined answer? (Relative error in the 2-norm.)', 'choices': c3, 'answer': a3,
-        'explanation': f'{"Yes" if better else "No"}. Computed: the float64 solve gives {digits_text(e64)}, the refined one {digits_text(e_ir)}. The slow, expensive part (the factorization) ran in {low}, yet the answer has float64 accuracy.',
+        'explanation': f'{"Yes" if better else "No"}. Computed: the float64 solve gives {digits_text(e64)}, the refined one {digits_text(e_ir)}. Refinement converges to about the float64 rounding of the exact x, so it can match or even edge out a plain float64 solve. The slow, expensive part (the factorization) ran in {low}, yet the answer has float64 accuracy.',
     }
     need(not better and N.correct_digits(e64) <= N.correct_digits(e_ir), 'float64 better')
     return {'concept': 'capstone', 'context': {'kind': 'matrix', 'title': f'A 3 × 3 system Ax = b of whole numbers, condition number κ₂(A) ≈ {N.sci(k, 2)} in the 2-norm, b = ({", ".join(frac_text(v) for v in b).replace("-", "−")}). x is the exact solution.',
@@ -2339,6 +2360,7 @@ def p2_split(r, x_text, x_val, y_text, y_val, piece, pieces, prod_fmt):
     prod = N.mul(xs[0], ys[0], prod_fmt)
     exact_prod = Fr(xs[0]) * Fr(ys[0])
     c3, a3 = yes_no(Fr(prod) == exact_prod)
+    need(a3 == 0, 'product not exact')
     q3 = {
         'label': 'Precision', 'kind': 'yesno', 'format': f'{piece} and {prod_fmt}',
         'prompt': f'Is the product s₁ × t₁ of the leading pieces of x and y exact in {prod_fmt}?', 'choices': c3, 'answer': a3,
@@ -2379,7 +2401,7 @@ def p2_euler_low(r, fmt, k, big_k, lam=1):
     q2 = {
         'label': 'Precision', 'kind': 'pick', 'format': f,
         'prompt': f'The same {10 ** k:,} steps in {f}: what is y at the end?', 'choices': ch, 'answer': ans,
-        'explanation': f'{N.short(ylow)}: computed in {f}. Each step subtracts {hy} ≈ {N.sci(Fr(lam, 10 ** k))}, less than half the gap between 1 and the {f} number below it ({N.sci(N.unit_roundoff(f))}), so y − {hy} rounds back to 1 every time.',
+        'explanation': f'{N.short(ylow)}: computed in {f}. Each step subtracts {hy} ≈ {N.sci(Fr(lam, 10 ** k))}, less than half the gap between 1 and the {f} number below it (the gap is {N.sci(N.unit_roundoff(f))}, half of it {N.sci(N.unit_roundoff(f) / 2)}), so y − {hy} rounds back to 1 every time.',
     }
     ybig = run(f, big_k)
     eb, el = N.rel_error(ybig, exact), N.rel_error(ylow, exact)
@@ -2506,8 +2528,8 @@ PHASE2 = {
     'capstone': [
         [lambda r: p2_mixed_ir(r, 'float16', 4, 3, 30), lambda r: p2_mixed_ir(r, 'bfloat16', 8, 3, 30), lambda r: p2_mixed_ir(r, 'float16', 6, 30, 300)],
         [lambda r: p2_split(r, '1/3', Fr(1, 3), '1/7', Fr(1, 7), 'bfloat16', 3, 'float32'),
-         lambda r: p2_split(r, '2/3', Fr(2, 3), '1/9', Fr(1, 9), 'float16', 2, 'float16'),
-         lambda r: p2_split(r, '1/√3', Fr(N.dec(Fr(1, 3)).sqrt()), '2/7', Fr(2, 7), 'bfloat16', 3, 'float32')],
+         lambda r: p2_split(r, '2/3', Fr(2, 3), '1/9', Fr(1, 9), 'float16', 2, 'float32'),
+         lambda r: p2_split(r, '1/√3', _sqrt60(Fr(1, 3)), '2/7', Fr(2, 7), 'bfloat16', 3, 'float32')],
         [lambda r: p2_euler_low(r, 'float16', 4, 2), lambda r: p2_euler_low(r, 'bfloat16', 3, 1), lambda r: p2_euler_low(r, 'float16', 4, 2, lam=2)],
         [lambda r: p2_normal_eq(r, 'float32', 3, (3, -1)), lambda r: p2_normal_eq(r, 'float64', 6, (3, -1)), lambda r: p2_normal_eq(r, 'float64', 7, (2, 5))],
     ],
